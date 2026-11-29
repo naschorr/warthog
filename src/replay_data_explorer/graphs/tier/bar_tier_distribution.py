@@ -24,7 +24,7 @@ def create_bar_tier_distribution(player_performance_df: pd.DataFrame, *, player_
         require_valid_br_delta=True,
     )
     if df.empty:
-        print("No data available within the replay battle-rating limit")
+        print("No data available")
         return None
 
     # Normalize BR delta from -1 to 0 scale to -0.5 to +0.5 scale

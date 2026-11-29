@@ -25,11 +25,7 @@ def create_heatmap_tier_frequency_by_country_and_player_br(
         require_valid_br_delta=True,
     )
     df = df.drop(columns=["battle_rating"])
-    df = df[
-        df["player.country"].notna()
-        & df["player.battle_rating"].notna()
-        & df["player.tier_status"].notna()
-    ]
+    df = df[df["player.battle_rating"].notna() & df["player.tier_status"].notna()]
     if country_filters:
         df = df[
             df["player.country"].isin([country.value for country in country_filters])

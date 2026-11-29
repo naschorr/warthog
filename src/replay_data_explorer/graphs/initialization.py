@@ -98,11 +98,33 @@ def get_br_limited_graph_data(
     graph_df, _ = filter_to_replay_br_ceiling(graph_df, battle_rating_column)
     if require_valid_br_delta:
         graph_df = graph_df[graph_df["player.battle_rating_delta"] <= 0.0]
+    if "player.country" in required_columns:
+        graph_df = filter_to_country_graph_rows(graph_df)
     if graph_df.empty:
         return graph_df, None
 
     max_replay_br = float(pd.to_numeric(graph_df["battle_rating"], errors="raise").max())
     return graph_df, max_replay_br
+
+
+def filter_to_country_graph_rows(
+    graph_df: pd.DataFrame, *, country_column: str = "player.country"
+) -> pd.DataFrame:
+    """Keep rows with a valid string country label for country-grouped graphs."""
+    if country_column not in graph_df.columns:
+        raise ValueError(f"DataFrame must include {country_column}")
+
+    countries = graph_df[country_column].map(
+        lambda value: value.value if isinstance(value, Country) else value
+    )
+    valid_countries = countries.map(
+        lambda value: isinstance(value, str)
+        and bool(value.strip())
+        and value.strip().casefold() not in {"none", "nan"}
+    )
+    filtered_df = graph_df.loc[valid_countries].copy()
+    filtered_df[country_column] = countries.loc[valid_countries].str.strip()
+    return filtered_df
 
 
 def get_player_br_limited_graph_data(

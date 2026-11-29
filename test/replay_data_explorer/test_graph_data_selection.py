@@ -3,6 +3,7 @@ import importlib
 
 import pandas as pd
 
+from src.common.enums import Country
 from src.replay_data_explorer.enums import BattleRatingTier
 from src.replay_data_explorer.graphs.initialization import (
     get_br_limited_graph_data,
@@ -16,11 +17,69 @@ from src.replay_data_explorer.graphs.player.heatmap_br_delta_by_country_and_br i
 from src.replay_data_explorer.graphs.player.heatmap_score_by_country_and_br import (
     create_heatmap_score_by_country_and_br,
 )
+from src.replay_data_explorer.graphs.all_player.heatmap_score_by_country_and_br import (
+    create_heatmap_score_by_country_and_br as create_all_player_heatmap_score_by_country_and_br,
+)
 from src.replay_data_explorer.graphs.player.heatmap_winrate_by_country_and_br import (
     create_heatmap_winrate_by_country_and_br,
 )
 from src.replay_data_explorer.graphs.player.scatter_score_vs_team_mean import create_scatter_score_vs_team_mean
 from src.replay_data_explorer.graphs.tier.bar_tier_frequency_vs_br import create_bar_tier_frequency_vs_br
+from src.replay_data_explorer.graphs.tier.bar_tier_frequency_vs_country import (
+    create_bar_tier_frequency_vs_country,
+)
+
+
+def test_br_limited_graph_data_filters_invalid_countries_when_requested() -> None:
+    performance_df = pd.DataFrame(
+        [
+            {
+                "battle_rating": 3.0,
+                "player.battle_rating": 3.0,
+                "player.country": Country.USA,
+                "session_id": "enum-country",
+            },
+            {
+                "battle_rating": 4.0,
+                "player.battle_rating": 4.0,
+                "player.country": " Germany ",
+                "session_id": "trimmed-country",
+            },
+            {
+                "battle_rating": 5.0,
+                "player.battle_rating": 5.0,
+                "player.country": None,
+                "session_id": "missing-country",
+            },
+            {
+                "battle_rating": 6.0,
+                "player.battle_rating": 6.0,
+                "player.country": 7.0,
+                "session_id": "invalid-country",
+            },
+        ]
+    )
+
+    country_df, max_country_replay_br = get_br_limited_graph_data(
+        performance_df,
+        ["session_id", "player.country"],
+        battle_rating_column="player.battle_rating",
+    )
+    all_rows_df, _ = get_br_limited_graph_data(
+        performance_df,
+        ["session_id"],
+        battle_rating_column="player.battle_rating",
+    )
+
+    assert country_df["session_id"].tolist() == ["enum-country", "trimmed-country"]
+    assert country_df["player.country"].tolist() == ["USA", "Germany"]
+    assert max_country_replay_br == 4.0
+    assert all_rows_df["session_id"].tolist() == [
+        "enum-country",
+        "trimmed-country",
+        "missing-country",
+        "invalid-country",
+    ]
 
 
 def test_graph_data_uses_each_replay_br_and_only_selects_required_columns() -> None:
@@ -205,3 +264,68 @@ def test_player_graph_axes_extend_to_player_br() -> None:
     assert score_heatmap.layout.xaxis.range == (-0.5, 2.5)
     assert list(winrate_heatmap.data[0].x) == ["1.3", "8.7", "9.3"]
     assert list(br_delta_heatmap.data[0].x) == ["1.3", "8.7", "9.3"]
+
+
+def test_all_player_score_heatmap_ignores_rows_without_valid_country() -> None:
+    player_rows = [
+        {
+            "battle_rating": 3.0,
+            "player.battle_rating": 3.0,
+            "player.country": "USA",
+            "player.username": f"player-{index}",
+            "player.score": 1000,
+        }
+        for index in range(10)
+    ]
+    player_rows.extend(
+        [
+            {
+                "battle_rating": 3.0,
+                "player.battle_rating": 3.0,
+                "player.country": None,
+                "player.username": "no-country",
+                "player.score": 10000,
+            },
+            {
+                "battle_rating": 3.0,
+                "player.battle_rating": 3.0,
+                "player.country": 7.0,
+                "player.username": "invalid-country",
+                "player.score": 10000,
+            },
+        ]
+    )
+
+    figure = create_all_player_heatmap_score_by_country_and_br(
+        pd.DataFrame(player_rows)
+    )
+
+    assert figure is not None
+    assert list(figure.data[0].y) == ["USA"]
+    assert figure.data[0].z[0][0] == 1000
+
+
+def test_tier_frequency_by_country_ignores_rows_without_valid_country() -> None:
+    performance_df = pd.DataFrame(
+        [
+            {
+                "battle_rating": 3.0,
+                "player.battle_rating": 3.0,
+                "player.battle_rating_delta": 0.0,
+                "player.country": "USA",
+                "player.tier_status": BattleRatingTier.UPTIER.value,
+            },
+            {
+                "battle_rating": 3.0,
+                "player.battle_rating": 3.0,
+                "player.battle_rating_delta": 0.0,
+                "player.country": None,
+                "player.tier_status": BattleRatingTier.DOWNTIER.value,
+            },
+        ]
+    )
+
+    figure = create_bar_tier_frequency_vs_country(performance_df)
+
+    assert figure is not None
+    assert {country for trace in figure.data for country in trace.x} == {"USA"}

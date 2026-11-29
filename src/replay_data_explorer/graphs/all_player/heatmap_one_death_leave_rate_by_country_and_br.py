@@ -45,7 +45,6 @@ def create_heatmap_one_death_leave_rate_by_country_and_br(
         battle_rating_column="battle_rating",
     )
     df = df[df["battle_rating"].notna()]
-    df = df[df["player.country"].notna()]
     df = df[df["player.deaths"].notna()]
 
     if country_filters:

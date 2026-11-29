@@ -17,8 +17,15 @@ def create_bar_tier_frequency_vs_country(player_performance_df: pd.DataFrame, *,
         print("No performance data available for plotting")
         return None
 
-    # Get a copy of the data to avoid modifying the original
-    df = player_performance_df.copy()
+    df, _ = get_player_br_limited_graph_data(
+        player_performance_df,
+        ["player.country", "player.tier_status"],
+        battle_rating_column="player.battle_rating",
+        require_valid_br_delta=True,
+    )
+    if df.empty:
+        print("No country data available for plotting")
+        return None
 
     # Get available countries and filter if specified
     available_countries = list(df["player.country"].unique())
