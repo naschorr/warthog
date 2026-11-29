@@ -11,7 +11,13 @@ from .player.heatmap_winrate_by_country_and_br import (
 )
 from .player.scatter_score_vs_team_mean import create_scatter_score_vs_team_mean
 from .player.line_win_rate_over_time import create_line_win_rate_over_time
+from .player.line_pvkv2_performance_comparison import (
+    create_line_pvkv2_performance_comparison,
+)
 from .player.line_score_vs_team_mean_over_time import create_line_score_vs_team_mean_over_time
+from .player.swedish_enemy_heavy_tank_count import (
+    create_swedish_enemy_heavy_tank_count_figure,
+)
 
 from .all_player.bar_score_distribution import (
     create_all_player_bar_score_distribution,
@@ -89,4 +95,7 @@ __all__ = [
     "create_bar_squad_win_rate",
     "create_bar_squad_tier_distribution",
     "create_bar_squad_br_delta",
+    # Experiment
+    "create_line_pvkv2_performance_comparison",
+    "create_swedish_enemy_heavy_tank_count_figure",
 ]
