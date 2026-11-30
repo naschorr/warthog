@@ -2,7 +2,9 @@ from src.replay_data_explorer.graphs.initialization import *
 
 
 @ensure_visible_plot_title
-def create_bar_tier_distribution(player_performance_df: pd.DataFrame, *, player_name=None, country_filters=[]):
+def create_bar_tier_distribution(
+    player_performance_df: pd.DataFrame, *, player_name=None, country_filters=[]
+):
     """
     Create an interactive Plotly bar chart showing battle rating deltas by date, grouped by tier status.
 
@@ -30,7 +32,9 @@ def create_bar_tier_distribution(player_performance_df: pd.DataFrame, *, player_
 
     # Normalize BR delta from -1 to 0 scale to -0.5 to +0.5 scale
     df["player.battle_rating_delta_normalized"] = df["player.battle_rating_delta"] + 0.5
-    df["player.battle_rating_delta_normalized"] = df["player.battle_rating_delta_normalized"].clip(-0.5, 0.5)
+    df["player.battle_rating_delta_normalized"] = df[
+        "player.battle_rating_delta_normalized"
+    ].clip(-0.5, 0.5)
 
     # Ensure start_time is datetime type (in case it was serialized as string)
     if not pd.api.types.is_datetime64_any_dtype(df["start_time"]):
@@ -60,60 +64,43 @@ def create_bar_tier_distribution(player_performance_df: pd.DataFrame, *, player_
 
     fig = go.Figure()
 
-    # Get unique countries for filtering
-    available_countries = sorted(df["player.country"].unique())
+    for tier_status in PLOTLY_BATTLE_RATING_TIER_STATUS_ORDER:
+        tier_data = df[df["player.tier_status"] == tier_status.value]
+        if tier_data.empty:
+            continue
 
-    # Create individual bars for each battle, grouped by country for legend filtering
-    for country in available_countries:
-        country_data = df[df["player.country"] == country]
-        country_legend_created = False
-
-        if not country_data.empty:
-            # Create separate traces for each tier status within this country
-            for tier_status in PLOTLY_BATTLE_RATING_TIER_STATUS_ORDER:
-                tier_country_data = country_data[country_data["player.tier_status"] == tier_status.value]
-
-                if len(tier_country_data) > 0:
-                    tier_status_display = (
-                        battle_rating_tier_display_builder.get_battle_rating_tier_display_from_battle_rating_tier(
-                            tier_status
-                        )
-                    )
-
-                    # Use tier status color but make it distinguishable by country
-                    base_color = PLOTLY_BATTLE_RATING_TIER_STATUS_COLORS[tier_status]
-
-                    fig.add_trace(
-                        go.Bar(
-                            x=tier_country_data["battle_index"],  # Use sequential battle index for positioning
-                            y=tier_country_data["player.battle_rating_delta_normalized"],
-                            name=f"{country}",  # Group by country for legend filtering
-                            legendgroup=country,  # Group all tier statuses for this country
-                            marker=dict(color=base_color, line=dict(color=base_color, width=0.5)),
-                            width=0.5,  # Set consistent bar width
-                            customdata=np.column_stack(
-                                [
-                                    tier_country_data["player.country"],
-                                    tier_country_data["player.battle_rating_delta"],
-                                    [tier_status_display] * len(tier_country_data),
-                                    [str(date) for date in tier_country_data["date"]],
-                                    tier_country_data["start_time"],
-                                ]
-                            ),
-                            hovertemplate=(
-                                "<b>%{customdata[0]}</b><br>"
-                                + "Date: %{customdata[3]}<br>"
-                                + "Time: %{customdata[4]}<br>"
-                                + "BR Delta: %{customdata[1]:.2f}<br>"
-                                + "Normalized: %{y:.2f}<br>"
-                                + "Tier Status: %{customdata[2]}<br>"
-                                + "<extra></extra>"
-                            ),
-                            showlegend=country_legend_created == False,  # Only show legend for first tier status
-                        )
-                    )
-
-                    country_legend_created = True
+        tier_status_display = battle_rating_tier_display_builder.get_battle_rating_tier_display_from_battle_rating_tier(
+            tier_status
+        )
+        tier_color = PLOTLY_BATTLE_RATING_TIER_STATUS_COLORS[tier_status]
+        fig.add_trace(
+            go.Bar(
+                x=tier_data["battle_index"],
+                y=tier_data["player.battle_rating_delta_normalized"],
+                name=tier_status_display,
+                legendgroup=tier_status.value,
+                marker=dict(color=tier_color, line=dict(color=tier_color, width=0.5)),
+                width=0.5,
+                customdata=np.column_stack(
+                    [
+                        tier_data["player.country"],
+                        tier_data["player.battle_rating_delta"],
+                        [tier_status_display] * len(tier_data),
+                        [str(date) for date in tier_data["date"]],
+                        tier_data["start_time"],
+                    ]
+                ),
+                hovertemplate=(
+                    "<b>%{customdata[0]}</b><br>"
+                    + "Date: %{customdata[3]}<br>"
+                    + "Time: %{customdata[4]}<br>"
+                    + "BR Delta: %{customdata[1]:.2f}<br>"
+                    + "Normalized: %{y:.2f}<br>"
+                    + "Tier Status: %{customdata[2]}<br>"
+                    + "<extra></extra>"
+                ),
+            )
+        )
 
     # Build the graph's title
     title_filters = OrderedDict()
@@ -123,7 +110,9 @@ def create_bar_tier_distribution(player_performance_df: pd.DataFrame, *, player_
     title_filters[f"Countr{'y' if len(country_filters) == 1 else 'ies'}"] = ", ".join(
         [country.value for country in country_filters]
     )
-    title = title_builder.build_title("Battle Rating Delta Over Time by Tier Status", filters=title_filters)
+    title = title_builder.build_title(
+        "Battle Rating Delta Over Time by Tier Status", filters=title_filters
+    )
 
     # Update layout
     fig.update_layout(
@@ -139,7 +128,7 @@ def create_bar_tier_distribution(player_performance_df: pd.DataFrame, *, player_
             range=[-0.5, total_battles - 0.5],  # Show all battles with some padding
         ),
         yaxis=dict(
-            title="Battle Rating Delta",
+            title="Battle Rating Delta (Normalized)",
             gridcolor="lightgray",
             gridwidth=1,
             zeroline=True,
@@ -147,7 +136,19 @@ def create_bar_tier_distribution(player_performance_df: pd.DataFrame, *, player_
             zerolinewidth=2,
             range=[-0.55, 0.55],  # Enforce the expected range
             tickvals=[-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5],
-            ticktext=["-0.5", "-0.4", "-0.3", "-0.2", "-0.1", "0.0", "0.1", "0.2", "0.3", "0.4", "0.5"],
+            ticktext=[
+                "-0.5",
+                "-0.4",
+                "-0.3",
+                "-0.2",
+                "-0.1",
+                "0.0",
+                "0.1",
+                "0.2",
+                "0.3",
+                "0.4",
+                "0.5",
+            ],
         ),
         plot_bgcolor="white",
         width=1200,
@@ -158,12 +159,13 @@ def create_bar_tier_distribution(player_performance_df: pd.DataFrame, *, player_
             y=1,
             xanchor="left",
             x=1.02,
-            title="Countries",
+            title="Tier Status",
             traceorder="normal",
         ),
         margin=dict(r=200),  # Add right margin for legend
         bargap=0.0,
         bargroupgap=0.0,
+        barmode="overlay",
         hovermode="closest",
     )
 
