@@ -21,7 +21,11 @@ class ReplayExplorerNotebookContext:
     graph_exporter: GraphExporter
 
 
-def load_notebook_context(config_directory: Path) -> ReplayExplorerNotebookContext:
+def load_notebook_context(
+    config_directory: Path,
+    *,
+    include_booster_history: bool = False,
+) -> ReplayExplorerNotebookContext:
     confiddle = Confiddle(
         ConfiddleConfigModel(
             app=ProviderConfigModel(
@@ -39,7 +43,11 @@ def load_notebook_context(config_directory: Path) -> ReplayExplorerNotebookConte
     player_performance_df = data_loaders.get_player_performance_data(
         config.player_name, config.country_filters
     )
-    player_booster_history_df = data_loaders.get_player_performance_data(config.player_name)
+    player_booster_history_df = (
+        data_loaders.get_player_performance_data(config.player_name)
+        if include_booster_history
+        else pd.DataFrame()
+    )
     global_performance_df = data_loaders.get_global_performance_data(
         config.country_filters, release_loaded_replays=True
     )

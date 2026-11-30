@@ -5,7 +5,7 @@ from enum import Enum
 from pathlib import Path
 from datetime import datetime
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
 
 from src.common.utilities import get_root_directory
 from src.common.enums import Country, BattleType
@@ -62,6 +62,34 @@ class ActivationFlavor(str, Enum):
 
     ACTIVATION = "activation"
     PURCHASE = "purchase"
+
+
+class BoosterType(str, Enum):
+    RESEARCH = "research"
+    SILVER_LIONS = "silver_lions"
+
+
+class BoosterAudience(str, Enum):
+    SELF = "self"
+    PUBLIC = "public"
+
+
+class BoosterActivation(BaseModel):
+    activation_timestamp: datetime = Field(
+        description="When the booster was activated."
+    )
+    type: BoosterType = Field(description="Reward currency affected by the booster.")
+    amount_percent: int = Field(
+        gt=0,
+        validation_alias=AliasChoices("amount_percent", "amount"),
+        description="Nominal booster percentage.",
+    )
+    duration_matches: int = Field(gt=0, description="Maximum number of matches.")
+    duration_hours: int = Field(default=24, gt=0, description="Maximum lifetime in hours.")
+    audience: BoosterAudience = Field(
+        default=BoosterAudience.SELF,
+        description="Whether the booster affects the player or the team.",
+    )
 
 
 class TransactionModel(ABC, BaseModel):
@@ -160,4 +188,9 @@ class WarthogReplayDataExplorerConfig(BaseModel):
     transactions: List[AnyTransaction] = Field(
         default_factory=list,
         description="List of transactions to configure for the replay data explorer.",
+    )
+
+    boosters: list[BoosterActivation] = Field(
+        default_factory=list,
+        description="Recorded booster activations used to classify replay performance.",
     )

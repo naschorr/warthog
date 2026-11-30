@@ -4,6 +4,7 @@ from .data_filterer import DataFilterer
 from .data_loader import DataLoaders
 from .title_builder import TitleBuilder
 from .graph_exporter import GraphExporter
+from .booster_service import BoosterService
 
 __all__ = [
     "BattleRatingTierClassifier",
@@ -12,4 +13,5 @@ __all__ = [
     "DataLoaders",
     "TitleBuilder",
     "GraphExporter",
+    "BoosterService",
 ]

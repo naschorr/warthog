@@ -14,6 +14,17 @@ from .player.line_win_rate_over_time import create_line_win_rate_over_time
 from .player.line_pvkv2_performance_comparison import (
     create_line_pvkv2_performance_comparison,
 )
+from .boosters import (
+    analyze_kd_with_boosters,
+    analyze_score_with_boosters,
+    analyze_win_rate_with_boosters,
+    create_kd_booster_dose_response,
+    create_line_kd_with_boosters,
+    create_line_score_with_boosters,
+    create_line_win_rate_with_boosters,
+    create_score_booster_dose_response,
+    create_win_rate_booster_dose_response,
+)
 from .player.line_score_vs_team_mean_over_time import create_line_score_vs_team_mean_over_time
 from .player.swedish_enemy_heavy_tank_count import (
     create_swedish_enemy_heavy_tank_count_figure,
@@ -64,6 +75,15 @@ from .squad.bar_squad_br_delta import create_bar_squad_br_delta
 __all__ = [
     # Single Player
     "create_bar_score_distribution",
+    "create_line_score_with_boosters",
+    "analyze_score_with_boosters",
+    "create_score_booster_dose_response",
+    "create_line_kd_with_boosters",
+    "analyze_kd_with_boosters",
+    "create_kd_booster_dose_response",
+    "create_line_win_rate_with_boosters",
+    "analyze_win_rate_with_boosters",
+    "create_win_rate_booster_dose_response",
     "create_scatter_score_vs_br",
     "create_scatter_score_vs_team_mean",
     "create_line_score_vs_team_mean_over_time",
