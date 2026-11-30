@@ -1,5 +1,6 @@
 from src.replay_data_explorer.enums import BattleRatingTier
 from src.replay_data_explorer.common import get_graph_width, hex_to_rgba
+from src.common.enums import Country
 
 # Define common colors for battle rating tiers
 BATTLE_RATING_TIER_COLORS = {
@@ -12,10 +13,18 @@ BATTLE_RATING_TIER_COLORS = {
 
 # Define Plotly specific configurations
 PLOTLY_BATTLE_RATING_TIER_STATUS_COLORS = {
-    BattleRatingTier.DOWNTIER: BATTLE_RATING_TIER_COLORS[BattleRatingTier.DOWNTIER]["hex"],
-    BattleRatingTier.PARTIAL_DOWNTIER: BATTLE_RATING_TIER_COLORS[BattleRatingTier.PARTIAL_DOWNTIER]["hex"],
-    BattleRatingTier.BALANCED: BATTLE_RATING_TIER_COLORS[BattleRatingTier.BALANCED]["hex"],
-    BattleRatingTier.PARTIAL_UPTIER: BATTLE_RATING_TIER_COLORS[BattleRatingTier.PARTIAL_UPTIER]["hex"],
+    BattleRatingTier.DOWNTIER: BATTLE_RATING_TIER_COLORS[BattleRatingTier.DOWNTIER][
+        "hex"
+    ],
+    BattleRatingTier.PARTIAL_DOWNTIER: BATTLE_RATING_TIER_COLORS[
+        BattleRatingTier.PARTIAL_DOWNTIER
+    ]["hex"],
+    BattleRatingTier.BALANCED: BATTLE_RATING_TIER_COLORS[BattleRatingTier.BALANCED][
+        "hex"
+    ],
+    BattleRatingTier.PARTIAL_UPTIER: BATTLE_RATING_TIER_COLORS[
+        BattleRatingTier.PARTIAL_UPTIER
+    ]["hex"],
     BattleRatingTier.UPTIER: BATTLE_RATING_TIER_COLORS[BattleRatingTier.UPTIER]["hex"],
 }
 
@@ -34,8 +43,9 @@ PLOTLY_COLOR_SCALE = [
     (1, BATTLE_RATING_TIER_COLORS[BattleRatingTier.PARTIAL_UPTIER]["hex"]),
 ]
 
-PLOTLY_SINGLE_COLOR = hex_to_rgba(BATTLE_RATING_TIER_COLORS[BattleRatingTier.BALANCED]["hex"], 0.75)
-
+PLOTLY_SINGLE_COLOR = hex_to_rgba(
+    BATTLE_RATING_TIER_COLORS[BattleRatingTier.BALANCED]["hex"], 0.75
+)
 PLOTLY_BASE_TEMPLATE_NAME = "warthog"
 PLOTLY_BASE_TITLE_Y = 0.92
 PLOTLY_AXIS_TITLE_STANDOFF = 20
@@ -75,6 +85,19 @@ PLOTLY_BASE_LAYOUT = {
         "b": PLOTLY_BASE_BOTTOM_MARGIN,
         "pad": 10,
     },
+}
+
+PLOTLY_COUNTRY_COLORS = {
+    Country.USA.value: "#1f77b4",
+    Country.GERMANY.value: "#ff7f0e",
+    Country.RUSSIA.value: "#d62728",
+    Country.UK.value: "#2ca02c",
+    Country.JAPAN.value: "#9467bd",
+    Country.CHINA.value: "#8c564b",
+    Country.ITALY.value: "#e377c2",
+    Country.FRANCE.value: "#17becf",
+    Country.SWEDEN.value: "#bcbd22",
+    Country.ISRAEL.value: "#7f7f7f",
 }
 
 PLOTLY_CONCLUSION_COLORS = {
