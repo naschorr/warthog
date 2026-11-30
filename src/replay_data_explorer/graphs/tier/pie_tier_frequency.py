@@ -18,8 +18,15 @@ def create_pie_tier_frequency(player_performance_df: pd.DataFrame, *, player_nam
         print("No performance data available for plotting")
         return None
 
-    # Get a copy of the data to avoid modifying the original
-    df = player_performance_df.copy()
+    df, _ = get_player_br_limited_graph_data(
+        player_performance_df,
+        ["player.tier_status"],
+        battle_rating_column="player.battle_rating",
+        require_valid_br_delta=True,
+    )
+    if df.empty:
+        print("No tier data available within the replay battle-rating limit")
+        return None
 
     # Count the frequency of each tier status
     tier_counts = df["player.tier_status"].value_counts()

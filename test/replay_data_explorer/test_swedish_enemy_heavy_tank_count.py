@@ -14,6 +14,7 @@ def test_swedish_enemy_heavy_tank_graph_uses_standard_title_and_subtitle() -> No
                 "session_id": "match-1",
                 "start_time": datetime(2026, 1, 1),
                 "level": "test-map",
+                "battle_rating": 4.0,
                 "player.country": "Sweden",
                 "player.battle_rating": 4.0,
                 "player.team": 1,
@@ -22,6 +23,16 @@ def test_swedish_enemy_heavy_tank_graph_uses_standard_title_and_subtitle() -> No
                 "session_id": "match-2",
                 "start_time": datetime(2026, 1, 2),
                 "level": "test-map",
+                "battle_rating": 4.3,
+                "player.country": "Sweden",
+                "player.battle_rating": 4.3,
+                "player.team": 1,
+            },
+            {
+                "session_id": "invalid-br-match",
+                "start_time": datetime(2026, 1, 3),
+                "level": "test-map",
+                "battle_rating": 4.0,
                 "player.country": "Sweden",
                 "player.battle_rating": 4.3,
                 "player.team": 1,
@@ -40,6 +51,11 @@ def test_swedish_enemy_heavy_tank_graph_uses_standard_title_and_subtitle() -> No
                 "player.team": 2,
                 "player.lineup": [],
             },
+            {
+                "session_id": "invalid-br-match",
+                "player.team": 2,
+                "player.lineup": [],
+            },
         ]
     )
 
@@ -48,7 +64,13 @@ def test_swedish_enemy_heavy_tank_graph_uses_standard_title_and_subtitle() -> No
         global_performance_df,
     )
 
-    title = figure.layout.title.text
+    title = next(
+        annotation.text
+        for annotation in figure.layout.annotations
+        if annotation.xref == "paper"
+        and annotation.yref == "paper"
+        and annotation.y > 1
+    )
     assert title.startswith("Enemy Heavy Tank Percentage")
     assert "Player:" not in title
     assert "Battles: 2" in title
@@ -62,3 +84,5 @@ def test_swedish_enemy_heavy_tank_graph_uses_standard_title_and_subtitle() -> No
     assert traces["BR 4.3"].marker.color == br_43_color
     assert traces["No enemy heavy tanks (BR 4.0)"].marker.color == br_40_color
     assert traces["No enemy heavy tanks (BR 4.3)"].marker.color == br_43_color
+    assert traces["No enemy heavy tanks (BR 4.0)"].marker.symbol == "circle-open"
+    assert traces["No enemy heavy tanks (BR 4.3)"].marker.symbol == "diamond-open"

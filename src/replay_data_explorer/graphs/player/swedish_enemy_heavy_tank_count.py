@@ -13,10 +13,15 @@ def create_swedish_enemy_heavy_tank_count_figure(
         print("No global player performance data available for plotting")
         return go.Figure()
 
+    target_players, _ = get_player_br_limited_graph_data(
+        player_performance_df,
+        ["session_id", "start_time", "level", "player.country", "player.team"],
+        battle_rating_column="player.battle_rating",
+    )
     target_battle_ratings = (4.0, 4.3)
-    target_players = player_performance_df.loc[
-        (player_performance_df["player.country"] == Country.SWEDEN.value)
-        & (player_performance_df["player.battle_rating"].round(1).isin(target_battle_ratings))
+    target_players = target_players.loc[
+        (target_players["player.country"] == Country.SWEDEN.value)
+        & (target_players["player.battle_rating"].round(1).isin(target_battle_ratings))
     ]
     if target_players.empty:
         print("No Swedish 4.0 / 4.3 matches available for plotting")
@@ -47,7 +52,10 @@ def create_swedish_enemy_heavy_tank_count_figure(
                     vehicle_internal_name,
                     search_datetime=search_datetime,
                 )
-                if vehicle is not None and vehicle.vehicle_type == VehicleType.HEAVY_TANK:
+                if (
+                    vehicle is not None
+                    and vehicle.vehicle_type == VehicleType.HEAVY_TANK
+                ):
                     heavy_count += 1
 
         rows.append(
@@ -59,7 +67,9 @@ def create_swedish_enemy_heavy_tank_count_figure(
                 "enemy_player_count": len(enemy_players),
                 "enemy_lineup_vehicle_count": total_vehicles,
                 "enemy_heavy_tank_count": heavy_count,
-                "enemy_heavy_tank_fraction": heavy_count / total_vehicles if total_vehicles else 0,
+                "enemy_heavy_tank_fraction": (
+                    heavy_count / total_vehicles if total_vehicles else 0
+                ),
             }
         )
 
@@ -71,14 +81,18 @@ def create_swedish_enemy_heavy_tank_count_figure(
     df = df.sort_values("start_time")
     df["start_time"] = pd.to_datetime(df["start_time"])
     df["enemy_heavy_tank_count"] = df["enemy_heavy_tank_count"].astype(int)
-    df["enemy_heavy_tank_fraction"] = df["enemy_heavy_tank_fraction"].astype(float) * 100
-    df["enemy_heavy_tank_percent"] = df["enemy_heavy_tank_fraction"].map(lambda x: f"{x:.1f}%")
+    df["enemy_heavy_tank_fraction"] = (
+        df["enemy_heavy_tank_fraction"].astype(float) * 100
+    )
+    df["enemy_heavy_tank_percent"] = df["enemy_heavy_tank_fraction"].map(
+        lambda x: f"{x:.1f}%"
+    )
     df["start_time_str"] = df["start_time"].dt.strftime("%Y-%m-%d %H:%M:%S")
     battle_rating_colors = {
         4.0: PLOTLY_BATTLE_RATING_TIER_STATUS_COLORS[BattleRatingTier.BALANCED],
         4.3: PLOTLY_BATTLE_RATING_TIER_STATUS_COLORS[BattleRatingTier.PARTIAL_UPTIER],
     }
-    zero_marker_symbols = {4.0: "diamond-open", 4.3: "diamond-open"}
+    zero_marker_symbols = {4.0: "circle-open", 4.3: "diamond-open"}
     figure = go.Figure()
     for battle_rating, color in battle_rating_colors.items():
         battle_rating_df = df[df["battle_rating"] == battle_rating]
@@ -97,7 +111,13 @@ def create_swedish_enemy_heavy_tank_count_figure(
                     "Fraction: %{y:.1f}%<extra></extra>"
                 ),
                 customdata=battle_rating_df[
-                    ["session_id", "level", "battle_rating", "enemy_heavy_tank_count", "enemy_lineup_vehicle_count"]
+                    [
+                        "session_id",
+                        "level",
+                        "battle_rating",
+                        "enemy_heavy_tank_count",
+                        "enemy_lineup_vehicle_count",
+                    ]
                 ].values,
                 name=f"BR {battle_rating:.1f}",
                 legendgroup=f"br-{battle_rating:.1f}",
@@ -124,7 +144,13 @@ def create_swedish_enemy_heavy_tank_count_figure(
                 ),
                 customdata=(
                     zero_df[
-                        ["session_id", "level", "battle_rating", "enemy_heavy_tank_count", "enemy_lineup_vehicle_count"]
+                        [
+                            "session_id",
+                            "level",
+                            "battle_rating",
+                            "enemy_heavy_tank_count",
+                            "enemy_lineup_vehicle_count",
+                        ]
                     ].values
                     if not zero_df.empty
                     else None
@@ -139,7 +165,8 @@ def create_swedish_enemy_heavy_tank_count_figure(
     title_filters["Battles"] = str(len(df))
     title_filters["Country"] = Country.SWEDEN.value
     title = title_builder.build_title(
-        "Enemy Heavy Tank Percentage When Queueing at 4.0/4.3 in Sweden", filters=title_filters
+        "Enemy Heavy Tank Percentage When Queueing at 4.0/4.3 in Sweden",
+        filters=title_filters,
     )
 
     figure.update_layout(

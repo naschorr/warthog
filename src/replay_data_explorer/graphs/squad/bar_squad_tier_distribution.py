@@ -21,8 +21,22 @@ def create_bar_squad_tier_distribution(
         print("No performance data available for plotting")
         return None
 
-    # Get a copy of the data to avoid modifying the original
-    df = global_performance_df.copy()
+    df, _ = get_br_limited_graph_data(
+        global_performance_df,
+        [
+            "session_id",
+            "player.username",
+            "player.team",
+            "player.squad",
+            "player.auto_squad",
+            "player.tier_status",
+        ],
+        battle_rating_column="player.battle_rating",
+        require_valid_br_delta=True,
+    )
+    if df.empty:
+        print("No performance data available within the replay battle-rating limit")
+        return None
 
     # Apply squad flavor determination with session-based grouping
     df = add_squad_flavor_column(df)
