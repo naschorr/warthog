@@ -1,6 +1,7 @@
 from src.replay_data_explorer.graphs.initialization import *
 
 
+@ensure_visible_plot_title
 def create_swedish_enemy_heavy_tank_count_figure(
     player_performance_df: pd.DataFrame,
     global_performance_df: pd.DataFrame,
@@ -145,7 +146,7 @@ def create_swedish_enemy_heavy_tank_count_figure(
         title={"text": title, "x": 0.5, "xanchor": "center", "font": {"size": 16}},
         xaxis=dict(title="Match Start Time", type="date", tickformat="%b %Y"),
         yaxis=dict(title="Enemy Heavy Tank Fraction (%)"),
-        template="plotly_white",
+        template=PLOTLY_BASE_TEMPLATE_NAME,
         showlegend=True,
         legend=dict(groupclick="togglegroup"),
         bargap=0.2,

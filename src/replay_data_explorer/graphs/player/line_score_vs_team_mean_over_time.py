@@ -5,6 +5,7 @@ from src.replay_data_explorer.graphs.player.scatter_score_vs_team_mean import _c
 from src.replay_data_explorer.configuration.configuration_models import TransactionPremiumAccount
 
 
+@ensure_visible_plot_title
 def create_line_score_vs_team_mean_over_time(
     player_performance_df: pd.DataFrame,
     global_performance_df: pd.DataFrame,

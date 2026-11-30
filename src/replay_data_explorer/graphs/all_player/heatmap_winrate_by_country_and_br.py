@@ -1,6 +1,7 @@
 from src.replay_data_explorer.graphs.initialization import *
 
 
+@ensure_visible_plot_title
 def create_heatmap_winrate_by_country_and_br(
     global_performance_df: pd.DataFrame,
     *,

@@ -1,6 +1,7 @@
 from src.replay_data_explorer.graphs.initialization import *
 
 
+@ensure_visible_plot_title
 def create_all_player_bar_score_distribution(
     global_performance_df: pd.DataFrame,
     *,

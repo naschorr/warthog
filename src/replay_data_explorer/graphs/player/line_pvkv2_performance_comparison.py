@@ -66,6 +66,7 @@ def _calculate_team_avg_scores(player_df: pd.DataFrame, global_df: pd.DataFrame)
     return team_avg_scores
 
 
+@ensure_visible_plot_title
 def create_line_pvkv2_performance_comparison(
     player_performance_df: pd.DataFrame,
     global_performance_df: pd.DataFrame,

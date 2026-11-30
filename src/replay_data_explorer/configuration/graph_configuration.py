@@ -36,6 +36,47 @@ PLOTLY_COLOR_SCALE = [
 
 PLOTLY_SINGLE_COLOR = hex_to_rgba(BATTLE_RATING_TIER_COLORS[BattleRatingTier.BALANCED]["hex"], 0.75)
 
+PLOTLY_BASE_TEMPLATE_NAME = "warthog"
+PLOTLY_BASE_TITLE_Y = 0.92
+PLOTLY_AXIS_TITLE_STANDOFF = 20
+PLOTLY_BASE_TOP_MARGIN = 120
+PLOTLY_BASE_BOTTOM_MARGIN = 80
+PLOTLY_BASE_LAYOUT = {
+    "paper_bgcolor": "white",
+    "plot_bgcolor": "white",
+    "font": {"family": "Arial, sans-serif", "size": 12, "color": "#2a3f5f"},
+    "title": {
+        "x": 0.5,
+        "xanchor": "center",
+        "y": PLOTLY_BASE_TITLE_Y,
+        "yanchor": "top",
+        "font": {"size": 16},
+        "automargin": True,
+    },
+    "colorway": [PLOTLY_SINGLE_COLOR, PLOTLY_COLOR_SCALE[-1][1]],
+    "xaxis": {
+        "automargin": True,
+        "gridcolor": "lightgray",
+        "gridwidth": 1,
+        "title": {"standoff": PLOTLY_AXIS_TITLE_STANDOFF},
+        "zeroline": False,
+    },
+    "yaxis": {
+        "automargin": True,
+        "gridcolor": "lightgray",
+        "gridwidth": 1,
+        "title": {"standoff": PLOTLY_AXIS_TITLE_STANDOFF},
+        "zeroline": False,
+    },
+    "margin": {
+        "l": 80,
+        "r": 40,
+        "t": PLOTLY_BASE_TOP_MARGIN,
+        "b": PLOTLY_BASE_BOTTOM_MARGIN,
+        "pad": 10,
+    },
+}
+
 PLOTLY_CONCLUSION_COLORS = {
     "good": BATTLE_RATING_TIER_COLORS[BattleRatingTier.DOWNTIER]["hex"],
     "neutral": "#808080",

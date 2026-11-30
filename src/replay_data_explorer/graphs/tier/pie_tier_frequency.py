@@ -1,6 +1,7 @@
 from src.replay_data_explorer.graphs.initialization import *
 
 
+@ensure_visible_plot_title
 def create_pie_tier_frequency(player_performance_df: pd.DataFrame, *, player_name=None, country_filters=[]):
     """
     Create an interactive Plotly pie chart showing the frequency of each battle rating tier.

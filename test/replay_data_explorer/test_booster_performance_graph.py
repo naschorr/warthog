@@ -243,7 +243,7 @@ def test_booster_graph_shows_metric_lines_and_hoverable_colored_regions(monkeypa
     score_title = next(
         annotation.text
         for annotation in score_figure.layout.annotations
-        if annotation.y == 1.05
+        if annotation.y > 1
     )
     assert score_title.startswith("Score with Active Boosters<br>")
     assert "Player: Ranol" in score_title
@@ -252,17 +252,17 @@ def test_booster_graph_shows_metric_lines_and_hoverable_colored_regions(monkeypa
         assert any(
             "Boosted Battles: 66.7%" in annotation.text
             for annotation in figure.layout.annotations
-            if annotation.y == 1.05
+            if annotation.y > 1
         )
     kd_title = next(
         annotation.text
         for annotation in kd_figure.layout.annotations
-        if annotation.y == 1.05
+        if annotation.y > 1
     )
     win_rate_title = next(
         annotation.text
         for annotation in win_rate_figure.layout.annotations
-        if annotation.y == 1.05
+        if annotation.y > 1
     )
     assert kd_title.startswith("K/D Ratio with Active Boosters<br>")
     assert win_rate_title.startswith("Win Rate with Active Boosters<br>")
@@ -285,13 +285,13 @@ def test_booster_graph_shows_metric_lines_and_hoverable_colored_regions(monkeypa
         assert figure.layout.legend.xanchor == "left"
         assert figure.layout.margin.l == 100
         assert figure.layout.margin.r == 150
-        assert figure.layout.margin.t == 80
+        assert figure.layout.margin.t == 120
         assert figure.layout.margin.b == 140
         assert figure.layout.margin.pad == 10
         assert figure.layout.xaxis.automargin is True
         assert figure.layout.yaxis.automargin is True
         assert figure.layout.title.text == ""
-        assert any(annotation.y == 1.05 for annotation in figure.layout.annotations)
+        assert any(annotation.y > 1 for annotation in figure.layout.annotations)
         assert figure.layout.xaxis.title.text == "Replay time"
         note = figure.layout.annotations[0]
         assert note.y == pytest.approx(-0.35)
@@ -622,14 +622,12 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
     assert figure.layout.xaxis.title.text in (None, "")
     assert "Effective booster strength" in figure.layout.xaxis2.title.text
     dose_title = next(
-        annotation.text
-        for annotation in figure.layout.annotations
-        if annotation.y == 1.05
+        annotation.text for annotation in figure.layout.annotations if annotation.y > 1
     )
     assert "Test Player" in dose_title
     assert "Battles" in dose_title
     assert figure.layout.title.text == ""
-    assert any(annotation.y == 1.05 for annotation in figure.layout.annotations)
+    assert any(annotation.y > 1 for annotation in figure.layout.annotations)
     assert figure.layout.xaxis.gridcolor == "lightgray"
     assert figure.layout.yaxis.gridcolor == "lightgray"
     assert figure.layout.xaxis.automargin is True
@@ -641,7 +639,7 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
     assert "Dotted lines show the 0%" in figure.layout.annotations[2].text
     assert figure.layout.margin.l == 100
     assert figure.layout.margin.r == 40
-    assert figure.layout.margin.t == 80
+    assert figure.layout.margin.t == 120
     assert figure.layout.margin.b == 100
     assert figure.layout.margin.pad == 10
     assert figure.layout.height == 680
@@ -674,10 +672,9 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
         assert dose_response_figure.layout.height == 680
         assert dose_response_figure.layout.title.text == ""
         assert any(
-            annotation.y == 1.05
-            for annotation in dose_response_figure.layout.annotations
+            annotation.y > 1 for annotation in dose_response_figure.layout.annotations
         )
-        assert dose_response_figure.layout.margin.t == 80
+        assert dose_response_figure.layout.margin.t == 120
         assert dose_response_figure.layout.margin.b == 100
         reference_lines = _dotted_reference_lines(dose_response_figure)
         assert len(reference_lines) == 2
@@ -759,10 +756,8 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
         assert cohort_figure is not None
         assert cohort_figure.layout.height == 520
         assert cohort_figure.layout.title.text == ""
-        assert any(
-            annotation.y == 1.05 for annotation in cohort_figure.layout.annotations
-        )
-        assert cohort_figure.layout.margin.t == 80
+        assert any(annotation.y > 1 for annotation in cohort_figure.layout.annotations)
+        assert cohort_figure.layout.margin.t == 120
         assert cohort_figure.layout.margin.b == 100
         assert cohort_figure.layout.xaxis.automargin is True
         assert cohort_figure.layout.yaxis.automargin is True

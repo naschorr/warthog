@@ -2,6 +2,7 @@ from src.replay_data_explorer.graphs.squad.common.squad_flavor import add_squad_
 from src.replay_data_explorer.graphs.initialization import *
 
 
+@ensure_visible_plot_title
 def create_bar_squad_br_delta(
     global_performance_df: pd.DataFrame, *, player_name, display_player_name=None, country_filters=[]
 ):

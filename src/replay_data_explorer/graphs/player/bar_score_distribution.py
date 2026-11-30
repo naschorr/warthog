@@ -1,6 +1,7 @@
 from src.replay_data_explorer.graphs.initialization import *
 
 
+@ensure_visible_plot_title
 def create_bar_score_distribution(player_performance_df: pd.DataFrame, *, player_name=None, country_filters=[]):
     """
     Create an interactive Plotly stacked bar chart showing score distribution by battle outcome.

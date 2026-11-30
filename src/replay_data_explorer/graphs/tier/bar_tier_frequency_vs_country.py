@@ -1,6 +1,7 @@
 from src.replay_data_explorer.graphs.initialization import *
 
 
+@ensure_visible_plot_title
 def create_bar_tier_frequency_vs_country(player_performance_df: pd.DataFrame, *, player_name=None, country_filters=[]):
     """
     Create an interactive Plotly stacked bar chart showing tier frequency percentages by country.

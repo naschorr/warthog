@@ -2,6 +2,7 @@ from src.replay_data_explorer.graphs.initialization import *
 from src.replay_data_explorer.enums import BattleRatingTier
 
 
+@ensure_visible_plot_title
 def create_heatmap_tier_frequency_by_country_and_player_br(
     global_performance_df: pd.DataFrame,
     *,

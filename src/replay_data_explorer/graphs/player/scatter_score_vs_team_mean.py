@@ -1,6 +1,7 @@
 from src.replay_data_explorer.graphs.initialization import *
 
 
+@ensure_visible_plot_title
 def create_scatter_score_vs_team_mean(
     player_performance_df: pd.DataFrame,
     global_performance_df: pd.DataFrame,

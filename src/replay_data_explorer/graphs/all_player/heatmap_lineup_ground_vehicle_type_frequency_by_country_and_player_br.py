@@ -17,6 +17,7 @@ GROUND_VEHICLE_TYPE_COLORS = {
 }
 
 
+@ensure_visible_plot_title
 def create_heatmap_lineup_ground_vehicle_type_frequency_by_country_and_player_br(
     global_performance_df: pd.DataFrame,
     *,

@@ -4,6 +4,7 @@ from src.replay_data_explorer.graphs.initialization import *
 from src.replay_data_explorer.configuration.configuration_models import TransactionPremiumAccount
 
 
+@ensure_visible_plot_title
 def create_line_win_rate_over_time(
     player_performance_df: pd.DataFrame,
     *,

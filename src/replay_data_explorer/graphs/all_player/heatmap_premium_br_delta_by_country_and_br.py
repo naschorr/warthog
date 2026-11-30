@@ -1,6 +1,7 @@
 from src.replay_data_explorer.graphs.initialization import *
 
 
+@ensure_visible_plot_title
 def create_heatmap_premium_br_delta_by_country_and_br(
     global_performance_df: pd.DataFrame, *, country_filters=[]
 ):

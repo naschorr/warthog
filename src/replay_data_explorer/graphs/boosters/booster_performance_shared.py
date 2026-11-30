@@ -11,6 +11,7 @@ from plotly.subplots import make_subplots
 
 from src.common.enums import Country
 from src.replay_data_explorer.graphs.initialization import (
+    add_visible_plot_title,
     config,
     get_graph_width,
     title_builder,
@@ -439,7 +440,6 @@ def _create_booster_performance_figure(
         )
         figure.update_xaxes(
             title_text="Replay time",
-            title_standoff=10,
             automargin=True,
             showticklabels=True,
             gridcolor="lightgray",
@@ -448,7 +448,6 @@ def _create_booster_performance_figure(
         figure.update_yaxes(
             title_text=axis_title,
             range=axis_range,
-            title_standoff=10,
             automargin=True,
             gridcolor="lightgray",
         )
@@ -735,19 +734,7 @@ def _build_booster_figure_title(
 
 
 def _add_booster_figure_title(figure: go.Figure, title: str) -> None:
-    figure.update_layout(title_text="")
-    figure.add_annotation(
-        x=0.5,
-        y=1.05,
-        xref="paper",
-        yref="paper",
-        text=title,
-        showarrow=False,
-        font=dict(size=16),
-        xanchor="center",
-        yanchor="bottom",
-        align="center",
-    )
+    add_visible_plot_title(figure, title)
 
 
 def _create_booster_dose_response_figure(
@@ -956,7 +943,6 @@ def _create_booster_dose_response_figure(
             categoryorder="array",
             categoryarray=labels,
             tickangle=45 if len(labels) > 7 else 0,
-            title_standoff=10,
             automargin=True,
             gridcolor="lightgray",
             gridwidth=1,
@@ -966,7 +952,6 @@ def _create_booster_dose_response_figure(
         )
         figure.update_yaxes(
             title_text="Win rate (%)" if is_win_rate else metric_name,
-            title_standoff=10,
             automargin=True,
             ticksuffix="%" if is_win_rate else "",
             gridcolor="lightgray",
@@ -1208,7 +1193,6 @@ def create_booster_activation_cohort_figure(
     )
     figure.update_xaxes(
         title_text="Booster activation cohort",
-        title_standoff=10,
         categoryorder="array",
         categoryarray=labels,
         automargin=True,
@@ -1218,7 +1202,6 @@ def create_booster_activation_cohort_figure(
     )
     figure.update_yaxes(
         title_text="Win rate (%)" if is_win_rate else metric_name,
-        title_standoff=10,
         automargin=True,
         ticksuffix="%" if is_win_rate else "",
         gridcolor="lightgray",

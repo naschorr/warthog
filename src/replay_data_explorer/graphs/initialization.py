@@ -2,9 +2,10 @@ import json
 import sys
 import os
 import datetime
+from functools import wraps
 from pathlib import Path
 from collections import Counter, OrderedDict, defaultdict
-from typing import Optional
+from typing import Callable, Optional, ParamSpec
 from enum import Enum
 
 # Import third-party libraries
@@ -14,6 +15,7 @@ import numpy as np
 # Import Plotly for interactive visualizations
 import plotly.express as px
 import plotly.graph_objects as go
+import plotly.io as pio
 import plotly.offline as pyo
 from plotly.subplots import make_subplots
 
@@ -30,6 +32,104 @@ from src.replay_data_explorer.services import BattleRatingTierClassifier, DataFi
 from src.replay_data_explorer.common import hex_to_rgba
 from src.replay_data_explorer.configuration.graph_configuration import *
 
+
+pio.templates[PLOTLY_BASE_TEMPLATE_NAME] = go.layout.Template(
+    layout=PLOTLY_BASE_LAYOUT,
+    data={"heatmap": [go.Heatmap(colorscale=PLOTLY_COLOR_SCALE)]},
+)
+pio.templates.default = PLOTLY_BASE_TEMPLATE_NAME
+
+P = ParamSpec("P")
+_PLOT_TITLE_TOP_CLEARANCE = 40
+_PLOT_TITLE_HEIGHT_WITH_SUBTITLE = 36
+_PLOT_TITLE_HEIGHT = 18
+
+
+def apply_shared_graph_spacing(figure: go.Figure) -> None:
+    figure.for_each_xaxis(
+        lambda axis: axis.update(
+            automargin=True,
+            title={"standoff": PLOTLY_AXIS_TITLE_STANDOFF},
+        )
+    )
+    figure.for_each_yaxis(
+        lambda axis: axis.update(
+            automargin=True,
+            title={"standoff": PLOTLY_AXIS_TITLE_STANDOFF},
+        )
+    )
+
+    top_margin = figure.layout.margin.t
+    bottom_margin = figure.layout.margin.b
+    figure.update_layout(
+        margin={
+            "t": max(
+                top_margin if top_margin is not None else PLOTLY_BASE_TOP_MARGIN,
+                PLOTLY_BASE_TOP_MARGIN,
+            ),
+            "b": max(
+                (
+                    bottom_margin
+                    if bottom_margin is not None
+                    else PLOTLY_BASE_BOTTOM_MARGIN
+                ),
+                PLOTLY_BASE_BOTTOM_MARGIN,
+            ),
+        }
+    )
+
+
+def _get_visible_plot_title_y(figure: go.Figure, title: str) -> float:
+    top_margin = figure.layout.margin.t or PLOTLY_BASE_TOP_MARGIN
+    bottom_margin = figure.layout.margin.b or PLOTLY_BASE_BOTTOM_MARGIN
+    figure_height = figure.layout.height or 450
+    plot_height = figure_height - top_margin - bottom_margin
+    if plot_height <= 0:
+        raise ValueError(
+            "Figure height must exceed its top and bottom margins to place the title"
+        )
+
+    title_height = (
+        _PLOT_TITLE_HEIGHT_WITH_SUBTITLE if "<br>" in title else _PLOT_TITLE_HEIGHT
+    )
+    return 1 + (top_margin - title_height - _PLOT_TITLE_TOP_CLEARANCE) / plot_height
+
+
+def add_visible_plot_title(figure: go.Figure, title: str) -> None:
+    apply_shared_graph_spacing(figure)
+    figure.update_layout(title_text="")
+    figure.add_annotation(
+        x=0.5,
+        y=_get_visible_plot_title_y(figure, title),
+        xref="paper",
+        yref="paper",
+        text=title,
+        showarrow=False,
+        font=dict(size=16),
+        xanchor="center",
+        yanchor="bottom",
+        align="center",
+    )
+
+
+def ensure_visible_plot_title(
+    graph_factory: Callable[P, Optional[go.Figure]],
+) -> Callable[P, Optional[go.Figure]]:
+    @wraps(graph_factory)
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> Optional[go.Figure]:
+        figure = graph_factory(*args, **kwargs)
+        if figure is None:
+            return None
+
+        title = figure.layout.title.text
+        if not title:
+            apply_shared_graph_spacing(figure)
+            return figure
+
+        add_visible_plot_title(figure, title)
+        return figure
+
+    return wrapper
 
 def get_battle_rating_axis_options(battle_ratings: pd.Series) -> dict[str, object]:
     """Return shared BR ticks and half-step padding for numeric BR axes."""

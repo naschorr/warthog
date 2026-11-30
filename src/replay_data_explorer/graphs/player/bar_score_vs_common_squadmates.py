@@ -1,6 +1,7 @@
 from src.replay_data_explorer.graphs.initialization import *
 
 
+@ensure_visible_plot_title
 def create_bar_score_vs_common_squadmates(
     global_performance_df: pd.DataFrame,
     *,
