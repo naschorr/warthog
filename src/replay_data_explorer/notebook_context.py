@@ -2,7 +2,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
-from confiddle import Confiddle, ConfiddleConfigModel, JsonProviderConfig, ProviderConfigModel
+from confiddle import (
+    Confiddle,
+    ConfiddleConfigModel,
+    JsonProviderConfig,
+    ProviderConfigModel,
+)
 
 from src.common.configuration import WarthogConfig
 from src.common.factories import ServiceFactory
@@ -25,6 +30,7 @@ def load_notebook_context(
     config_directory: Path,
     *,
     include_booster_history: bool = False,
+    include_all_global_countries: bool = False,
 ) -> ReplayExplorerNotebookContext:
     confiddle = Confiddle(
         ConfiddleConfigModel(
@@ -48,8 +54,11 @@ def load_notebook_context(
         if include_booster_history
         else pd.DataFrame()
     )
+    global_country_filters = (
+        [] if include_all_global_countries else config.country_filters
+    )
     global_performance_df = data_loaders.get_global_performance_data(
-        config.country_filters, release_loaded_replays=True
+        global_country_filters, release_loaded_replays=True
     )
 
     return ReplayExplorerNotebookContext(

@@ -9,8 +9,12 @@ from src.replay_data_explorer import notebook_context
 
 
 @pytest.mark.parametrize("include_booster_history", [False, True])
+@pytest.mark.parametrize("include_all_global_countries", [False, True])
 def test_load_notebook_context_builds_shared_notebook_data(
-    monkeypatch, tmp_path: Path, include_booster_history: bool
+    monkeypatch,
+    tmp_path: Path,
+    include_booster_history: bool,
+    include_all_global_countries: bool,
 ) -> None:
     country_filters = ["USA"]
     config = SimpleNamespace(
@@ -29,7 +33,9 @@ def test_load_notebook_context_builds_shared_notebook_data(
     confiddle_instance.load_config.return_value = warthog_config
     confiddle = Mock(return_value=confiddle_instance)
     service_factory_instance = Mock()
-    service_factory_instance.get_replay_manager_service.return_value = replay_manager_service
+    service_factory_instance.get_replay_manager_service.return_value = (
+        replay_manager_service
+    )
     service_factory = Mock(return_value=service_factory_instance)
     data_loaders = Mock()
     data_loaders.get_player_performance_data.side_effect = [
@@ -40,12 +46,17 @@ def test_load_notebook_context_builds_shared_notebook_data(
 
     monkeypatch.setattr(notebook_context, "Confiddle", confiddle)
     monkeypatch.setattr(notebook_context, "ServiceFactory", service_factory)
-    monkeypatch.setattr(notebook_context, "DataLoaders", Mock(return_value=data_loaders))
-    monkeypatch.setattr(notebook_context, "GraphExporter", Mock(return_value=graph_exporter))
+    monkeypatch.setattr(
+        notebook_context, "DataLoaders", Mock(return_value=data_loaders)
+    )
+    monkeypatch.setattr(
+        notebook_context, "GraphExporter", Mock(return_value=graph_exporter)
+    )
 
     context = notebook_context.load_notebook_context(
         tmp_path,
         include_booster_history=include_booster_history,
+        include_all_global_countries=include_all_global_countries,
     )
 
     assert context.config is config
@@ -61,7 +72,10 @@ def test_load_notebook_context_builds_shared_notebook_data(
     if include_booster_history:
         expected_player_calls.append(call("Ranol"))
     data_loaders.get_player_performance_data.assert_has_calls(expected_player_calls)
-    assert data_loaders.get_player_performance_data.call_count == len(expected_player_calls)
+    assert data_loaders.get_player_performance_data.call_count == len(
+        expected_player_calls
+    )
     data_loaders.get_global_performance_data.assert_called_once_with(
-        country_filters, release_loaded_replays=True
+        [] if include_all_global_countries else country_filters,
+        release_loaded_replays=True,
     )
