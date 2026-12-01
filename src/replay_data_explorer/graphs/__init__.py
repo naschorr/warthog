@@ -3,7 +3,12 @@ from .player.scatter_score_vs_br import create_scatter_score_vs_br
 from .player.heatmap_score_by_country_and_br import (
     create_heatmap_score_by_country_and_br as create_player_score_heatmap_by_country_and_br,
 )
-from .player.heatmap_br_delta_by_country_and_br import create_heatmap_br_delta_by_country_and_br
+from .player.heatmap_br_delta_by_country_and_br import (
+    create_heatmap_br_delta_by_country_and_br,
+)
+from .player.heatmap_country_team_score_delta import (
+    create_heatmap_country_team_score_delta,
+)
 from .player.bar_score_vs_map import create_bar_score_vs_map
 from .player.bar_score_vs_common_squadmates import create_bar_score_vs_common_squadmates
 from .player.heatmap_winrate_by_country_and_br import (
@@ -11,6 +16,9 @@ from .player.heatmap_winrate_by_country_and_br import (
 )
 from .player.scatter_score_vs_team_mean import create_scatter_score_vs_team_mean
 from .player.line_win_rate_over_time import create_line_win_rate_over_time
+from .player.line_score_vs_team_mean_over_time import (
+    create_line_score_vs_team_mean_over_time,
+)
 from .player.line_pvkv2_performance_comparison import (
     create_line_pvkv2_performance_comparison,
 )
@@ -25,7 +33,6 @@ from .boosters import (
     create_score_booster_dose_response,
     create_win_rate_booster_dose_response,
 )
-from .player.line_score_vs_team_mean_over_time import create_line_score_vs_team_mean_over_time
 from .player.swedish_enemy_heavy_tank_count import (
     create_swedish_enemy_heavy_tank_count_figure,
 )
@@ -60,7 +67,12 @@ from .all_player.heatmap_premium_score_delta_by_country_and_br import (
 from .all_player.heatmap_br_delta_by_country_and_br import (
     create_heatmap_br_delta_by_country_and_br as create_all_player_heatmap_br_delta_by_country_and_br,
 )
-
+from .all_player.heatmap_queue_time_by_country_and_br import (
+    create_heatmap_queue_time_by_country_and_br as create_all_player_heatmap_queue_time_by_country_and_br,
+)
+from .all_player.heatmap_premium_vehicle_kills_by_country_and_br import (
+    create_heatmap_premium_vehicle_kills_by_country_and_br as create_all_player_heatmap_premium_vehicle_kills_by_country_and_br,
+)
 from .tier.bar_tier_distribution import create_bar_tier_distribution
 from .tier.pie_tier_frequency import create_pie_tier_frequency
 from .tier.bar_tier_frequency_vs_country import create_bar_tier_frequency_vs_country
@@ -91,6 +103,7 @@ __all__ = [
     "create_player_score_heatmap_by_country_and_br",
     "create_player_winrate_heatmap_by_country_and_br",
     "create_heatmap_br_delta_by_country_and_br",
+    "create_heatmap_country_team_score_delta",
     "create_bar_score_vs_map",
     "create_bar_score_vs_common_squadmates",
     # All Players
@@ -99,17 +112,19 @@ __all__ = [
     "create_all_player_heatmap_winrate_by_country_and_br",
     "create_all_player_heatmap_winrate_by_country_and_player_br",
     "create_all_player_heatmap_lineup_ground_vehicle_type_frequency_by_country_and_player_br",
+    "create_all_player_heatmap_tier_frequency_by_country_and_player_br",
     "create_all_player_heatmap_one_death_leave_rate_by_country_and_br",
     "create_all_player_heatmap_premium_br_delta_by_country_and_br",
     "create_all_player_heatmap_premium_score_delta_by_country_and_br",
     "create_all_player_heatmap_br_delta_by_country_and_br",
+    "create_all_player_heatmap_queue_time_by_country_and_br",
+    "create_all_player_heatmap_premium_vehicle_kills_by_country_and_br",
     # Tier
     "create_bar_tier_distribution",
     "create_line_br_delta_over_time",
     "create_pie_tier_frequency",
     "create_bar_tier_frequency_vs_country",
     "create_bar_tier_frequency_vs_br",
-    "create_all_player_heatmap_tier_frequency_by_country_and_player_br",
     # Squad
     "create_bar_squad_performance",
     "create_bar_squad_win_rate",
