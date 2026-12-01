@@ -24,10 +24,14 @@ from src.replay_data_explorer.graphs.player.heatmap_winrate_by_country_and_br im
     create_heatmap_winrate_by_country_and_br,
 )
 from src.replay_data_explorer.graphs.player.scatter_score_vs_team_mean import create_scatter_score_vs_team_mean
+from src.replay_data_explorer.graphs.squad.bar_squad_tier_distribution import (
+    create_bar_squad_tier_distribution,
+)
 from src.replay_data_explorer.graphs.tier.bar_tier_frequency_vs_br import create_bar_tier_frequency_vs_br
 from src.replay_data_explorer.graphs.tier.bar_tier_frequency_vs_country import (
     create_bar_tier_frequency_vs_country,
 )
+from src.replay_data_explorer.graphs.tier.pie_tier_frequency import create_pie_tier_frequency
 
 
 def test_br_limited_graph_data_filters_invalid_countries_when_requested() -> None:
@@ -329,3 +333,65 @@ def test_tier_frequency_by_country_ignores_rows_without_valid_country() -> None:
 
     assert figure is not None
     assert {country for trace in figure.data for country in trace.x} == {"USA"}
+
+
+def test_tier_frequency_pie_ignores_player_brs_above_replay_br() -> None:
+    performance_df = pd.DataFrame(
+        [
+            {
+                "battle_rating": 4.3,
+                "player.battle_rating": 4.0,
+                "player.battle_rating_delta": -0.3,
+                "player.tier_status": BattleRatingTier.UPTIER.value,
+            },
+            {
+                "battle_rating": 4.0,
+                "player.battle_rating": 4.3,
+                "player.battle_rating_delta": 0.3,
+                "player.tier_status": BattleRatingTier.DOWNTIER.value,
+            },
+        ]
+    )
+
+    figure = create_pie_tier_frequency(performance_df)
+
+    assert figure is not None
+    assert sum(figure.data[0].values) == 1
+    assert figure.data[0].labels == ("Uptier",)
+
+
+def test_squad_tier_distribution_ignores_player_brs_above_replay_br() -> None:
+    performance_df = pd.DataFrame(
+        [
+            {
+                "session_id": "valid",
+                "battle_rating": 4.3,
+                "player.username": "Ranol",
+                "player.team": 1,
+                "player.squad": "",
+                "player.auto_squad": False,
+                "player.battle_rating": 4.0,
+                "player.battle_rating_delta": -0.3,
+                "player.tier_status": BattleRatingTier.UPTIER.value,
+            },
+            {
+                "session_id": "invalid",
+                "battle_rating": 4.0,
+                "player.username": "Ranol",
+                "player.team": 1,
+                "player.squad": "",
+                "player.auto_squad": False,
+                "player.battle_rating": 4.3,
+                "player.battle_rating_delta": 0.3,
+                "player.tier_status": BattleRatingTier.DOWNTIER.value,
+            },
+        ]
+    )
+
+    figure = create_bar_squad_tier_distribution(performance_df, player_name="Ranol")
+
+    assert figure is not None
+    assert any(
+        "Battles: 1" in annotation.text for annotation in figure.layout.annotations
+    )
+    assert sum(trace.y[0] for trace in figure.data) == 100
