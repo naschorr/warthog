@@ -23,6 +23,9 @@ from src.replay_data_explorer.graphs.all_player.heatmap_score_by_country_and_br 
 from src.replay_data_explorer.graphs.player.heatmap_winrate_by_country_and_br import (
     create_heatmap_winrate_by_country_and_br,
 )
+from src.replay_data_explorer.graphs.tier.heatmap_tier_frequency_by_country_and_single_player_br import (
+    create_heatmap_tier_frequency_by_country_and_single_player_br,
+)
 from src.replay_data_explorer.graphs.player.scatter_score_vs_team_mean import create_scatter_score_vs_team_mean
 from src.replay_data_explorer.graphs.squad.bar_squad_tier_distribution import (
     create_bar_squad_tier_distribution,
@@ -366,6 +369,70 @@ def test_player_winrate_heatmap_notes_battle_count_difference() -> None:
     assert "<br>" not in note.text
     assert note.y <= -0.28
     assert figure.layout.margin.b >= 135
+
+
+def test_author_tier_frequency_heatmap_uses_author_rows_and_player_br_ceiling() -> None:
+    performance_df = pd.DataFrame(
+        [
+            {
+                "session_id": f"valid-{index}",
+                "battle_rating": 4.3,
+                "player.battle_rating": 4.0,
+                "player.battle_rating_delta": -0.3,
+                "player.username": "Ranol",
+                "player.country": "Germany",
+                "player.tier_status": tier.value,
+            }
+            for index, tier in enumerate(
+                [
+                    BattleRatingTier.UPTIER,
+                    BattleRatingTier.BALANCED,
+                    BattleRatingTier.DOWNTIER,
+                ]
+            )
+        ]
+        + [
+            {
+                "session_id": "above-replay-br",
+                "battle_rating": 4.0,
+                "player.battle_rating": 4.3,
+                "player.battle_rating_delta": 0.3,
+                "player.username": "Ranol",
+                "player.country": "Germany",
+                "player.tier_status": BattleRatingTier.UPTIER.value,
+            },
+            {
+                "session_id": "other-player",
+                "battle_rating": 4.3,
+                "player.battle_rating": 4.0,
+                "player.battle_rating_delta": -0.3,
+                "player.username": "OtherPlayer",
+                "player.country": "Germany",
+                "player.tier_status": BattleRatingTier.BALANCED.value,
+            },
+        ]
+    )
+
+    figure = create_heatmap_tier_frequency_by_country_and_single_player_br(
+        performance_df,
+        player_name="Ranol",
+        min_appearances=1,
+    )
+
+    assert figure is not None
+    pie_traces = [trace for trace in figure.data if trace.type == "pie"]
+    assert len(pie_traces) == 1
+    assert sum(pie_traces[0].values) == 3
+    assert all("Germany" in text for text in pie_traces[0].hovertext)
+    assert all("Player: Ranol" in text for text in pie_traces[0].hovertext)
+    assert all("Battles: 1" in text for text in pie_traces[0].hovertext)
+    assert all("Players:" not in text for text in pie_traces[0].hovertext)
+    assert any("Player: Ranol" in annotation.text for annotation in figure.layout.annotations)
+    assert any("Battles: 3" in annotation.text for annotation in figure.layout.annotations)
+    assert all(
+        "Max Player BR" not in annotation.text
+        for annotation in figure.layout.annotations
+    )
 
 
 def test_tier_frequency_pie_ignores_player_brs_above_replay_br() -> None:
