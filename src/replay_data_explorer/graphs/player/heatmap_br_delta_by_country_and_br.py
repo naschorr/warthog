@@ -3,7 +3,11 @@ from src.replay_data_explorer.graphs.initialization import *
 
 @ensure_visible_plot_title
 def create_heatmap_br_delta_by_country_and_br(
-    player_performance_df: pd.DataFrame, *, player_name=None, country_filters=[]
+    player_performance_df: pd.DataFrame,
+    *,
+    player_name=None,
+    country_filters=[],
+    min_appearances: int = MINIMUM_ITEMS_FOR_PLOTTING,
 ):
     """
     Create an interactive Plotly heatmap showing mean battle rating delta by country and battle rating for a specific player.
@@ -52,7 +56,8 @@ def create_heatmap_br_delta_by_country_and_br(
     count_pivot = count_pivot.reindex(index=available_countries, columns=available_brs).fillna(0)
 
     # Prepare data for the heatmap
-    z_values = delta_pivot.values
+    visible_delta_pivot = delta_pivot.where(count_pivot >= min_appearances)
+    z_values = visible_delta_pivot.to_numpy(copy=True)
     x_values = [f"{br:.1f}" for br in available_brs]
     y_values = available_countries
 
@@ -63,8 +68,13 @@ def create_heatmap_br_delta_by_country_and_br(
         for j, br in enumerate(available_brs):
             delta = delta_pivot.iloc[i, j]
             count = count_pivot.iloc[i, j]
-            if pd.isna(delta):
-                row_text.append(f"Country: {country}<br>" + f"Player Battle Rating: {br:.1f}<br>")
+            if count < min_appearances:
+                row_text.append(
+                    f"Country: {country}<br>"
+                    f"Player Battle Rating: {br:.1f}<br>"
+                    f"Insufficient data (< {min_appearances} appearances)<br>"
+                    f"Battles: {int(count)}"
+                )
             else:
                 tier_status = battle_rating_tier_display_builder.get_battle_rating_tier_display_from_delta(delta)
 
@@ -96,6 +106,7 @@ def create_heatmap_br_delta_by_country_and_br(
     title_filters = OrderedDict()
     if player_name:
         title_filters["Player"] = player_name
+    title_filters["Min Appearances"] = str(min_appearances)
     title_filters["Total Battles"] = str(len(df))
     if country_filters:
         title_filters[f"Countr{'y' if len(country_filters) == 1 else 'ies'}"] = ", ".join(
@@ -125,7 +136,7 @@ def create_heatmap_br_delta_by_country_and_br(
         for j, br in enumerate(available_brs):
             delta = delta_pivot.iloc[i, j]
             count = count_pivot.iloc[i, j]
-            if not pd.isna(delta):
+            if not pd.isna(delta) and count >= min_appearances:
                 annotations.append(
                     dict(
                         x=j,  # Use index for proper centering

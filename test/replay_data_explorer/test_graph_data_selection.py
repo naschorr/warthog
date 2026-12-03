@@ -435,6 +435,58 @@ def test_author_tier_frequency_heatmap_uses_author_rows_and_player_br_ceiling() 
     )
 
 
+def test_player_country_br_heatmaps_filter_sparse_cells_and_show_minimum() -> None:
+    performance_df = pd.DataFrame(
+        [
+            {
+                "battle_rating": 3.0,
+                "player.battle_rating": 3.0,
+                "player.battle_rating_delta": delta,
+                "player.country": country,
+                "player.score": score,
+                "player.tier_status": BattleRatingTier.UPTIER.value,
+                "status": status,
+            }
+            for country, delta, score, status in [
+                ("USA", 0.0, 100, "success"),
+                ("USA", -0.3, 300, "failure"),
+                ("Germany", 0.0, 1000, "success"),
+            ]
+        ]
+    )
+
+    figures = [
+        create_heatmap_score_by_country_and_br(
+            performance_df, min_appearances=2
+        ),
+        create_heatmap_winrate_by_country_and_br(
+            performance_df, min_appearances=2
+        ),
+        create_heatmap_br_delta_by_country_and_br(
+            performance_df, min_appearances=2
+        ),
+    ]
+
+    for figure in figures:
+        assert figure is not None
+        countries = list(figure.data[0].y)
+        sparse_country_index = countries.index("Germany")
+        populated_country_index = countries.index("USA")
+        assert any(
+            "Min Appearances: 2" in annotation.text
+            for annotation in figure.layout.annotations
+        )
+        assert pd.isna(figure.data[0].z[sparse_country_index][0])
+        assert (
+            "Insufficient data (< 2 appearances)"
+            in figure.data[0].customdata[sparse_country_index][0]
+        )
+
+    assert figures[0].data[0].z[populated_country_index][0] == 200
+    assert figures[1].data[0].z[populated_country_index][0] == 50
+    assert figures[2].data[0].z[populated_country_index][0] == -0.15
+
+
 def test_tier_frequency_pie_ignores_player_brs_above_replay_br() -> None:
     performance_df = pd.DataFrame(
         [

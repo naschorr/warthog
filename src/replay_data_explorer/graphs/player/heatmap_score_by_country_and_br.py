@@ -3,7 +3,11 @@ from src.replay_data_explorer.graphs.initialization import *
 
 @ensure_visible_plot_title
 def create_heatmap_score_by_country_and_br(
-    player_performance_df: pd.DataFrame, *, player_name=None, country_filters=[]
+    player_performance_df: pd.DataFrame,
+    *,
+    player_name=None,
+    country_filters=[],
+    min_appearances: int = MINIMUM_ITEMS_FOR_PLOTTING,
 ):
     """
     Create an interactive Plotly heatmap showing mean scores by country and battle rating.
@@ -50,7 +54,10 @@ def create_heatmap_score_by_country_and_br(
     count_pivot = count_pivot.reindex(index=available_countries, columns=available_brs).fillna(0)
 
     # Prepare data for the heatmap
-    z_values = score_pivot.values
+    visible_score_pivot = score_pivot.where(count_pivot >= min_appearances)
+    z_values = visible_score_pivot.to_numpy(copy=True)
+    score_min = visible_score_pivot.min().min()
+    score_max = visible_score_pivot.max().max()
     x_values = [f"{br:.1f}" for br in available_brs]
     y_values = available_countries
 
@@ -61,8 +68,13 @@ def create_heatmap_score_by_country_and_br(
         for j, br in enumerate(available_brs):
             score = score_pivot.iloc[i, j]
             count = count_pivot.iloc[i, j]
-            if pd.isna(score):
-                row_text.append(f"Country: {country}<br>Player Battle Rating: {br:.1f}<br>No data")
+            if count < min_appearances:
+                row_text.append(
+                    f"Country: {country}<br>"
+                    f"Player Battle Rating: {br:.1f}<br>"
+                    f"Insufficient data (< {min_appearances} appearances)<br>"
+                    f"Battles: {int(count)}"
+                )
             else:
                 row_text.append(
                     f"Country: {country}<br>"
@@ -83,8 +95,8 @@ def create_heatmap_score_by_country_and_br(
             customdata=hover_text,
             showscale=True,
             colorbar=dict(title=dict(text="Mean Score", font=dict(size=12)), tickfont=dict(size=10)),
-            zmin=score_pivot.min().min(),  # Min of the mean scores
-            zmax=score_pivot.max().max(),  # Max of the mean scores
+            zmin=float(score_min) if pd.notna(score_min) else None,
+            zmax=float(score_max) if pd.notna(score_max) else None,
             xgap=1,  # Add small gap between cells
             ygap=1,  # Add small gap between cells
         )
@@ -94,6 +106,7 @@ def create_heatmap_score_by_country_and_br(
     title_filters = OrderedDict()
     if player_name:
         title_filters["Player"] = player_name
+    title_filters["Min Appearances"] = str(min_appearances)
     title_filters["Battles"] = len(df)
     if country_filters:
         title_filters[f"Countr{'y' if len(country_filters) == 1 else 'ies'}"] = ", ".join(
@@ -123,7 +136,7 @@ def create_heatmap_score_by_country_and_br(
         for j, br in enumerate(available_brs):
             score = score_pivot.iloc[i, j]
             count = count_pivot.iloc[i, j]
-            if not pd.isna(score) and count > 0:
+            if not pd.isna(score) and count >= min_appearances:
                 annotations.append(
                     dict(
                         x=j,  # Use index for proper centering
