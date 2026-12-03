@@ -3,7 +3,11 @@ from src.replay_data_explorer.graphs.initialization import *
 
 @ensure_visible_plot_title
 def create_heatmap_winrate_by_country_and_br(
-    player_performance_df: pd.DataFrame, *, player_name=None, country_filters=[]
+    player_performance_df: pd.DataFrame,
+    *,
+    player_name=None,
+    country_filters=[],
+    min_appearances: int = MINIMUM_ITEMS_FOR_PLOTTING,
 ):
     """
     Create an interactive Plotly heatmap showing the player's win rate by country and battle rating.
@@ -74,7 +78,8 @@ def create_heatmap_winrate_by_country_and_br(
     wins_pivot = wins_pivot.reindex(index=available_countries, columns=available_brs).fillna(0)
 
     # Prepare data for the heatmap
-    z_values = winrate_pivot.values
+    z_values = winrate_pivot.to_numpy(copy=True)
+    z_values[appearances_pivot.to_numpy() < min_appearances] = np.nan
     x_values = [f"{br:.1f}" for br in available_brs]
     y_values = available_countries
 
@@ -86,7 +91,7 @@ def create_heatmap_winrate_by_country_and_br(
             win_rate = winrate_pivot.iloc[i, j]
             appearances = appearances_pivot.iloc[i, j]
             wins = wins_pivot.iloc[i, j]
-            if pd.notna(win_rate) and appearances > 0:
+            if pd.notna(appearances) and appearances >= min_appearances:
                 row.append(
                     f"Country: {country}<br>"
                     f"Player Battle Rating: {br:.1f}<br>"
@@ -94,8 +99,21 @@ def create_heatmap_winrate_by_country_and_br(
                     f"Wins: {int(wins)}<br>"
                     f"Battles: {int(appearances)}"
                 )
+            elif pd.notna(appearances) and appearances > 0:
+                row.append(
+                    f"Country: {country}<br>"
+                    f"Player Battle Rating: {br:.1f}<br>"
+                    f"Insufficient data (< {min_appearances} appearances)<br>"
+                    f"Wins: {int(wins)}<br>"
+                    f"Battles: {int(appearances)}"
+                )
             else:
-                row.append(f"Country: {country}<br>Player Battle Rating: {br:.1f}<br>No data")
+                row.append(
+                    f"Country: {country}<br>"
+                    f"Player Battle Rating: {br:.1f}<br>"
+                    f"Insufficient data (< {min_appearances} appearances)<br>"
+                    "Wins: 0<br>Battles: 0"
+                )
         hover_text.append(row)
 
     # Create the heatmap
@@ -120,7 +138,7 @@ def create_heatmap_winrate_by_country_and_br(
         for j, br in enumerate(available_brs):
             win_rate = winrate_pivot.iloc[i, j]
             appearances = appearances_pivot.iloc[i, j]
-            if pd.notna(win_rate) and appearances > 0:
+            if pd.notna(win_rate) and appearances >= min_appearances:
                 annotations.append(
                     dict(
                         x=j,
@@ -137,6 +155,7 @@ def create_heatmap_winrate_by_country_and_br(
     title_filters = OrderedDict()
     if player_name:
         title_filters["Player"] = player_name
+    title_filters["Min Appearances"] = str(min_appearances)
     title_filters["Battles"] = len(df)
     if country_filters:
         title_filters[f"Countr{'y' if len(country_filters) == 1 else 'ies'}"] = ", ".join(
@@ -155,11 +174,26 @@ def create_heatmap_winrate_by_country_and_br(
         ),
         yaxis=dict(title="Country", side="left"),
         width=max(get_graph_width("heatmap"), len(available_brs) * 40),
-        height=max(400, len(available_countries) * 60),
+        height=max(520, len(available_countries) * 60 + 100),
         plot_bgcolor="white",
-        margin=dict(l=100, r=100, t=80, b=100),
+        margin=dict(l=100, r=100, t=80, b=135),
     )
 
     fig.update_layout(annotations=annotations)
+    fig.add_annotation(
+        x=0.5,
+        y=-0.3,
+        xref="paper",
+        yref="paper",
+        text=(
+            "Win rate excludes left-early battles; tier frequency excludes battles "
+            "without a tier status, so totals may differ."
+        ),
+        showarrow=False,
+        font=dict(size=10),
+        xanchor="center",
+        yanchor="top",
+        align="center",
+    )
 
     return fig

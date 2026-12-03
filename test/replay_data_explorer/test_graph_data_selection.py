@@ -335,6 +335,39 @@ def test_tier_frequency_by_country_ignores_rows_without_valid_country() -> None:
     assert {country for trace in figure.data for country in trace.x} == {"USA"}
 
 
+def test_player_winrate_heatmap_notes_battle_count_difference() -> None:
+    performance_df = pd.DataFrame(
+        [
+            {
+                "battle_rating": 3.0,
+                "player.battle_rating": 3.0,
+                "player.battle_rating_delta": 0.0,
+                "player.country": "USA",
+                "status": status,
+            }
+            for status in ("success", "left")
+        ]
+    )
+
+    figure = create_heatmap_winrate_by_country_and_br(
+        performance_df,
+        player_name="Ranol",
+        min_appearances=1,
+    )
+
+    assert figure is not None
+    note = next(
+        annotation
+        for annotation in figure.layout.annotations
+        if "Win rate excludes left-early battles" in annotation.text
+    )
+    assert "tier frequency excludes battles without a tier status" in note.text
+    assert "totals may differ" in note.text
+    assert "<br>" not in note.text
+    assert note.y <= -0.28
+    assert figure.layout.margin.b >= 135
+
+
 def test_tier_frequency_pie_ignores_player_brs_above_replay_br() -> None:
     performance_df = pd.DataFrame(
         [
