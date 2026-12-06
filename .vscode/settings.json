@@ -3,5 +3,12 @@
     "python.analysis.autoImportCompletions": true,
     "python.debugging.justMyCode": false,
     "debug.allowBreakpointsEverywhere": true,
-    "python.analysis.extraPaths": ["${workspaceFolder}"]
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}"
+    ],
+    "python.testing.pytestArgs": [
+        "test"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true
 }
