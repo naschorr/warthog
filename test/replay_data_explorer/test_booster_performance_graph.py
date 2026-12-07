@@ -758,10 +758,25 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
         assert cohort_figure.layout.title.text == ""
         assert any(annotation.y > 1 for annotation in cohort_figure.layout.annotations)
         assert cohort_figure.layout.margin.t == 120
-        assert cohort_figure.layout.margin.b == 100
+        assert cohort_figure.layout.margin.b == 120
         assert cohort_figure.layout.xaxis.automargin is True
         assert cohort_figure.layout.yaxis.automargin is True
-        assert cohort_figure.layout.annotations[0].y == -0.12
+        assert cohort_figure.layout.xaxis.title.text == "Booster activation cohort"
+        assert cohort_figure.layout.annotations[0].y == -0.24
+        title_annotation = next(
+            annotation
+            for annotation in cohort_figure.layout.annotations
+            if annotation.y > 1
+        )
+        title_height = 36 if "<br>" in title_annotation.text else 18
+        default_title_y = 1 + (
+            cohort_figure.layout.margin.t - title_height - 40
+        ) / (
+            cohort_figure.layout.height
+            - cohort_figure.layout.margin.t
+            - cohort_figure.layout.margin.b
+        )
+        assert title_annotation.y < default_title_y
         reference_lines = _dotted_reference_lines(cohort_figure)
         assert len(reference_lines) == 1
         assert reference_lines[0].y0 == pytest.approx(_no_booster_mean(cohort_figure))
