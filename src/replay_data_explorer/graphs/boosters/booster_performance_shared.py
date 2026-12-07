@@ -733,8 +733,13 @@ def _build_booster_figure_title(
     return title_builder.build_title(base_title, filters=title_filters)
 
 
-def _add_booster_figure_title(figure: go.Figure, title: str) -> None:
-    add_visible_plot_title(figure, title)
+def _add_booster_figure_title(
+    figure: go.Figure,
+    title: str,
+    *,
+    top_clearance: Optional[int] = None,
+) -> None:
+    add_visible_plot_title(figure, title, top_clearance=top_clearance)
 
 
 def _create_booster_dose_response_figure(
@@ -1220,12 +1225,12 @@ def create_booster_activation_cohort_figure(
         height=520,
         plot_bgcolor="white",
         hovermode="closest",
-        margin=dict(l=100, r=40, t=80, b=100, pad=10),
+        margin=dict(l=100, r=40, t=80, b=120, pad=10),
         showlegend=False,
     )
     figure.add_annotation(
         x=0.5,
-        y=-0.12,
+        y=-0.24,
         xref="paper",
         yref="paper",
         text=(
@@ -1238,7 +1243,7 @@ def create_booster_activation_cohort_figure(
         yanchor="top",
         align="center",
     )
-    _add_booster_figure_title(figure, title)
+    _add_booster_figure_title(figure, title, top_clearance=60)
     return figure
 
 
