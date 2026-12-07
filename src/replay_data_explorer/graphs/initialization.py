@@ -88,7 +88,11 @@ def apply_shared_graph_spacing(figure: go.Figure) -> None:
     )
 
 
-def _get_visible_plot_title_y(figure: go.Figure, title: str) -> float:
+def _get_visible_plot_title_y(
+    figure: go.Figure,
+    title: str,
+    top_clearance: Optional[int] = None,
+) -> float:
     top_margin = figure.layout.margin.t or PLOTLY_BASE_TOP_MARGIN
     bottom_margin = figure.layout.margin.b or PLOTLY_BASE_BOTTOM_MARGIN
     figure_height = figure.layout.height or 450
@@ -101,15 +105,25 @@ def _get_visible_plot_title_y(figure: go.Figure, title: str) -> float:
     title_height = (
         _PLOT_TITLE_HEIGHT_WITH_SUBTITLE if "<br>" in title else _PLOT_TITLE_HEIGHT
     )
-    return 1 + (top_margin - title_height - _PLOT_TITLE_TOP_CLEARANCE) / plot_height
+    title_top_clearance = (
+        _PLOT_TITLE_TOP_CLEARANCE
+        if top_clearance is None
+        else top_clearance
+    )
+    return 1 + (top_margin - title_height - title_top_clearance) / plot_height
 
 
-def add_visible_plot_title(figure: go.Figure, title: str) -> None:
+def add_visible_plot_title(
+    figure: go.Figure,
+    title: str,
+    *,
+    top_clearance: Optional[int] = None,
+) -> None:
     apply_shared_graph_spacing(figure)
     figure.update_layout(title_text="")
     figure.add_annotation(
         x=0.5,
-        y=_get_visible_plot_title_y(figure, title),
+        y=_get_visible_plot_title_y(figure, title, top_clearance),
         xref="paper",
         yref="paper",
         text=title,
