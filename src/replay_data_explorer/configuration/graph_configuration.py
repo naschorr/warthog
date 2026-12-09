@@ -129,6 +129,7 @@ PLOTLY_BATTLE_OUTCOME_ORDER = ["success", "fail", "left"]
 # Transaction overlay colors (shades of orange) keyed by TransactionFlavor value
 PLOTLY_TRANSACTION_COLORS = {
     "golden_eagles": "#FF8C00",  # dark orange
+    "gjn": "#E85D04",  # vivid orange
     "premium_vehicle": "#FF6600",  # burnt orange
     "premium_account": "#FFA500",  # orange
     "pack": "#FFD700",  # gold
@@ -139,6 +140,7 @@ PLOTLY_TRANSACTION_COLORS = {
 # Display names for transactions used in legends
 PLOTLY_TRANSACTION_DISPLAY = {
     "golden_eagles": "Golden Eagles",
+    "gjn": "GJN",
     "premium_vehicle": "Premium Vehicle",
     "premium_account": "Premium Account",
     "pack": "Pack",

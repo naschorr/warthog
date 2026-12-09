@@ -50,6 +50,7 @@ class TransactionFlavor(str, Enum):
     """Enum to represent different flavors of transactions in War Thunder."""
 
     GOLDEN_EAGLES = "golden_eagles"
+    GJN = "gjn"
     PREMIUM_VEHICLE = "premium_vehicle"
     PREMIUM_ACCOUNT = "premium_account"
     PACK = "pack"
@@ -115,6 +116,11 @@ class TransactionGoldenEagles(TransactionModel):
     amount: int = Field(description="The amount of golden eagles purchased.")
 
 
+class TransactionGJN(TransactionModel):
+    flavor: Literal[TransactionFlavor.GJN] = TransactionFlavor.GJN
+    amount: int = Field(description="The amount of Gaijin Coins purchased.")
+
+
 class TransactionPremiumVehicle(TransactionModel):
     flavor: Literal[TransactionFlavor.PREMIUM_VEHICLE] = TransactionFlavor.PREMIUM_VEHICLE
     internal_name: str = Field(description="The internal name of the premium vehicle purchased.")
@@ -143,6 +149,7 @@ class TransactionBattlePass(TransactionModel):
 AnyTransaction = Annotated[
     Union[
         TransactionGoldenEagles,
+        TransactionGJN,
         TransactionPremiumVehicle,
         TransactionPremiumAccount,
         TransactionPack,
