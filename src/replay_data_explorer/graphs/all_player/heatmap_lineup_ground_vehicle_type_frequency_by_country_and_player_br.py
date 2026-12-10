@@ -27,33 +27,61 @@ def create_heatmap_lineup_ground_vehicle_type_frequency_by_country_and_player_br
     min_appearances: int = 10,
 ):
     """
-    Create a grid of pie charts showing the frequency of ground vehicle types by country and player BR.
+    Create a grid of pie charts showing ground vehicle types by country and player BR.
 
     Each cell is a pie chart representing the percentage of ground vehicle types used in player
-    lineups for that country and player battle rating.
+    lineups for that country and player battle rating. Appearance-highlight bars are calculated
+    from player BRs between 3.0 and the author's maximum BR; pie charts retain actual BR groups.
     """
     if global_performance_df.empty:
         print("No data available for plotting")
         return None
 
-    df, _ = get_br_limited_graph_data(
-        global_performance_df,
-        [
-            "status",
-            "player.lineup",
-            "player.country",
-            "start_time",
-            "session_id",
-        ],
-        battle_rating_column="player.battle_rating",
+    required_columns = [
+        "author",
+        "status",
+        "player.lineup",
+        "player.country",
+        "player.battle_rating",
+        "session_id",
+    ]
+    missing_columns = [
+        column for column in required_columns if column not in global_performance_df
+    ]
+    if missing_columns:
+        raise ValueError(
+            f"Performance data is missing required columns: {missing_columns}"
+        )
+
+    df = global_performance_df.loc[:, required_columns].copy()
+    author_brs = pd.to_numeric(
+        df["author"].map(
+            lambda author: author.get("battle_rating")
+            if isinstance(author, dict)
+            else None
+        ),
+        errors="coerce",
     )
+    valid_author_brs = author_brs[author_brs.notna() & (author_brs > 0)]
+    if valid_author_brs.empty:
+        print("No author battle rating data available")
+        return None
+    max_author_br = float(valid_author_brs.max())
+
+    df = df.drop(columns=["author"])
+    df = filter_to_country_graph_rows(df)
     df = df[df["status"] != "left"]
     if df.empty:
         print("No data available after filtering out 'left' status")
         return None
 
-    df = df[df["player.battle_rating"].notna()]
-    df = df[df["player.lineup"].notna()]
+    player_brs = pd.to_numeric(df["player.battle_rating"], errors="raise")
+    df["player.battle_rating"] = player_brs
+    df = df[
+        df["player.lineup"].notna()
+        & player_brs.notna()
+        & (player_brs > 0)
+    ]
 
     if country_filters:
         country_values = [c.value for c in country_filters]
@@ -63,13 +91,11 @@ def create_heatmap_lineup_ground_vehicle_type_frequency_by_country_and_player_br
         print("No data available after filtering")
         return None
 
-    # Normalize start_time for vehicle lookups
-    if "start_time" in df.columns and not pd.api.types.is_datetime64_any_dtype(df["start_time"]):
-        df["start_time"] = pd.to_datetime(df["start_time"], errors="coerce")
-
     vehicle_type_cache: dict[str, tuple[Optional[VehicleType], Optional[str]]] = {}
 
-    def get_ground_vehicle_type_counts(lineup: object, player_country: str | None) -> dict[str, int]:
+    def get_ground_vehicle_type_counts(
+        lineup: object, player_country: str | None
+    ) -> dict[str, int]:
         counts = {vehicle_type.value: 0 for vehicle_type in GROUND_VEHICLE_TYPES}
         if not isinstance(lineup, list) or len(lineup) == 0:
             return counts
@@ -93,16 +119,13 @@ def create_heatmap_lineup_ground_vehicle_type_frequency_by_country_and_player_br
 
         return counts
 
-    def get_total_ground_vehicles(counts: dict[str, int]) -> int:
-        return sum(counts.values())
-
     counts = []
     totals = []
     for _, row in df.iterrows():
         lineup = row.get("player.lineup", [])
         vehicle_counts = get_ground_vehicle_type_counts(lineup, row.get("player.country"))
         counts.append(vehicle_counts)
-        totals.append(get_total_ground_vehicles(vehicle_counts))
+        totals.append(sum(vehicle_counts.values()))
 
     df = df.assign(_ground_vehicle_type_counts=counts, _ground_vehicle_total=totals)
     df = pd.concat(
@@ -149,15 +172,18 @@ def create_heatmap_lineup_ground_vehicle_type_frequency_by_country_and_player_br
         [
             br
             for br, row in valid_br_info.iterrows()
-            if br >= 3.0 and row["appearances"] >= min_appearances and row["total_ground_vehicles"] > 0
+            if (
+                3.0 <= br <= max_author_br
+                and row["appearances"] >= min_appearances
+                and row["total_ground_vehicles"] > 0
+            )
         ]
     )
 
     visible_brs = sorted(
         set(
             grouped[
-                (grouped["player.battle_rating"] >= 1.0)
-                & (grouped["appearances"] >= min_appearances)
+                (grouped["appearances"] >= min_appearances)
                 & (grouped["total_ground_vehicles"] > 0)
             ]["player.battle_rating"]
         )
@@ -241,7 +267,10 @@ def create_heatmap_lineup_ground_vehicle_type_frequency_by_country_and_player_br
     annotations = []
     for row_index, country in enumerate(available_countries):
         for col_index, br in enumerate(available_brs):
-            row_mask = (grouped["player.country"] == country) & (grouped["player.battle_rating"] == br)
+            row_mask = (
+                (grouped["player.country"] == country)
+                & (grouped["player.battle_rating"] == br)
+            )
             row_data = grouped[row_mask]
             x0 = domain_fraction(col_index, num_brs)
             x1 = domain_fraction(col_index + 1, num_brs)
@@ -351,6 +380,7 @@ def create_heatmap_lineup_ground_vehicle_type_frequency_by_country_and_player_br
         )
 
     title_filters = OrderedDict()
+    title_filters["Appearance Bar BRs"] = f"3.0-{max_author_br:.1f}"
     title_filters["Min Appearances"] = str(min_appearances)
     annotations.append(
         dict(
