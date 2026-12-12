@@ -2,6 +2,7 @@
 
 from collections import OrderedDict, defaultdict
 from datetime import timedelta
+from decimal import Decimal
 from typing import Literal, Optional
 
 import numpy as np
@@ -521,6 +522,17 @@ def _booster_strength_level(effective_percent: float) -> str:
     return f"{float(effective_percent):g}%"
 
 
+def _booster_component_counts(
+    active_boosters: list,
+    booster_type: str,
+) -> dict[str, int]:
+    counts = defaultdict(int)
+    for booster in active_boosters:
+        if booster.type.value == booster_type:
+            counts[_booster_strength_level(booster.amount_percent)] += 1
+    return dict(counts) if counts else {"0%": 0}
+
+
 def _prepare_booster_outcomes(
     player_performance_df: pd.DataFrame,
     metric: Literal["score", "kd_ratio", "rolling_win_rate"],
@@ -593,6 +605,13 @@ def _mean_in_display_units(
 ) -> float:
     scale = 100.0 if metric == "rolling_win_rate" else 1.0
     return float(np.mean(outcomes) * scale)
+
+
+def _format_analysis_number(value: float) -> str:
+    formatted = f"{value:.3g}"
+    if "e" not in formatted.lower():
+        return formatted
+    return format(Decimal(formatted), "f")
 
 
 def _summarize_dose_response(
@@ -684,8 +703,10 @@ def _summarize_activation_cohorts(
                 bootstrapped_differences,
                 [2.5, 97.5],
             )
-            suffix = " pp" if metric == "rolling_win_rate" else ""
-            difference_ci = f"{lower_difference:.3g} to {upper_difference:.3g}{suffix}"
+            difference_ci = (
+                f"{_format_analysis_number(lower_difference)} to "
+                f"{_format_analysis_number(upper_difference)}"
+            )
         rows.append(
             {
                 "Cohort": cohort,
@@ -730,6 +751,7 @@ def _build_booster_figure_title(
     title_filters["Boosted Battles"] = (
         f"{graph_df['_active_boosters'].map(bool).mean() * 100:.1f}%"
     )
+    title_filters["Min Appearances"] = str(_MINIMUM_BOOSTER_LEVEL_MATCHES)
     return title_builder.build_title(base_title, filters=title_filters)
 
 
@@ -1042,6 +1064,11 @@ def analyze_booster_activation_cohorts(
         if metric == "rolling_win_rate"
         else "Median difference vs no boosters"
     )
+    difference_ci_column = (
+        "95% CI for difference (pp)"
+        if metric == "rolling_win_rate"
+        else "95% CI for difference"
+    )
     table = summary[
         [
             "Cohort",
@@ -1054,6 +1081,7 @@ def analyze_booster_activation_cohorts(
         columns={
             "Observed outcome": outcome_column,
             "Difference vs no boosters": difference_column,
+            "95% CI for difference": difference_ci_column,
         }
     )
     table[outcome_column] = table[outcome_column].round(3)
@@ -1253,8 +1281,9 @@ def _fit_adjusted_booster_model(
     dict[tuple[str, str], tuple[float, float, float]],
     dict[str, int],
     dict[str, str],
+    set[tuple[str, str]],
 ]:
-    """Fit exact-strength estimates per booster type with HC3 confidence intervals."""
+    """Fit exact-strength estimates on all complete matches with HC3 intervals."""
     model_df = graph_df.copy()
     numeric_controls = []
     for column in ("player.battle_rating", "player.battle_rating_delta"):
@@ -1271,14 +1300,16 @@ def _fit_adjusted_booster_model(
         if model_df["_days_since_start"].nunique(dropna=True) > 1:
             numeric_controls.append("_days_since_start")
 
-    strength_columns = [
-        f"_{booster_type}_effective_percent" for booster_type in _BOOSTER_COLORS
-    ]
-    for column in strength_columns:
-        model_df[column] = pd.to_numeric(model_df[column], errors="coerce")
-    model_df = model_df.dropna(
-        subset=["_outcome", *numeric_controls, *strength_columns]
-    )
+    component_columns = {
+        booster_type: f"_{booster_type}_component_counts"
+        for booster_type in _BOOSTER_COLORS
+    }
+    for booster_type, column in component_columns.items():
+        model_df[column] = [
+            _booster_component_counts(active_boosters, booster_type)
+            for active_boosters in model_df["_active_boosters"]
+        ]
+    model_df = model_df.dropna(subset=["_outcome", *numeric_controls])
     model_n = len(model_df)
     if not model_n:
         return (
@@ -1288,29 +1319,27 @@ def _fit_adjusted_booster_model(
                 booster_type: "No complete matches available for the adjusted model"
                 for booster_type in _BOOSTER_COLORS
             },
+            set(),
         )
 
     estimates = {}
     model_counts = {}
     model_notes = {}
+    unestimable_doses = set()
     estimate_scale = (
         100.0 if graph_df.attrs.get("booster_metric") == "rolling_win_rate" else 1.0
     )
     for booster_type in _BOOSTER_COLORS:
-        strength_column = f"_{booster_type}_effective_percent"
-        level_column = f"_{booster_type}_strength_level"
-        model_df[level_column] = model_df[strength_column].map(_booster_strength_level)
+        level_column = component_columns[booster_type]
         levels = sorted(
-            model_df[level_column].unique(),
+            {
+                level
+                for component_counts in model_df[level_column]
+                for level in component_counts
+            },
             key=lambda level: float(level.rstrip("%")),
         )
-        level_counts = model_df[level_column].value_counts()
-        fit_levels = [
-            level
-            for level in levels
-            if level == "0%" or level_counts[level] >= _MINIMUM_BOOSTER_LEVEL_MATCHES
-        ]
-        fit_df = model_df[model_df[level_column].isin(fit_levels)]
+        fit_df = model_df
         fit_n = len(fit_df)
         model_counts[booster_type] = fit_n
         if "0%" not in levels:
@@ -1319,25 +1348,38 @@ def _fit_adjusted_booster_model(
 
         columns = [np.ones(fit_n)]
         dose_columns = {}
-        for level in fit_levels:
+        for level in levels:
             if level == "0%":
                 continue
-            columns.append(fit_df[level_column].eq(level).to_numpy(dtype=float))
+            columns.append(
+                fit_df[level_column]
+                .map(lambda component_counts: component_counts.get(level, 0))
+                .to_numpy(dtype=float)
+            )
             dose_columns[(booster_type, level)] = len(columns) - 1
 
         other_booster = next(
             candidate for candidate in _BOOSTER_COLORS if candidate != booster_type
         )
-        other_strength = fit_df[f"_{other_booster}_effective_percent"].to_numpy(
-            dtype=float
+        other_level_column = component_columns[other_booster]
+        other_levels = sorted(
+            {
+                level
+                for component_counts in fit_df[other_level_column]
+                for level in component_counts
+                if level != "0%"
+            },
+            key=lambda level: float(level.rstrip("%")),
         )
-        if np.ptp(other_strength) > 0:
+        for level in other_levels:
             columns.append(
-                (other_strength - other_strength.mean()) / other_strength.std()
+                fit_df[other_level_column]
+                .map(lambda component_counts: component_counts.get(level, 0))
+                .to_numpy(dtype=float)
             )
         both_active = (
-            fit_df[f"_{booster_type}_effective_percent"].gt(0)
-            & fit_df[f"_{other_booster}_effective_percent"].gt(0)
+            fit_df[level_column].map(lambda counts: sum(counts.values()) > 0)
+            & fit_df[other_level_column].map(lambda counts: sum(counts.values()) > 0)
         ).to_numpy(dtype=float)
         if np.any(both_active) and np.any(both_active == 0):
             columns.append(both_active)
@@ -1348,30 +1390,34 @@ def _fit_adjusted_booster_model(
                 columns.append((values - values.mean()) / standard_deviation)
 
         design = np.column_stack(columns)
-        if fit_n <= design.shape[1] + 5:
+        rank = np.linalg.matrix_rank(design)
+        if fit_n <= rank + 5:
             model_notes[booster_type] = (
-                "Insufficient matches for the number of exact strength levels "
+                "Insufficient matches for the number of booster component levels "
                 "and controls"
-            )
-            continue
-        if np.linalg.matrix_rank(design) < design.shape[1]:
-            model_notes[booster_type] = (
-                "Exact strength levels and available controls are not "
-                "independently estimable"
             )
             continue
 
         outcome = fit_df["_outcome"].to_numpy(dtype=float)
-        inverse_information = np.linalg.inv(design.T @ design)
-        coefficients = inverse_information @ design.T @ outcome
+        design_inverse = np.linalg.pinv(
+            design,
+            rcond=max(design.shape) * np.finfo(float).eps,
+        )
+        coefficients = design_inverse @ outcome
         residuals = outcome - design @ coefficients
-        leverage = np.einsum("ij,jk,ik->i", design, inverse_information, design)
+        leverage = np.einsum("ij,ji->i", design, design_inverse)
         adjusted_residuals = residuals / np.maximum(1 - leverage, 1e-10)
-        meat = design.T @ (design * np.square(adjusted_residuals)[:, np.newaxis])
-        covariance = inverse_information @ meat @ inverse_information
+        weighted_inverse = design_inverse * adjusted_residuals[np.newaxis, :]
+        covariance = weighted_inverse @ weighted_inverse.T
         standard_errors = np.sqrt(np.maximum(np.diag(covariance), 0))
 
         for dose, column_index in dose_columns.items():
+            reduced_rank = np.linalg.matrix_rank(
+                np.delete(design, column_index, axis=1)
+            )
+            if reduced_rank == rank:
+                unestimable_doses.add(dose)
+                continue
             estimate = float(coefficients[column_index]) * estimate_scale
             standard_error = float(standard_errors[column_index]) * estimate_scale
             estimates[dose] = (
@@ -1381,7 +1427,7 @@ def _fit_adjusted_booster_model(
             )
         model_notes[booster_type] = ""
 
-    return estimates, model_counts, model_notes
+    return estimates, model_counts, model_notes, unestimable_doses
 
 
 def _analyze_booster_dose_response(
@@ -1391,7 +1437,7 @@ def _analyze_booster_dose_response(
     *,
     booster_service: BoosterService,
 ) -> pd.DataFrame | None:
-    """Compare sufficiently sampled exact strengths with 0% using adjusted models."""
+    """Compare each observed nominal booster component with 0% using adjusted models."""
     graph_df = _prepare_booster_outcomes(
         player_performance_df,
         metric,
@@ -1406,57 +1452,86 @@ def _analyze_booster_dose_response(
         return None
 
     graph_df.attrs["booster_metric"] = metric
-    estimates, model_counts, model_notes = _fit_adjusted_booster_model(graph_df)
+    estimates, model_counts, model_notes, unestimable_doses = (
+        _fit_adjusted_booster_model(graph_df)
+    )
     effect_column = (
         "Adjusted win-rate difference (pp)"
         if metric == "rolling_win_rate"
         else "Adjusted difference vs 0%"
     )
+    effect_ci_column = (
+        "Adjusted 95% CI (pp)"
+        if metric == "rolling_win_rate"
+        else "Adjusted 95% CI"
+    )
     outcome_column = "Win rate" if metric == "rolling_win_rate" else "Median outcome"
     table_columns = [
         "Booster",
-        "Effective %",
+        "Booster %",
         "Matches",
+        "Booster instances",
         outcome_column,
         effect_column,
-        "Adjusted 95% CI",
+        effect_ci_column,
         "Model matches",
     ]
     rows = []
     for booster_type, booster_name in _BOOSTER_DISPLAY.items():
-        level_column = f"_{booster_type}_strength_level"
-        graph_df[level_column] = graph_df[f"_{booster_type}_effective_percent"].map(
-            _booster_strength_level
-        )
+        level_column = f"_{booster_type}_component_counts"
+        graph_df[level_column] = [
+            _booster_component_counts(active_boosters, booster_type)
+            for active_boosters in graph_df["_active_boosters"]
+        ]
         levels = sorted(
-            graph_df[level_column].dropna().unique(),
+            {
+                level
+                for component_counts in graph_df[level_column]
+                for level in component_counts
+            },
             key=lambda level: float(level.rstrip("%")),
         )
         for level in levels:
-            group = graph_df[graph_df[level_column] == level]
+            instance_counts = graph_df[level_column].map(
+                lambda component_counts: component_counts.get(level, 0)
+            )
+            group_mask = (
+                graph_df[level_column].map(
+                    lambda component_counts: sum(component_counts.values()) == 0
+                )
+                if level == "0%"
+                else instance_counts.gt(0)
+            )
+            group = graph_df[group_mask]
             matches = len(group)
-            if matches < _MINIMUM_BOOSTER_LEVEL_MATCHES:
-                continue
+            booster_instances = int(instance_counts.sum())
             estimate = estimates.get((booster_type, level))
             if level == "0%":
                 adjusted_effect = 0.0
                 confidence_interval = "Reference"
-            elif "0%" not in graph_df[level_column].values:
+            elif "0%" not in levels:
                 adjusted_effect = float("nan")
                 confidence_interval = "Not estimable: no 0% unboosted reference matches"
+            elif (booster_type, level) in unestimable_doses:
+                adjusted_effect = float("nan")
+                confidence_interval = (
+                    "Not estimable: component level is aliased with other predictors"
+                )
             elif estimate is None:
                 adjusted_effect = float("nan")
                 confidence_interval = f"Not estimable: {model_notes[booster_type]}"
             else:
                 adjusted_effect = estimate[0]
-                confidence_interval = f"{estimate[1]:.3g} to {estimate[2]:.3g}"
-                if metric == "rolling_win_rate":
-                    confidence_interval += " pp"
+                confidence_interval = (
+                    f"{_format_analysis_number(estimate[1])} to "
+                    f"{_format_analysis_number(estimate[2])}"
+                )
             rows.append(
                 {
                     "Booster": booster_name,
-                    "Effective %": level,
+                    "Booster %": level,
                     "Matches": matches,
+                    "Booster instances": booster_instances,
                     (outcome_column): round(
                         float(
                             group["_outcome"].mean() * 100
@@ -1470,7 +1545,7 @@ def _analyze_booster_dose_response(
                         if pd.notna(adjusted_effect)
                         else float("nan")
                     ),
-                    "Adjusted 95% CI": confidence_interval,
+                    effect_ci_column: confidence_interval,
                     "Model matches": model_counts.get(booster_type, 0),
                 }
             )

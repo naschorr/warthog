@@ -42,6 +42,18 @@ def test_booster_strength_levels_preserve_exact_percentages(
     )
 
 
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (1250, "1250"),
+        (0.00123, "0.00123"),
+        (-0.00000125, "-0.00000125"),
+    ],
+)
+def test_analysis_number_format_avoids_scientific_notation(value, expected):
+    assert booster_performance_shared._format_analysis_number(value) == expected
+
+
 def _performance_row(
     start_time: datetime,
     *,
@@ -380,7 +392,7 @@ def test_win_rate_uses_trailing_five_matches():
     assert list(win_rate_line.y) == pytest.approx([0, 50, 200 / 3, 75, 80, 100])
 
 
-def test_dose_response_omits_levels_with_fewer_than_five_matches():
+def test_dose_response_analyzes_sparse_levels_but_does_not_plot_them():
     start = datetime(2026, 1, 1, 10, tzinfo=timezone.utc)
     research_100 = BoosterActivation(
         activation_timestamp=start,
@@ -456,25 +468,38 @@ def test_dose_response_omits_levels_with_fewer_than_five_matches():
     assert kd_analysis is not None
     assert win_analysis is not None
     assert "Metric" not in score_analysis.columns
-    research = score_analysis.query("Booster == 'Research'").set_index("Effective %")
+    research = score_analysis.query("Booster == 'Research'").set_index("Booster %")
     silver_lions = score_analysis.query("Booster == 'Silver Lions'").iloc[0]
-    win_research = win_analysis.query("Booster == 'Research'").set_index("Effective %")
+    win_research = win_analysis.query("Booster == 'Research'").set_index("Booster %")
     assert list(score_analysis.columns) == [
         "Booster",
-        "Effective %",
+        "Booster %",
         "Matches",
+        "Booster instances",
         "Median outcome",
         "Adjusted difference vs 0%",
         "Adjusted 95% CI",
         "Model matches",
     ]
-    assert research.empty
-    assert score_analysis["Matches"].min() == 6
+    assert list(research.index) == ["0%", "100%", "200%"]
+    assert research.loc["100%", "Matches"] == 2
+    assert research.loc["200%", "Matches"] == 2
+    assert research.loc[["100%", "200%"], "Booster instances"].eq(2).all()
+    assert research.loc["0%", "Booster instances"] == 0
     for analysis in (score_analysis, kd_analysis, win_analysis):
-        assert (analysis["Matches"] >= 5).all()
-    assert silver_lions["Effective %"] == "0%"
-    assert win_research.empty
+        research_rows = analysis.query("Booster == 'Research'").set_index(
+            "Booster %"
+        )
+        assert list(research_rows.index) == ["0%", "100%", "200%"]
+        assert research_rows.loc["100%", "Matches"] == 2
+        assert research_rows.loc["200%", "Matches"] == 2
+        assert research_rows["Model matches"].eq(6).all()
+    assert silver_lions["Booster %"] == "0%"
+    assert list(win_research.index) == ["0%", "100%", "200%"]
+    assert win_research.loc["100%", "Matches"] == 2
+    assert win_research.loc["200%", "Matches"] == 2
     assert "Adjusted win-rate difference (pp)" in win_analysis.columns
+    assert "Adjusted 95% CI (pp)" in win_analysis.columns
     assert "Spearman rho" not in score_analysis.columns
 
     figure = line_score_with_boosters.create_score_booster_dose_response(
@@ -502,6 +527,98 @@ def test_dose_response_omits_levels_with_fewer_than_five_matches():
     )
 
 
+def test_dose_response_analysis_groups_stacked_boosters_by_nominal_components():
+    start = datetime(2026, 1, 1, 10, tzinfo=timezone.utc)
+    starts = [start + timedelta(days=index) for index in range(12)]
+    component_boosters = [
+        BoosterActivation(
+            activation_timestamp=start,
+            type="research",
+            amount_percent=amount,
+            duration_matches=12,
+            duration_hours=24 * 7,
+        )
+        for amount in (500, 75, 20)
+    ]
+    active_boosters = {
+        match_start: (
+            []
+            if index < 6
+            else component_boosters
+            if index < 9
+            else component_boosters
+            + [
+                BoosterActivation(
+                    activation_timestamp=match_start,
+                    type="research",
+                    amount_percent=50,
+                    duration_matches=1,
+                    duration_hours=24,
+                )
+                for _ in range(2)
+            ]
+        )
+        for index, match_start in enumerate(starts)
+    }
+
+    class BoosterServiceStub:
+        first_activation_timestamp = None
+        calculate_effective_boosters = staticmethod(
+            BoosterService.calculate_effective_boosters
+        )
+
+        def get_active_boosters(
+            self,
+            interval_start,
+            interval_end,
+            *,
+            match_start_times=(),
+        ):
+            return active_boosters[interval_start]
+
+    performance_df = pd.DataFrame(
+        [
+            _performance_row(
+                match_start,
+                session_id=f"match-{index}",
+                score=100 + index,
+                kills={"air": index % 4},
+                deaths=1,
+                status="success" if index % 2 else "fail",
+            )
+            for index, match_start in enumerate(starts)
+        ]
+    )
+    booster_service = BoosterServiceStub()
+
+    analyses = (
+        line_score_with_boosters.analyze_score_with_boosters(
+            performance_df,
+            booster_service=booster_service,
+        ),
+        line_kd_with_boosters.analyze_kd_with_boosters(
+            performance_df,
+            booster_service=booster_service,
+        ),
+        line_win_rate_with_boosters.analyze_win_rate_with_boosters(
+            performance_df,
+            booster_service=booster_service,
+        ),
+    )
+
+    for analysis in analyses:
+        assert analysis is not None
+        research = analysis.query("Booster == 'Research'").set_index("Booster %")
+        assert list(research.index) == ["0%", "20%", "50%", "75%", "500%"]
+        assert research.loc["0%", "Matches"] == 6
+        assert research.loc[["20%", "75%", "500%"], "Matches"].eq(6).all()
+        assert research.loc["50%", "Matches"] == 3
+        assert research.loc["50%", "Booster instances"] == 6
+        assert research.loc[["20%", "75%", "500%"], "Booster instances"].eq(6).all()
+        assert research["Model matches"].eq(12).all()
+        assert not research.index.isin(["553%", "577%"]).any()
+
+
 def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength():
     start = datetime(2026, 1, 1, tzinfo=timezone.utc)
     active_boosters = {}
@@ -521,6 +638,7 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
         for context_index, context in enumerate(contexts)
     ]
     random.Random(17).shuffle(treatments)
+    aliased_match_start = None
     for index, (
         research_percent,
         silver_lions_percent,
@@ -529,7 +647,7 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
     ) in enumerate(treatments):
         battle_rating, battle_rating_delta, noise = context
         match_start = start + timedelta(hours=index)
-        active_boosters[match_start] = [
+        match_boosters = [
             BoosterActivation(
                 activation_timestamp=match_start,
                 type=booster_type,
@@ -543,11 +661,38 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
             )
             if amount > 0
         ]
+        aliased_pair = (
+            research_percent == 0
+            and silver_lions_percent == 0
+            and context_index == 0
+        )
+        if aliased_pair:
+            aliased_match_start = match_start
+            match_boosters.extend(
+                [
+                    BoosterActivation(
+                        activation_timestamp=match_start,
+                        type="research",
+                        amount_percent=120,
+                        duration_matches=1,
+                        duration_hours=24,
+                    ),
+                    BoosterActivation(
+                        activation_timestamp=match_start,
+                        type="silver_lions",
+                        amount_percent=120,
+                        duration_matches=1,
+                        duration_hours=24,
+                    ),
+                ]
+            )
+        active_boosters[match_start] = match_boosters
         score = (
             100
             + 0.2 * research_percent
             + 0.1 * silver_lions_percent
             + (7 if research_percent and silver_lions_percent else 0)
+            + (13 if aliased_pair else 0)
             + 4 * (battle_rating - 3.5)
             + 2 * battle_rating_delta
             + noise
@@ -587,28 +732,37 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
         performance_df,
         booster_service=booster_service,
     )
-    research = analysis.query("Booster == 'Research'").set_index("Effective %")
-    silver_lions = analysis.query("Booster == 'Silver Lions'").set_index("Effective %")
-    assert research.loc["200%", "Adjusted difference vs 0%"] == pytest.approx(40, abs=1)
+    research = analysis.query("Booster == 'Research'").set_index("Booster %")
+    silver_lions = analysis.query("Booster == 'Silver Lions'").set_index("Booster %")
+    assert research.loc[
+        "200%", "Adjusted difference vs 0%"
+    ] == pytest.approx(40, abs=1), research["Adjusted 95% CI"].to_dict()
     assert research.loc["100%", "Adjusted difference vs 0%"] == pytest.approx(20, abs=1)
     assert silver_lions.loc["100%", "Adjusted difference vs 0%"] == pytest.approx(
         10, abs=1
     )
+    assert pd.isna(research.loc["120%", "Adjusted difference vs 0%"])
+    assert "aliased" in research.loc["120%", "Adjusted 95% CI"]
+    assert pd.isna(silver_lions.loc["120%", "Adjusted difference vs 0%"])
+    assert "aliased" in silver_lions.loc["120%", "Adjusted 95% CI"]
     assert research.loc["200%", "Matches"] == 12
     assert research.loc["100%", "Model matches"] == 36
     assert "Not estimable" not in research.loc["200%", "Adjusted 95% CI"]
 
+    assert aliased_match_start is not None
+    active_boosters[aliased_match_start] = []
     win_analysis = line_win_rate_with_boosters.analyze_win_rate_with_boosters(
         performance_df,
         booster_service=booster_service,
     )
     win_research = win_analysis.query(
-        "Booster == 'Research' and `Effective %` == '200%'"
+        "Booster == 'Research' and `Booster %` == '200%'"
     ).iloc[0]
     assert win_research["Adjusted win-rate difference (pp)"] == pytest.approx(
         0, abs=0.2
     )
-    assert win_research["Adjusted 95% CI"].endswith(" pp")
+    assert " to " in win_research["Adjusted 95% CI (pp)"]
+    assert not win_research["Adjusted 95% CI (pp)"].endswith(" pp")
 
     figure = line_score_with_boosters.create_score_booster_dose_response(
         performance_df,
@@ -626,6 +780,7 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
     )
     assert "Test Player" in dose_title
     assert "Battles" in dose_title
+    assert "Min Appearances: 5" in dose_title
     assert figure.layout.title.text == ""
     assert any(annotation.y > 1 for annotation in figure.layout.annotations)
     assert figure.layout.xaxis.gridcolor == "lightgray"
@@ -671,6 +826,11 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
     for dose_response_figure in (figure, win_figure, kd_figure):
         assert dose_response_figure.layout.height == 680
         assert dose_response_figure.layout.title.text == ""
+        assert any(
+            "Min Appearances: 5" in annotation.text
+            for annotation in dose_response_figure.layout.annotations
+            if annotation.y > 1
+        )
         assert any(
             annotation.y > 1 for annotation in dose_response_figure.layout.annotations
         )
@@ -727,6 +887,12 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
         booster_service=booster_service,
     )
     assert cohort_figure is not None
+    cohort_title = next(
+        annotation.text
+        for annotation in cohort_figure.layout.annotations
+        if annotation.y > 1
+    )
+    assert "Min Appearances: 5" in cohort_title
     assert len([trace for trace in cohort_figure.data if trace.type == "box"]) == 4
     assert "Research only (n=12)" in cohort_figure.layout.xaxis.categoryarray
     assert "Silver Lions only (n=6)" in cohort_figure.layout.xaxis.categoryarray
@@ -756,6 +922,11 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
         assert cohort_figure is not None
         assert cohort_figure.layout.height == 520
         assert cohort_figure.layout.title.text == ""
+        assert any(
+            "Min Appearances: 5" in annotation.text
+            for annotation in cohort_figure.layout.annotations
+            if annotation.y > 1
+        )
         assert any(annotation.y > 1 for annotation in cohort_figure.layout.annotations)
         assert cohort_figure.layout.margin.t == 120
         assert cohort_figure.layout.margin.b == 120
@@ -790,6 +961,8 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
     )
     assert win_cohorts is not None
     win_cohorts = win_cohorts.set_index("Cohort")
+    assert "Win-rate difference vs no boosters (pp)" in win_cohorts.columns
+    assert "95% CI for difference (pp)" in win_cohorts.columns
     assert win_cohorts.loc["Research only", "Matches"] == 12
     assert win_cohorts.loc["Silver Lions only", "Matches"] == 6
     assert win_cohorts.loc["Both boosters", "Matches"] == 12
@@ -802,5 +975,5 @@ def test_dose_response_uses_exact_levels_and_adjusts_for_other_booster_strength(
     )
     assert win_cohorts.loc[
         "Research only",
-        "95% CI for difference",
-    ].endswith(" pp")
+        "95% CI for difference (pp)",
+    ].endswith(" pp") is False
