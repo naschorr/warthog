@@ -203,10 +203,12 @@ class ReplayBattleLogAssertions:
     BATTLE_LOG_PATH: Path
     REPLAY_TRUTH_DATA: dict[str, Any]
     REQUIRE_MUNITION_LINES = False
+    REQUIRE_CRASH_LINES = False
 
     _MUNITION_TARGET_PATTERN = re.compile(
         r"\b(?:\d+(?:[.,]\d+)?\s*(?:lbs?|kgs?|pounds?|kilograms?)\b|"
-        r"(?:bomb|rocket|missile|torpedo|mine|shell|projectile|grenade)s?\b)",
+        r"(?:bomb|rocket|missile|torpedo|mine|shell|projectile|grenade)s?\b|"
+        r"(?:AS[.-]?11|I[- ]?TOW)\b)",
         re.IGNORECASE,
     )
 
@@ -245,6 +247,17 @@ class ReplayBattleLogAssertions:
                         time_seconds=elapsed,
                     )
                 )
+
+        for event in event_data.get("crashes", []):
+            elapsed = (
+                event["time_seconds"] if event.get("time_matchable", True) else None
+            )
+            deaths[event["victim_username"]].append(
+                DeathDetailTruth(
+                    event["victim_vehicle"],
+                    time_seconds=elapsed,
+                )
+            )
 
         for entries in (*kills.values(), *deaths.values()):
             entries.sort(
@@ -312,6 +325,17 @@ class ReplayBattleLogAssertions:
         if self.REQUIRE_MUNITION_LINES:
             assert munition_lines
         assert source_line_counts == truth_lines + munition_lines
+        if self.REQUIRE_CRASH_LINES:
+            crash_source_lines = Counter(
+                line
+                for line in self.BATTLE_LOG_PATH.read_text(encoding="utf-8").splitlines()
+                if re.match(r"^\d+:\d+\s+", line)
+                and re.search(r"\b(?:has crashed|has been wrecked)\b", line)
+            )
+            truth_crash_lines = Counter(
+                event["source_line"] for event in self.REPLAY_TRUTH_DATA.get("crashes", [])
+            )
+            assert crash_source_lines == truth_crash_lines
 
 
 class ReplayMetadataAssertions:

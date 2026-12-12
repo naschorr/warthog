@@ -1155,6 +1155,34 @@ class ReplayStreamDecoderService:
                 "TM-transition death inferences: %d new EID mappings", new_tm_death
             )
 
+        def _active_vehicle_for_slot(slot: int, at_offset: int) -> Optional[str]:
+            timeline = result.slot_vehicle_timeline.get(slot)
+            if not timeline:
+                return None
+            active: Optional[str] = None
+            for off, veh in timeline:
+                if off <= at_offset:
+                    active = veh
+                else:
+                    break
+            return active
+
+        def _vehicle_for_reused_eid(
+            eid: int, slot: int, vehicle_name: Optional[str], mapped_at: int, at_offset: int
+        ) -> Optional[str]:
+            active_vehicle = _active_vehicle_for_slot(slot, at_offset)
+            if (
+                active_vehicle is None
+                or active_vehicle == vehicle_name
+                or not _matches_eid_vehicle_type(eid, active_vehicle)
+            ):
+                return vehicle_name
+            was_killed_after_mapping = any(
+                event.victim_entity_id == eid and mapped_at < event.offset < at_offset
+                for event in state.kill_events
+            )
+            return active_vehicle if was_killed_after_mapping else vehicle_name
+
         def _lookup_eid(eid: int, at_offset: int) -> "tuple[int, str | None] | None":
             """Return (slot, vehicle_name) for the EID as of *at_offset*, or None."""
             ecs_entries = state.ecs_uid_history.get(eid & 0x7FF)
@@ -1163,6 +1191,13 @@ class ReplayStreamDecoderService:
                     if entry.offset <= at_offset:
                         vehicle_name = entry.vehicle_name or _active_vehicle_for_slot(
                             entry.player_id, at_offset
+                        )
+                        vehicle_name = _vehicle_for_reused_eid(
+                            eid,
+                            entry.player_id,
+                            vehicle_name,
+                            entry.offset,
+                            at_offset,
                         )
                         return entry.player_id, vehicle_name
 
@@ -1179,14 +1214,14 @@ class ReplayStreamDecoderService:
                 # Same-offset mappings can come from killer-side updates in the
                 # same kill event and must not override victim attribution.
                 if offset < at_offset:
-                    result_entry = (slot, vehicle)
+                    result_entry = (offset, slot, vehicle)
                     if offset not in late_offsets:
-                        result_entry_non_late = (slot, vehicle)
+                        result_entry_non_late = (offset, slot, vehicle)
                 elif offset == at_offset:
                     if same_offset_entry is None:
-                        same_offset_entry = (slot, vehicle)
+                        same_offset_entry = (offset, slot, vehicle)
                     if offset not in late_offsets and same_offset_non_late is None:
-                        same_offset_non_late = (slot, vehicle)
+                        same_offset_non_late = (offset, slot, vehicle)
                 else:
                     break
             if result_entry_non_late is not None:
@@ -1203,9 +1238,15 @@ class ReplayStreamDecoderService:
                 return None
             # Sentinel: EID was reused after a physics-inferred death boundary;
             # this offset is past the valid attribution window.
-            if result_entry[0] == _INVALID_SLOT:
+            if result_entry[1] == _INVALID_SLOT:
                 return None
-            return result_entry
+            mapped_at, slot, vehicle_name = result_entry
+            return (
+                slot,
+                _vehicle_for_reused_eid(
+                    eid, slot, vehicle_name, mapped_at, at_offset
+                ),
+            )
 
         # --- Per-event kill detail records (resolved) ---
         # Populated for ALL kill events regardless of the death cap so that
@@ -1230,18 +1271,6 @@ class ReplayStreamDecoderService:
                     tick_idx=event.tick_idx,
                 )
             )
-
-        def _active_vehicle_for_slot(slot: int, at_offset: int) -> Optional[str]:
-            timeline = result.slot_vehicle_timeline.get(slot)
-            if not timeline:
-                return None
-            active: Optional[str] = None
-            for off, veh in timeline:
-                if off <= at_offset:
-                    active = veh
-                else:
-                    break
-            return active
 
         local_eids = {eid for _, eid in state.local_player_eid_sequence}
 
@@ -2089,6 +2118,41 @@ class ReplayStreamDecoderService:
         def tick_of(offset: int) -> int:
             return bisect.bisect_right(tick_offsets, offset) - 1
 
+        eid_kill_offset: dict[int, int] = {}
+        for event in kill_events:
+            eid_kill_offset[event.victim_entity_id] = event.offset
+
+        def _has_live_known_entity(
+            slot: int, vehicle_name: str, event: _KillEvent
+        ) -> bool:
+            """Reject a candidate if this slot's active vehicle is already known alive."""
+            timeline = slot_vehicle_timeline.get(slot, [])
+            active_vehicle_offset = -1
+            active_vehicle = None
+            for offset, vehicle in timeline:
+                if offset > event.offset:
+                    break
+                active_vehicle_offset = offset
+                active_vehicle = vehicle
+            if active_vehicle != vehicle_name:
+                return False
+
+            for known_eid, entries in eid_history.items():
+                if known_eid == event.victim_entity_id:
+                    continue
+                for offset, known_slot, known_vehicle in reversed(entries):
+                    if offset > event.offset:
+                        continue
+                    if offset < active_vehicle_offset:
+                        break
+                    if known_slot != slot or known_vehicle != vehicle_name:
+                        continue
+                    kill_offset = eid_kill_offset.get(known_eid)
+                    if kill_offset is None or kill_offset >= event.offset:
+                        return True
+                    break
+            return False
+
         # Pre-compute per-slot EID-resolved death counts.
         resolved_deaths_by_slot: dict[int, list[tuple[str, int]]] = {}
         for ev in kill_events:
@@ -2284,6 +2348,8 @@ class ReplayStreamDecoderService:
                         continue
                     if not _matches_victim_eid_type(ev, vehicle_curr):
                         continue
+                    if _has_live_known_entity(slot, vehicle_curr, ev):
+                        continue
                     # Skip if a late-spawn for (slot, vehicle_curr) occurs within
                     # the window AFTER this candidate's kill tick.  That means the
                     # slot respawned in vehicle_curr again after the candidate died,
@@ -2436,6 +2502,8 @@ class ReplayStreamDecoderService:
                     continue
                 if not _matches_victim_eid_type(ev, vehicle_last):
                     continue
+                if _has_live_known_entity(slot, vehicle_last, ev):
+                    continue
                 dist = ev.tick_idx - tick_last  # smallest = soonest after last spawn
                 if dist < best_dist_f:
                     best_dist_f = dist
@@ -2586,6 +2654,8 @@ class ReplayStreamDecoderService:
                         continue
                     if not _matches_victim_eid_type(ev, vehicle_fb):
                         continue
+                    if _has_live_known_entity(slot_fb, vehicle_fb, ev):
+                        continue
                     # For final-window fallbacks, keep the same restriction: only
                     # consider EIDs contested by transition windows.
                     if (
@@ -2686,6 +2756,8 @@ class ReplayStreamDecoderService:
                 if slot_teams and slot_teams.get(ev.slot) == slot_teams.get(slot):
                     continue
                 if not _matches_victim_eid_type(ev, last_vehicle):
+                    continue
+                if _has_live_known_entity(slot, last_vehicle, ev):
                     continue
                 # Apply halftrack pre-spawn heuristic: a halftrack TM can appear
                 # in the stream before the kill event for the player's current

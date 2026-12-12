@@ -1,0 +1,1088 @@
+{
+  "events": [
+    {
+      "source_line": "1:10 ^2oS^ давай в ангар (VBC (PT2)) destroyed Dermatobia (Type 16 (P))",
+      "killer_username": "давай в ангар",
+      "victim_username": "Dermatobia",
+      "killer_vehicle": "it_vbc_pt2",
+      "victim_vehicle": "jp_type_16_mcv_prot",
+      "time_seconds": 70
+    },
+    {
+      "source_line": "1:25 =Zelos= 29jaga (◈T-72M1) destroyed ^2oS^ давай в ангар (VBC (PT2))",
+      "killer_username": "29jaga",
+      "victim_username": "давай в ангар",
+      "killer_vehicle": "germ_kpz_t72m1",
+      "victim_vehicle": "it_vbc_pt2",
+      "time_seconds": 85
+    },
+    {
+      "source_line": "1:33 ✣NASHI✣ DanilZombak2018 (AMX-32 (105)) destroyed Ranol (CV 90105 TML)",
+      "killer_username": "DanilZombak2018",
+      "victim_username": "Ranol",
+      "killer_vehicle": "fr_amx_32_105",
+      "victim_vehicle": "sw_cv_90105",
+      "time_seconds": 93
+    },
+    {
+      "source_line": "1:48 =ROSEI= 千年战斗女仆天童爱丽丝 (BTR-82AT) destroyed =RARC= Goaskthetwins (XM803)",
+      "killer_username": "千年战斗女仆天童爱丽丝",
+      "victim_username": "Goaskthetwins",
+      "killer_vehicle": "ussr_btr_82at",
+      "victim_vehicle": "us_xm_803",
+      "time_seconds": 108
+    },
+    {
+      "source_line": "1:48 =PDRO5= MetalGearSteam (XM1 (GM)) destroyed 島鉄雄akira (Type 87 RCV)",
+      "killer_username": "MetalGearSteam",
+      "victim_username": "島鉄雄akira",
+      "killer_vehicle": "us_xm1_gm",
+      "victim_vehicle": "jp_type_87_rcv",
+      "time_seconds": 108
+    },
+    {
+      "source_line": "1:53 =Infi= DR0SHU (Ikv 91-105) destroyed The_Interceptor_ (TAM)",
+      "killer_username": "DR0SHU",
+      "victim_username": "The_Interceptor_",
+      "killer_vehicle": "sw_ikv_91_105",
+      "victim_vehicle": "germ_thyssen_henschel_tam",
+      "time_seconds": 113
+    },
+    {
+      "source_line": "1:53 edgar_521 (Leopard A1A1) destroyed 2682823489 (M551)",
+      "killer_username": "edgar_521",
+      "victim_username": "2682823489",
+      "killer_vehicle": "germ_leopard_I_a1",
+      "victim_vehicle": "us_m551",
+      "time_seconds": 113
+    },
+    {
+      "source_line": "2:05 ◀TDLD▶ VanishingDr4gon2 (Object 775) destroyed =Arona= selvixRL (VCC-80/60)",
+      "killer_username": "VanishingDr4gon2",
+      "victim_username": "selvixRL",
+      "killer_vehicle": "ussr_object_775",
+      "victim_vehicle": "it_vcc_80_hitfist_60",
+      "time_seconds": 125
+    },
+    {
+      "source_line": "2:18 -5K60B- Болотная блядота (T-55AMD-1) destroyed Samurontai (ZTZ88A)",
+      "killer_username": "Болотная блядота",
+      "victim_username": "Samurontai",
+      "killer_vehicle": "ussr_t_55_amd_1",
+      "victim_vehicle": "cn_ztz_88a",
+      "time_seconds": 138
+    },
+    {
+      "source_line": "2:27 =Zelos= 29jaga (◈T-72M1) destroyed Tree_D (XM803)",
+      "killer_username": "29jaga",
+      "victim_username": "Tree_D",
+      "killer_vehicle": "germ_kpz_t72m1",
+      "victim_vehicle": "us_xm_803",
+      "time_seconds": 147
+    },
+    {
+      "source_line": "2:35 [IPRIT] ThicccMeatyShaft (M60A3 TTS) destroyed _68342700 (Raketenjagdpanzer 2 (HOT))",
+      "killer_username": "ThicccMeatyShaft",
+      "victim_username": "_68342700",
+      "killer_vehicle": "us_m60a3_tts",
+      "victim_vehicle": "germ_raketenjagdpanzer_2_hot",
+      "time_seconds": 155
+    },
+    {
+      "source_line": "2:52 =KWCS= DexterMorgan-67 (PzH 2000) destroyed MetalGearSteam (XM1 (GM))",
+      "killer_username": "DexterMorgan-67",
+      "victim_username": "MetalGearSteam",
+      "killer_vehicle": "germ_pzh_2000",
+      "victim_vehicle": "us_xm1_gm",
+      "time_seconds": 172
+    },
+    {
+      "source_line": "2:55 =GR2A= Dreck525 (AMV (BMP-3)) destroyed VanishingDr4gon2 (Object 775)",
+      "killer_username": "Dreck525",
+      "victim_username": "VanishingDr4gon2",
+      "killer_vehicle": "sw_patria_bmp_3",
+      "victim_vehicle": "ussr_object_775",
+      "time_seconds": 175
+    },
+    {
+      "source_line": "3:04 识小宝 (AFT09) destroyed DanilZombak2018 (AMX-32 (105))",
+      "killer_username": "识小宝",
+      "victim_username": "DanilZombak2018",
+      "killer_vehicle": "cn_hj_9",
+      "victim_vehicle": "fr_amx_32_105",
+      "time_seconds": 184
+    },
+    {
+      "source_line": "3:19 [IPRIT] ThicccMeatyShaft (M60A3 TTS) destroyed DexterMorgan-67 (PzH 2000)",
+      "killer_username": "ThicccMeatyShaft",
+      "victim_username": "DexterMorgan-67",
+      "killer_vehicle": "us_m60a3_tts",
+      "victim_vehicle": "germ_pzh_2000",
+      "time_seconds": 199
+    },
+    {
+      "source_line": "3:22 识小宝 (AFT09) destroyed =Rurik= NarotoooZomaki (T-55AMD-1)",
+      "killer_username": "识小宝",
+      "victim_username": "NarotoooZomaki",
+      "killer_vehicle": "cn_hj_9",
+      "victim_vehicle": "ussr_t_55_amd_1",
+      "time_seconds": 202
+    },
+    {
+      "source_line": "3:32 =Infi= DR0SHU (Ikv 91-105) destroyed -5K60B- Болотная блядота (T-55AMD-1)",
+      "killer_username": "DR0SHU",
+      "victim_username": "Болотная блядота",
+      "killer_vehicle": "sw_ikv_91_105",
+      "victim_vehicle": "ussr_t_55_amd_1",
+      "time_seconds": 212
+    },
+    {
+      "source_line": "3:47 島鉄雄akira (Type 87 RCV) destroyed Ranol (AMV (BMP-3))",
+      "killer_username": "島鉄雄akira",
+      "victim_username": "Ranol",
+      "killer_vehicle": "jp_type_87_rcv",
+      "victim_vehicle": "sw_patria_bmp_3",
+      "time_seconds": 227
+    },
+    {
+      "source_line": "3:50 [QcAcQ] SergentCriss (SK-105A2) destroyed DC_Arellano (Olifant Mk.2)",
+      "killer_username": "SergentCriss",
+      "victim_username": "DC_Arellano",
+      "killer_vehicle": "fr_sk105_a2",
+      "victim_vehicle": "uk_olifant_mk_2",
+      "time_seconds": 230
+    },
+    {
+      "source_line": "3:50 =Arona= selvixRL (Leopard 1A5) destroyed 千年战斗女仆天童爱丽丝 (BTR-82AT)",
+      "killer_username": "selvixRL",
+      "victim_username": "千年战斗女仆天童爱丽丝",
+      "killer_vehicle": "it_leopard_1a5",
+      "victim_vehicle": "ussr_btr_82at",
+      "time_seconds": 230
+    },
+    {
+      "source_line": "3:59 ^MAMBO^ RAIJUU (M113A1) destroyed 島鉄雄akira (Type 87 RCV)",
+      "killer_username": "RAIJUU",
+      "victim_username": "島鉄雄akira",
+      "killer_vehicle": "cn_m113a1_tow",
+      "victim_vehicle": "jp_type_87_rcv",
+      "time_seconds": 239
+    },
+    {
+      "source_line": "4:01 =GR2A= Dreck525 (AMV (BMP-3)) destroyed _68342700 (Gepard)",
+      "killer_username": "Dreck525",
+      "victim_username": "_68342700",
+      "killer_vehicle": "sw_patria_bmp_3",
+      "victim_vehicle": "germ_flakpz_I_Gepard",
+      "time_seconds": 241
+    },
+    {
+      "source_line": "4:18 The_Interceptor_ (TAM) destroyed [IPRIT] ThicccMeatyShaft (M60A3 TTS)",
+      "killer_username": "The_Interceptor_",
+      "victim_username": "ThicccMeatyShaft",
+      "killer_vehicle": "germ_thyssen_henschel_tam",
+      "victim_vehicle": "us_m60a3_tts",
+      "time_seconds": 258
+    },
+    {
+      "source_line": "4:20 =LVeFP= ShadowOfSun (KPz-70) destroyed =Infi= DR0SHU (Ikv 91-105)",
+      "killer_username": "ShadowOfSun",
+      "victim_username": "DR0SHU",
+      "killer_vehicle": "germ_kpz_70",
+      "victim_vehicle": "sw_ikv_91_105",
+      "time_seconds": 260
+    },
+    {
+      "source_line": "4:24 =Arona= selvixRL (Leopard 1A5) destroyed ◀TDLD▶ VanishingDr4gon2 (BTR-82AT)",
+      "killer_username": "selvixRL",
+      "victim_username": "VanishingDr4gon2",
+      "killer_vehicle": "it_leopard_1a5",
+      "victim_vehicle": "ussr_btr_82at",
+      "time_seconds": 264
+    },
+    {
+      "source_line": "4:27 edgar_521 (Leopard A1A1) destroyed -Nard0- TwemBo (Magach 6M)",
+      "killer_username": "edgar_521",
+      "victim_username": "TwemBo",
+      "killer_vehicle": "germ_leopard_I_a1",
+      "victim_vehicle": "il_magach_6m",
+      "time_seconds": 267
+    },
+    {
+      "source_line": "4:29 =Zelos= 29jaga (◈T-72M1) destroyed Tree_D (M60A1 RISE (P))",
+      "killer_username": "29jaga",
+      "victim_username": "Tree_D",
+      "killer_vehicle": "germ_kpz_t72m1",
+      "victim_vehicle": "us_m60a1_rise_passive_era",
+      "time_seconds": 269
+    },
+    {
+      "source_line": "4:39 edgar_521 (Leopard A1A1) destroyed =Arona= selvixRL (Leopard 1A5)",
+      "killer_username": "edgar_521",
+      "victim_username": "selvixRL",
+      "killer_vehicle": "germ_leopard_I_a1",
+      "victim_vehicle": "it_leopard_1a5",
+      "time_seconds": 279
+    },
+    {
+      "source_line": "4:56 =GR2A= Dreck525 (AMV (BMP-3)) destroyed 島鉄雄akira (Type 87)",
+      "killer_username": "Dreck525",
+      "victim_username": "島鉄雄akira",
+      "killer_vehicle": "sw_patria_bmp_3",
+      "victim_vehicle": "jp_type_87",
+      "time_seconds": 296
+    },
+    {
+      "source_line": "4:58 =RARC= Goaskthetwins (XM803) destroyed masuda#2 (Marder A1-)",
+      "killer_username": "Goaskthetwins",
+      "victim_username": "masuda#2",
+      "killer_vehicle": "us_xm_803",
+      "victim_vehicle": "germ_marder_1a1",
+      "time_seconds": 298
+    },
+    {
+      "source_line": "5:16 The_Interceptor_ (TAM) destroyed DC_Arellano (Badger)",
+      "killer_username": "The_Interceptor_",
+      "victim_username": "DC_Arellano",
+      "killer_vehicle": "germ_thyssen_henschel_tam",
+      "victim_vehicle": "uk_badger",
+      "time_seconds": 316
+    },
+    {
+      "source_line": "5:26 =KWCS= DexterMorgan-67 (Alpha Jet A) destroyed ValeriaoDaGalera (XM803)",
+      "killer_username": "DexterMorgan-67",
+      "victim_username": "ValeriaoDaGalera",
+      "killer_vehicle": "alpha_jet_a",
+      "victim_vehicle": "us_xm_803",
+      "time_seconds": 326
+    },
+    {
+      "source_line": "5:35 [QcAcQ] SergentCriss (SK-105A2) destroyed =RARC= Goaskthetwins (XM803)",
+      "killer_username": "SergentCriss",
+      "victim_username": "Goaskthetwins",
+      "killer_vehicle": "fr_sk105_a2",
+      "victim_vehicle": "us_xm_803",
+      "time_seconds": 335
+    },
+    {
+      "source_line": "5:39 =LVeFP= ShadowOfSun (KPz-70) destroyed Samurontai (ZTZ88B)",
+      "killer_username": "ShadowOfSun",
+      "victim_username": "Samurontai",
+      "killer_vehicle": "germ_kpz_70",
+      "victim_vehicle": "cn_ztz_88b",
+      "time_seconds": 339
+    },
+    {
+      "source_line": "5:41 _68342700 (Leopard I) destroyed ^MAMBO^ RAIJUU (M113A1)",
+      "killer_username": "_68342700",
+      "victim_username": "RAIJUU",
+      "killer_vehicle": "germ_leopard_I",
+      "victim_vehicle": "cn_m113a1_tow",
+      "time_seconds": 341
+    },
+    {
+      "source_line": "5:55 =ROSEI= 千年战斗女仆天童爱丽丝 (IT-1) destroyed 2682823489 (M103)",
+      "killer_username": "千年战斗女仆天童爱丽丝",
+      "victim_username": "2682823489",
+      "killer_vehicle": "ussr_it_1",
+      "victim_vehicle": "us_m103",
+      "time_seconds": 355
+    },
+    {
+      "source_line": "6:07 =ROSEI= 千年战斗女仆天童爱丽丝 (IT-1) destroyed Ranol (Pbv 302 (BILL))",
+      "killer_username": "千年战斗女仆天童爱丽丝",
+      "victim_username": "Ranol",
+      "killer_vehicle": "ussr_it_1",
+      "victim_vehicle": "sw_pbv_302_bill",
+      "time_seconds": 367
+    },
+    {
+      "source_line": "6:24 识小宝 (AFT09) destroyed ◀TDLD▶ VanishingDr4gon2 (BMD-4M)",
+      "killer_username": "识小宝",
+      "victim_username": "VanishingDr4gon2",
+      "killer_vehicle": "cn_hj_9",
+      "victim_vehicle": "ussr_bmd_4m",
+      "time_seconds": 384
+    },
+    {
+      "source_line": "6:28 =Zelos= 29jaga (◈T-72M1) destroyed =Arona= selvixRL (OF-40 Mk.2A)",
+      "killer_username": "29jaga",
+      "victim_username": "selvixRL",
+      "killer_vehicle": "germ_kpz_t72m1",
+      "victim_vehicle": "it_of_40_mk_2a",
+      "time_seconds": 388
+    },
+    {
+      "source_line": "7:00 Ranol (ItPsV Leopard) shot down masuda#2 (SA 313B Alouette II)",
+      "killer_username": "Ranol",
+      "victim_username": "masuda#2",
+      "killer_vehicle": "sw_itpsv_90",
+      "victim_vehicle": "sa_313b",
+      "time_seconds": 420
+    },
+    {
+      "source_line": "7:05 ^MAMBO^ RAIJUU (ZTZ59D1) destroyed =LVeFP= ShadowOfSun (KPz-70)",
+      "killer_username": "RAIJUU",
+      "victim_username": "ShadowOfSun",
+      "killer_vehicle": "cn_type_59d",
+      "victim_vehicle": "germ_kpz_70",
+      "time_seconds": 425
+    },
+    {
+      "source_line": "7:26 ^MAMBO^ RAIJUU (ZTZ59D1) destroyed =ROSEI= 千年战斗女仆天童爱丽丝 (IT-1)",
+      "killer_username": "RAIJUU",
+      "victim_username": "千年战斗女仆天童爱丽丝",
+      "killer_vehicle": "cn_type_59d",
+      "victim_vehicle": "ussr_it_1",
+      "time_seconds": 446
+    },
+    {
+      "source_line": "7:40 =RARC= Goaskthetwins (M901) destroyed [QcAcQ] SergentCriss (SK-105A2)",
+      "killer_username": "Goaskthetwins",
+      "victim_username": "SergentCriss",
+      "killer_vehicle": "us_m901_itv",
+      "victim_vehicle": "fr_sk105_a2",
+      "time_seconds": 460
+    },
+    {
+      "source_line": "7:42 Ranol (ItPsV Leopard) shot down Recon Micro",
+      "killer_username": "Ranol",
+      "victim_username": null,
+      "killer_vehicle": "sw_itpsv_90",
+      "victim_vehicle": null,
+      "time_seconds": 462
+    },
+    {
+      "source_line": "7:45 =RARC= Goaskthetwins (M901) destroyed [AMER] vnp (Class 3 (P))",
+      "killer_username": "Goaskthetwins",
+      "victim_username": "vnp",
+      "killer_vehicle": "us_m901_itv",
+      "victim_vehicle": "germ_th_800_bismark",
+      "time_seconds": 465
+    },
+    {
+      "source_line": "7:48 =GR2A= Dreck525 (AMV (BMP-3)) destroyed _68342700 (Leopard I)",
+      "killer_username": "Dreck525",
+      "victim_username": "_68342700",
+      "killer_vehicle": "sw_patria_bmp_3",
+      "victim_vehicle": "germ_leopard_I",
+      "time_seconds": 468
+    },
+    {
+      "source_line": "8:04 edgar_521 (Leopard A1A1) destroyed 识小宝 (AFT09)",
+      "killer_username": "edgar_521",
+      "victim_username": "识小宝",
+      "killer_vehicle": "germ_leopard_I_a1",
+      "victim_vehicle": "cn_hj_9",
+      "time_seconds": 484
+    },
+    {
+      "source_line": "8:26 =Zelos= 29jaga (◈T-72M1) destroyed ^MAMBO^ RAIJUU (ZTZ59D1)",
+      "killer_username": "29jaga",
+      "victim_username": "RAIJUU",
+      "killer_vehicle": "germ_kpz_t72m1",
+      "victim_vehicle": "cn_type_59d",
+      "time_seconds": 506
+    },
+    {
+      "source_line": "9:18 识小宝 (AFT09) destroyed =ROSEI= 千年战斗女仆天童爱丽丝 (T-10M)",
+      "killer_username": "识小宝",
+      "victim_username": "千年战斗女仆天童爱丽丝",
+      "killer_vehicle": "cn_hj_9",
+      "victim_vehicle": "ussr_t_10m",
+      "time_seconds": 558
+    },
+    {
+      "source_line": "9:22 [QcAcQ] SergentCriss (Alpha Jet E) destroyed =RARC= Goaskthetwins (M901)",
+      "killer_username": "SergentCriss",
+      "victim_username": "Goaskthetwins",
+      "killer_vehicle": "alpha_jet_e",
+      "victim_vehicle": "us_m901_itv",
+      "time_seconds": 562
+    },
+    {
+      "source_line": "9:23 =Zelos= 29jaga (◈T-72M1) destroyed -Nard0- TwemBo (Magach 6M)",
+      "killer_username": "29jaga",
+      "victim_username": "TwemBo",
+      "killer_vehicle": "germ_kpz_t72m1",
+      "victim_vehicle": "il_magach_6m",
+      "time_seconds": 563
+    },
+    {
+      "source_line": "9:29 The_Interceptor_ (TAM) destroyed ValeriaoDaGalera (XM800T)",
+      "killer_username": "The_Interceptor_",
+      "victim_username": "ValeriaoDaGalera",
+      "killer_vehicle": "germ_thyssen_henschel_tam",
+      "victim_vehicle": "us_xm_800t",
+      "time_seconds": 569
+    },
+    {
+      "source_line": "9:30 =Zelos= 29jaga (◈T-72M1) destroyed 2682823489 (XM246)",
+      "killer_username": "29jaga",
+      "victim_username": "2682823489",
+      "killer_vehicle": "germ_kpz_t72m1",
+      "victim_vehicle": "us_xm246",
+      "time_seconds": 570
+    },
+    {
+      "source_line": "9:36 Ranol (ItPsV Leopard) shot down [QcAcQ] SergentCriss (Alpha Jet E)",
+      "killer_username": "Ranol",
+      "victim_username": "SergentCriss",
+      "killer_vehicle": "sw_itpsv_90",
+      "victim_vehicle": "alpha_jet_e",
+      "time_seconds": 576
+    },
+    {
+      "source_line": "9:39 =GR2A= Dreck525 (AMV (BMP-3)) destroyed _68342700 (Leopard I)",
+      "killer_username": "Dreck525",
+      "victim_username": "_68342700",
+      "killer_vehicle": "sw_patria_bmp_3",
+      "victim_vehicle": "germ_leopard_I",
+      "time_seconds": 579
+    },
+    {
+      "source_line": "9:45 =Zelos= 29jaga (◈T-72M1) destroyed Samurontai (ZTZ88A)",
+      "killer_username": "29jaga",
+      "victim_username": "Samurontai",
+      "killer_vehicle": "germ_kpz_t72m1",
+      "victim_vehicle": "cn_ztz_88a",
+      "time_seconds": 585
+    },
+    {
+      "source_line": "10:00 =GR2A= Dreck525 (AMV (BMP-3)) destroyed _68342700 (Gepard)",
+      "killer_username": "Dreck525",
+      "victim_username": "_68342700",
+      "killer_vehicle": "sw_patria_bmp_3",
+      "victim_vehicle": "germ_flakpz_I_Gepard",
+      "time_seconds": 600
+    },
+    {
+      "source_line": "10:00 edgar_521 (Leopard A1A1) destroyed Ranol (ItPsV Leopard)",
+      "killer_username": "edgar_521",
+      "victim_username": "Ranol",
+      "killer_vehicle": "germ_leopard_I_a1",
+      "victim_vehicle": "sw_itpsv_90",
+      "time_seconds": 600
+    },
+    {
+      "source_line": "10:32 Tree_D (XM800T) shot down =KWCS= DexterMorgan-67 (Alpha Jet A)",
+      "killer_username": "Tree_D",
+      "victim_username": "DexterMorgan-67",
+      "killer_vehicle": "us_xm_800t",
+      "victim_vehicle": "alpha_jet_a",
+      "time_seconds": 632
+    },
+    {
+      "source_line": "10:45 =Infi= DR0SHU (Ikv 91-105) destroyed =LVeFP= ShadowOfSun (◈T-72M1)",
+      "killer_username": "DR0SHU",
+      "victim_username": "ShadowOfSun",
+      "killer_vehicle": "sw_ikv_91_105",
+      "victim_vehicle": "germ_kpz_t72m1",
+      "time_seconds": 645
+    },
+    {
+      "source_line": "10:55 Tree_D (XM800T) destroyed _68342700 (Wiesel 1A4)",
+      "killer_username": "Tree_D",
+      "victim_username": "_68342700",
+      "killer_vehicle": "us_xm_800t",
+      "victim_vehicle": "germ_wiesel_1_mk20",
+      "time_seconds": 655
+    },
+    {
+      "source_line": "10:58 =Rurik= NarotoooZomaki (BTR-82AT) destroyed Tree_D (XM800T)",
+      "killer_username": "NarotoooZomaki",
+      "victim_username": "Tree_D",
+      "killer_vehicle": "ussr_btr_82at",
+      "victim_vehicle": "us_xm_800t",
+      "time_seconds": 658
+    },
+    {
+      "source_line": "11:04 =GR2A= Dreck525 (AMV (BMP-3)) destroyed =ROSEI= 千年战斗女仆天童爱丽丝 (IS-4M)",
+      "killer_username": "Dreck525",
+      "victim_username": "千年战斗女仆天童爱丽丝",
+      "killer_vehicle": "sw_patria_bmp_3",
+      "victim_vehicle": "ussr_is_4m",
+      "time_seconds": 664
+    },
+    {
+      "source_line": "11:05 =Infi= DR0SHU (Ikv 91-105) destroyed =Zelos= 29jaga (Begleitpanzer 57)",
+      "killer_username": "DR0SHU",
+      "victim_username": "29jaga",
+      "killer_vehicle": "sw_ikv_91_105",
+      "victim_vehicle": "germ_begleitpanzer_57",
+      "time_seconds": 665
+    },
+    {
+      "source_line": "11:16 Ranol (Ikv 91-105) destroyed The_Interceptor_ (TAM)",
+      "killer_username": "Ranol",
+      "victim_username": "The_Interceptor_",
+      "killer_vehicle": "sw_ikv_91_105",
+      "victim_vehicle": "germ_thyssen_henschel_tam",
+      "time_seconds": 676
+    },
+    {
+      "source_line": "11:27 =Nard0= TwemBo (ZSU-57-2) shot down -5K60B- Болотная блядота (Yak-28B)",
+      "killer_username": "TwemBo",
+      "victim_username": "Болотная блядота",
+      "killer_vehicle": "il_zsu_57_2",
+      "victim_vehicle": "yak-28b",
+      "time_seconds": 687
+    },
+    {
+      "source_line": "11:38 识小宝 (AFT09) destroyed =KWCS= DexterMorgan-67 (Marder 1A3)",
+      "killer_username": "识小宝",
+      "victim_username": "DexterMorgan-67",
+      "killer_vehicle": "cn_hj_9",
+      "victim_vehicle": "germ_marder_1a3",
+      "time_seconds": 698
+    },
+    {
+      "source_line": "11:45 =GR2A= Dreck525 (AMV (BMP-3)) destroyed =LVeFP= ShadowOfSun (M48 Super)",
+      "killer_username": "Dreck525",
+      "victim_username": "ShadowOfSun",
+      "killer_vehicle": "sw_patria_bmp_3",
+      "victim_vehicle": "germ_mkpz_super_m48",
+      "time_seconds": 705
+    },
+    {
+      "source_line": "11:48 Ranol (Ikv 91-105) shot down [QcAcQ] SergentCriss (OH-34)",
+      "killer_username": "Ranol",
+      "victim_username": "SergentCriss",
+      "killer_vehicle": "sw_ikv_91_105",
+      "victim_vehicle": "h_34_france",
+      "time_seconds": 708
+    },
+    {
+      "source_line": "11:59 Tree_D (F-100D) destroyed =Zelos= 29jaga (KPz-70)",
+      "killer_username": "Tree_D",
+      "victim_username": "29jaga",
+      "killer_vehicle": "f-100d",
+      "victim_vehicle": "germ_kpz_70",
+      "time_seconds": 719
+    },
+    {
+      "source_line": "12:03 =Rurik= NarotoooZomaki (BTR-82AT) destroyed 识小宝 (AFT09)",
+      "killer_username": "NarotoooZomaki",
+      "victim_username": "识小宝",
+      "killer_vehicle": "ussr_btr_82at",
+      "victim_vehicle": "cn_hj_9",
+      "time_seconds": 723
+    },
+    {
+      "source_line": "12:20 Tree_D (F-100D) destroyed -5K60B- Болотная блядота (ZSU-23-4M4)",
+      "killer_username": "Tree_D",
+      "victim_username": "Болотная блядота",
+      "killer_vehicle": "f-100d",
+      "victim_vehicle": "ussr_zsu_23_4m4",
+      "time_seconds": 740
+    },
+    {
+      "source_line": "12:50 [AMER] vnp (G.91 R/3) shot down Tree_D (F-100D)",
+      "killer_username": "vnp",
+      "victim_username": "Tree_D",
+      "killer_vehicle": "fiat_g91_r3",
+      "victim_vehicle": "f-100d",
+      "time_seconds": 770
+    },
+    {
+      "source_line": "13:07 =Rurik= NarotoooZomaki (BTR-82AT) destroyed =GR2A= Dreck525 (AMV (BMP-3))",
+      "killer_username": "NarotoooZomaki",
+      "victim_username": "Dreck525",
+      "killer_vehicle": "ussr_btr_82at",
+      "victim_vehicle": "sw_patria_bmp_3",
+      "time_seconds": 787
+    },
+    {
+      "source_line": "13:19 edgar_521 (Leopard A1A1) destroyed 识小宝 (PTL02)",
+      "killer_username": "edgar_521",
+      "victim_username": "识小宝",
+      "killer_vehicle": "germ_leopard_I_a1",
+      "victim_vehicle": "cn_ptl_02",
+      "time_seconds": 799
+    },
+    {
+      "source_line": "13:29 =Nard0= TwemBo (ZSU-57-2) shot down [AMER] vnp (G.91 R/3)",
+      "killer_username": "TwemBo",
+      "victim_username": "vnp",
+      "killer_vehicle": "il_zsu_57_2",
+      "victim_vehicle": "fiat_g91_r3",
+      "time_seconds": 809
+    },
+    {
+      "source_line": "13:35 =Infi= DR0SHU (Ikv 91-105) destroyed [QcAcQ] SergentCriss (Cheetah PRTL)",
+      "killer_username": "DR0SHU",
+      "victim_username": "SergentCriss",
+      "killer_vehicle": "sw_ikv_91_105",
+      "victim_vehicle": "fr_prtl",
+      "time_seconds": 815
+    }
+  ],
+  "crashes": [
+    {
+      "source_line": "7:46 -5K60B- Болотная блядота (Yak-28B) has crashed.",
+      "victim_username": "Болотная блядота",
+      "victim_vehicle": "yak-28b",
+      "time_seconds": 466
+    }
+  ],
+  "awards": {
+    "NarotoooZomaki": [
+      "tank_help_with_repairing",
+      "squad_kill",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak",
+      "defender_tank",
+      "global_avenge_friendly",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "defender_tank",
+      "global_avenge_self",
+      "hidden_allDef_streak_2_tank",
+      "hidden_global_avenge_self_stage",
+      "defender_tank",
+      "global_shadow_assassin",
+      "hidden_kill3_on_tank",
+      "hidden_kill3_streak",
+      "tank_kill_without_fail"
+    ],
+    "давай в ангар": [
+      "defender_tank",
+      "first_blood",
+      "hidden_allDef_streak_1_tank",
+      "hidden_all_streak",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "hidden_win_streak"
+    ],
+    "Dreck525": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "global_shadow_assassin",
+      "hidden_kill3_on_tank",
+      "hidden_kill3_streak",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "defender_tank",
+      "global_destroy_enemy_marked_by_ally",
+      "global_kills_without_death",
+      "marks_5_tanks",
+      "hidden_all_streak_tank",
+      "global_destroy_enemy_marked_by_ally",
+      "global_kills_without_death",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "global_kills_without_death",
+      "hidden_win_streak",
+      "squad_best",
+      "hidden_allsquad_streak"
+    ],
+    "vnp": [
+      "squad_kill",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "tank_marked_enemy_destroyed_by_ally",
+      "tank_marked_enemy_destroyed_by_ally",
+      "fr_volunteer_cross_streak",
+      "defender_ground",
+      "global_avenge_friendly",
+      "hidden_kill1_on_fighter",
+      "hidden_kill_streak",
+      "hidden_marks_1_aircraft"
+    ],
+    "TwemBo": [
+      "tank_die_hard",
+      "hidden_all_streak",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill_streak",
+      "hidden_marks_1_aircraft",
+      "hidden_base_capturer",
+      "hidden_win_streak"
+    ],
+    "ShadowOfSun": [
+      "fr_volunteer_cross_streak",
+      "squad_assist",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak",
+      "hidden_base_capturer",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "squad_best"
+    ],
+    "selvixRL": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "defender_tank",
+      "global_avenge_self",
+      "hidden_allDef_streak_2_tank",
+      "hidden_global_avenge_self_stage",
+      "hidden_win_streak"
+    ],
+    "DC_Arellano": [
+      "fr_volunteer_cross_streak",
+      "hidden_win_streak"
+    ],
+    "Dermatobia": [
+      "fr_volunteer_cross_streak",
+      "tank_marked_enemy_destroyed_by_ally"
+    ],
+    "29jaga": [
+      "defender_tank",
+      "global_avenge_friendly",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "fr_volunteer_cross_streak",
+      "squad_assist",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak",
+      "defender_tank",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill3_on_tank",
+      "hidden_kill3_streak",
+      "defender_tank",
+      "global_kills_without_death",
+      "marks_5_tanks",
+      "hidden_all_streak_tank",
+      "global_kills_without_death",
+      "global_shadow_assassin",
+      "global_kills_without_death",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "defender_tank",
+      "global_kills_without_death",
+      "multi_kill_air",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "fr_fighter_cross_streak",
+      "squad_best",
+      "trophy_near_tankman",
+      "hidden_allNearHeroic_streak",
+      "hidden_allNearHeroic_streak_tank"
+    ],
+    "島鉄雄akira": [
+      "tank_marked_enemy_destroyed_by_ally",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak"
+    ],
+    "DexterMorgan-67": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank_destroyer",
+      "hidden_kill_streak",
+      "marks_killed_plane_10_ranks_higher",
+      "hidden_all_streak",
+      "global_destroy_enemy_marked_by_ally",
+      "fr_volunteer_cross_streak",
+      "fr_volunteer_cross_streak"
+    ],
+    "千年战斗女仆天童爱丽丝": [
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_kill1_on_tank_destroyer",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill3_streak",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "hidden_allMulty_streak",
+      "tank_die_hard",
+      "hidden_all_streak"
+    ],
+    "识小宝": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank_destroyer",
+      "hidden_kill_streak",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "global_base_defender",
+      "hidden_kill3_on_tank_destroyer",
+      "hidden_kill3_streak",
+      "tank_kill_without_fail",
+      "tank_kill_without_fail",
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_allDef_streak_2_tank",
+      "marks_5_tanks",
+      "tank_kill_without_fail",
+      "hidden_all_streak_tank",
+      "defender_tank",
+      "tank_kill_without_fail",
+      "fr_volunteer_cross_streak",
+      "hidden_base_capturer",
+      "hidden_win_streak"
+    ],
+    "Ranol": [
+      "fr_volunteer_cross_streak",
+      "squad_kill",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak",
+      "hidden_kill_streak",
+      "hidden_marks_1_aircraft",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "squad_kill",
+      "hidden_squad_streaks_2_stage",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill3_streak",
+      "defender_tank",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "hidden_win_streak",
+      "squad_best"
+    ],
+    "masuda#2": [
+      "fr_volunteer_cross_streak",
+      "squad_kill",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak",
+      "squad_kill",
+      "hidden_squad_streaks_2_stage"
+    ],
+    "SergentCriss": [
+      "tank_marked_enemy_destroyed_by_ally",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_allDef_streak_1_tank",
+      "defender_ground",
+      "global_avenge_self",
+      "hidden_global_avenge_self_stage",
+      "hidden_kill3_streak"
+    ],
+    "Болотная блядота": [
+      "tank_help_with_repairing",
+      "defender_tank",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "fr_volunteer_cross_streak"
+    ],
+    "DanilZombak2018": [
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "hidden_base_capturer",
+      "fr_volunteer_cross_streak"
+    ],
+    "Goaskthetwins": [
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "defender_tank",
+      "global_avenge_self",
+      "hidden_allDef_streak_1_tank",
+      "hidden_global_avenge_self_stage",
+      "hidden_kill1_on_tank_destroyer",
+      "hidden_kill3_streak",
+      "marks_killed_plane_10_ranks_higher",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "hidden_allMulty_streak",
+      "hidden_all_streak",
+      "hidden_win_streak"
+    ],
+    "ValeriaoDaGalera": [
+      "tank_die_hard",
+      "hidden_all_streak",
+      "hidden_base_capturer",
+      "hidden_win_streak"
+    ],
+    "Tree_D": [
+      "hidden_base_capturer",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "fr_volunteer_cross_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "fr_volunteer_cross_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "hidden_marks_1_aircraft",
+      "fr_volunteer_cross_streak",
+      "row_air_assist",
+      "tank_marked_enemy_destroyed_by_ally",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "fr_volunteer_cross_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_kill1_on_fighter",
+      "hidden_kill3_streak",
+      "multi_kill_air",
+      "heroic_wingman",
+      "hidden_allHeroic_streak",
+      "hidden_allHeroic_streak_air",
+      "hidden_allHeroic_streak_tank",
+      "hidden_allNearHeroic_streak",
+      "hidden_allNearHeroic_streak_air",
+      "hidden_allNearHeroic_streak_tank",
+      "hidden_win_streak"
+    ],
+    "MetalGearSteam": [
+      "defender_tank",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "hidden_base_capturer",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "hidden_win_streak"
+    ],
+    "DR0SHU": [
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "hidden_base_capturer",
+      "global_avenge_self",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_global_avenge_self_stage",
+      "hidden_kill3_on_tank",
+      "hidden_kill3_streak",
+      "global_destroy_enemy_marked_by_ally",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "fr_volunteer_cross_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "global_destroy_enemy_marked_by_ally",
+      "marks_5_tanks",
+      "hidden_all_streak_tank",
+      "final_blow",
+      "hidden_all_streak_air",
+      "hidden_win_streak"
+    ],
+    "ThicccMeatyShaft": [
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_allDef_streak_1_tank",
+      "hidden_win_streak"
+    ],
+    "_68342700": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "fr_volunteer_cross_streak"
+    ],
+    "Samurontai": [
+      "fr_volunteer_cross_streak",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "fr_volunteer_cross_streak",
+      "fr_volunteer_cross_streak",
+      "hidden_win_streak"
+    ],
+    "The_Interceptor_": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "global_destroy_enemy_marked_by_ally",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill3_on_tank",
+      "hidden_kill3_streak",
+      "hidden_base_capturer"
+    ],
+    "2682823489": [
+      "fr_volunteer_cross_streak",
+      "hidden_win_streak"
+    ],
+    "VanishingDr4gon2": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank_destroyer",
+      "hidden_kill_streak",
+      "hidden_base_capturer",
+      "tank_marked_enemy_destroyed_by_ally"
+    ],
+    "RAIJUU": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank_destroyer",
+      "hidden_kill_streak",
+      "marks_killed_plane_10_ranks_higher",
+      "hidden_all_streak",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "hidden_david_2_kill",
+      "hidden_kill1_on_tank",
+      "defender_tank",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_kill3_streak",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "hidden_base_capturer",
+      "hidden_win_streak",
+      "trophy_near_punisher",
+      "hidden_allNearHeroic_streak",
+      "hidden_allNearHeroic_streak_air",
+      "hidden_allNearHeroic_streak_tank"
+    ],
+    "edgar_521": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "defender_tank",
+      "global_avenge_friendly",
+      "global_shadow_assassin",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill3_on_tank",
+      "hidden_kill3_streak",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "defender_tank",
+      "global_shadow_assassin",
+      "global_kills_without_death",
+      "global_shadow_assassin",
+      "marks_5_tanks",
+      "hidden_all_streak_tank",
+      "global_kills_without_death",
+      "global_shadow_assassin"
+    ]
+  },
+  "exact_award_counts": []
+}

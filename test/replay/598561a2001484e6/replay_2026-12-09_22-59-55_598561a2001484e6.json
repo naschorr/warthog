@@ -1,0 +1,4117 @@
+{
+  "version": 101421,
+  "session_id": "598561a2001484e6",
+  "level": "avg_finland",
+  "level_settings": "gamedata/missions/cta/tanks/finland/finland_dom.blk",
+  "battle_type": "realistic",
+  "environment": "day",
+  "visibility": "cloudy_windy",
+  "session_type": 0,
+  "loc_name": "missions/_Dom;finland/name",
+  "start_time": "2026-12-09T22:59:55",
+  "end_time": "2026-12-09T23:23:12",
+  "time_limit_minutes": 25,
+  "score_limit": 18000,
+  "battle_class": "air_ground",
+  "battle_kill_streak": "",
+  "status": "success",
+  "time_played": 822.7692,
+  "battle_rating": 9.7,
+  "author": {
+    "user_id": "19608329",
+    "username": "Ranol",
+    "squadron_id": null,
+    "squadron_tag": null,
+    "platform": "win64",
+    "platform_type": "pc",
+    "country": "Sweden",
+    "team": 1,
+    "squad": 1002,
+    "auto_squad": true,
+    "slot": 14,
+    "wait_time": 22926.0,
+    "tier": 6,
+    "rank": 25,
+    "m_rank": 25,
+    "battle_rating": 9.3,
+    "min_battle_rating": 8.7,
+    "mean_battle_rating": 9.05,
+    "kills": {
+      "air": 4,
+      "ground": 1,
+      "naval": 0,
+      "team": 0,
+      "ai_air": 0,
+      "ai_ground": 0,
+      "ai_naval": 0,
+      "vehicles": [
+        {
+          "killer_vehicle": "sw_itpsv_90",
+          "killer_user_id": "19608329",
+          "killer_username": "Ranol",
+          "killer_slot": 14,
+          "victim_vehicle": null,
+          "victim_user_id": null,
+          "victim_username": null,
+          "victim_slot": null,
+          "time_utc": "2026-12-09T23:06:54.510000"
+        },
+        {
+          "killer_vehicle": "sw_itpsv_90",
+          "killer_user_id": "19608329",
+          "killer_username": "Ranol",
+          "killer_slot": 14,
+          "victim_vehicle": "yak-28b",
+          "victim_user_id": "42225308",
+          "victim_username": "Болотная блядота",
+          "victim_slot": 17,
+          "time_utc": "2026-12-09T23:07:37.148000"
+        },
+        {
+          "killer_vehicle": "sw_itpsv_90",
+          "killer_user_id": "19608329",
+          "killer_username": "Ranol",
+          "killer_slot": 14,
+          "victim_vehicle": "alpha_jet_e",
+          "victim_user_id": "35042668",
+          "victim_username": "SergentCriss",
+          "victim_slot": 16,
+          "time_utc": "2026-12-09T23:09:31.190000"
+        },
+        {
+          "killer_vehicle": "sw_ikv_91_105",
+          "killer_user_id": "19608329",
+          "killer_username": "Ranol",
+          "killer_slot": 14,
+          "victim_vehicle": "germ_thyssen_henschel_tam",
+          "victim_user_id": "85350772",
+          "victim_username": "The_Interceptor_",
+          "victim_slot": 27,
+          "time_utc": "2026-12-09T23:11:10.905000"
+        },
+        {
+          "killer_vehicle": "sw_ikv_91_105",
+          "killer_user_id": "19608329",
+          "killer_username": "Ranol",
+          "killer_slot": 14,
+          "victim_vehicle": "alpha_jet_e",
+          "victim_user_id": "35042668",
+          "victim_username": "SergentCriss",
+          "victim_slot": 16,
+          "time_utc": "2026-12-09T23:11:42.819000"
+        }
+      ]
+    },
+    "assists": 2,
+    "deaths": {
+      "total": 4,
+      "vehicles": [
+        {
+          "victim_vehicle": "sw_cv_90105",
+          "victim_user_id": "19608329",
+          "victim_username": "Ranol",
+          "victim_slot": 14,
+          "killer_vehicle": "fr_amx_32_105",
+          "killer_user_id": "6003529",
+          "killer_username": "DanilZombak2018",
+          "killer_slot": 18,
+          "time_utc": "2026-12-09T23:01:27.928000"
+        },
+        {
+          "victim_vehicle": "sw_patria_bmp_3",
+          "victim_user_id": "19608329",
+          "victim_username": "Ranol",
+          "victim_slot": 14,
+          "killer_vehicle": "jp_type_87_rcv",
+          "killer_user_id": "167647109",
+          "killer_username": "島鉄雄akira",
+          "killer_slot": 10,
+          "time_utc": "2026-12-09T23:03:41.610000"
+        },
+        {
+          "victim_vehicle": "sw_pbv_302_bill",
+          "victim_user_id": "19608329",
+          "victim_username": "Ranol",
+          "victim_slot": 14,
+          "killer_vehicle": "ussr_it_1",
+          "killer_user_id": "189087718",
+          "killer_username": "千年战斗女仆天童爱丽丝",
+          "killer_slot": 12,
+          "time_utc": "2026-12-09T23:06:02.135000"
+        },
+        {
+          "victim_vehicle": "sw_itpsv_90",
+          "victim_user_id": "19608329",
+          "victim_username": "Ranol",
+          "victim_slot": 14,
+          "killer_vehicle": "germ_leopard_I_a1",
+          "killer_user_id": "225249407",
+          "killer_username": "edgar_521",
+          "killer_slot": 31,
+          "time_utc": "2026-12-09T23:09:55.248000"
+        }
+      ]
+    },
+    "capture_zone": 0,
+    "damage_zone": 0,
+    "score": 2184,
+    "award_damage": 0,
+    "missile_evades": 0,
+    "lineup": [
+      "sw_cv_90105",
+      "sw_patria_bmp_3",
+      "sw_ikv_91_105",
+      "sw_pbv_302_bill",
+      "sw_itpsv_90",
+      "sw_cv_9030_fin"
+    ],
+    "is_premium": true,
+    "vehicle_kills": {
+      "sw_itpsv_90": 3,
+      "sw_ikv_91_105": 2
+    },
+    "vehicle_deaths": {
+      "sw_cv_90105": 1,
+      "sw_patria_bmp_3": 1,
+      "sw_pbv_302_bill": 1,
+      "sw_itpsv_90": 1
+    },
+    "awards": [
+      "fr_volunteer_cross_streak",
+      "squad_kill",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak",
+      "hidden_kill_streak",
+      "hidden_marks_1_aircraft",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "squad_kill",
+      "hidden_squad_streaks_2_stage",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill3_streak",
+      "defender_tank",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "hidden_win_streak",
+      "squad_best"
+    ]
+  },
+  "players": [
+    {
+      "user_id": "114392957",
+      "username": "NarotoooZomaki",
+      "squadron_id": "1033147",
+      "squadron_tag": "=Rurik=",
+      "platform": "ps4",
+      "platform_type": "psn",
+      "country": "Russia",
+      "team": 2,
+      "squad": 2001,
+      "auto_squad": true,
+      "slot": 0,
+      "wait_time": 212.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 8.0,
+      "mean_battle_rating": 8.75,
+      "kills": {
+        "air": 0,
+        "ground": 3,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "ussr_btr_82at",
+            "killer_user_id": "114392957",
+            "killer_username": "NarotoooZomaki",
+            "killer_slot": 0,
+            "victim_vehicle": "us_xm_800t",
+            "victim_user_id": "85884618",
+            "victim_username": "Tree_D",
+            "victim_slot": 21,
+            "time_utc": "2026-12-09T23:10:52.857000"
+          },
+          {
+            "killer_vehicle": "ussr_btr_82at",
+            "killer_user_id": "114392957",
+            "killer_username": "NarotoooZomaki",
+            "killer_slot": 0,
+            "victim_vehicle": "cn_hj_9",
+            "victim_user_id": "192955116",
+            "victim_username": "识小宝",
+            "victim_slot": 13,
+            "time_utc": "2026-12-09T23:11:57.839000"
+          },
+          {
+            "killer_vehicle": "ussr_btr_82at",
+            "killer_user_id": "114392957",
+            "killer_username": "NarotoooZomaki",
+            "killer_slot": 0,
+            "victim_vehicle": "sw_patria_bmp_3",
+            "victim_user_id": "116646959",
+            "victim_username": "Dreck525",
+            "victim_slot": 2,
+            "time_utc": "2026-12-09T23:13:01.666000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 1,
+        "vehicles": []
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 1005,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "ussr_object_120",
+        "ussr_btr_82at",
+        "ussr_t_62m1",
+        "ussr_t_55_amd_1"
+      ],
+      "is_premium": true,
+      "vehicle_kills": {
+        "ussr_btr_82at": 3
+      },
+      "vehicle_deaths": {
+        "ussr_btr_82at": 1
+      },
+      "awards": [
+        "tank_help_with_repairing",
+        "squad_kill",
+        "hidden_squad_streaks_1_stage",
+        "hidden_allsquad_streak",
+        "defender_tank",
+        "global_avenge_friendly",
+        "global_destroy_enemy_marked_by_ally",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "defender_tank",
+        "global_avenge_self",
+        "hidden_allDef_streak_2_tank",
+        "hidden_global_avenge_self_stage",
+        "defender_tank",
+        "global_shadow_assassin",
+        "hidden_kill3_on_tank",
+        "hidden_kill3_streak",
+        "tank_kill_without_fail"
+      ]
+    },
+    {
+      "user_id": "11611933",
+      "username": "давай в ангар",
+      "squadron_id": "1074686",
+      "squadron_tag": "^2oS^",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Italy",
+      "team": 1,
+      "squad": 1005,
+      "auto_squad": true,
+      "slot": 1,
+      "wait_time": 17107.0,
+      "tier": 6,
+      "rank": 26,
+      "m_rank": 26,
+      "battle_rating": 9.7,
+      "min_battle_rating": 9.7,
+      "mean_battle_rating": 9.7,
+      "kills": {
+        "air": 0,
+        "ground": 1,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "it_vbc_pt2",
+            "killer_user_id": "11611933",
+            "killer_username": "давай в ангар",
+            "killer_slot": 1,
+            "victim_vehicle": "jp_type_87_rcv",
+            "victim_user_id": "167647109",
+            "victim_username": "島鉄雄akira",
+            "victim_slot": 10,
+            "time_utc": "2026-12-09T23:01:04.890000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 1,
+        "vehicles": [
+          {
+            "victim_vehicle": "it_vbc_pt2",
+            "victim_user_id": "11611933",
+            "victim_username": "давай в ангар",
+            "victim_slot": 1,
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "time_utc": "2026-12-09T23:01:19.918000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 420,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "it_vbc_pt2"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "it_vbc_pt2": 1
+      },
+      "vehicle_deaths": {
+        "it_vbc_pt2": 1
+      },
+      "awards": [
+        "defender_tank",
+        "first_blood",
+        "hidden_allDef_streak_1_tank",
+        "hidden_all_streak",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "116646959",
+      "username": "Dreck525",
+      "squadron_id": "1072231",
+      "squadron_tag": "=GR2A=",
+      "platform": "ps4",
+      "platform_type": "psn",
+      "country": "Sweden",
+      "team": 1,
+      "squad": 1002,
+      "auto_squad": true,
+      "slot": 2,
+      "wait_time": 27081.0,
+      "tier": 6,
+      "rank": 25,
+      "m_rank": 25,
+      "battle_rating": 9.3,
+      "min_battle_rating": 6.7,
+      "mean_battle_rating": 7.82,
+      "kills": {
+        "air": 0,
+        "ground": 7,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "victim_vehicle": "ussr_object_775",
+            "victim_user_id": "204101324",
+            "victim_username": "VanishingDr4gon2",
+            "victim_slot": 29,
+            "time_utc": "2026-12-09T23:02:49.974000"
+          },
+          {
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "victim_vehicle": "germ_flakpz_I_Gepard",
+            "victim_user_id": "99888676",
+            "victim_username": "_68342700",
+            "victim_slot": 25,
+            "time_utc": "2026-12-09T23:03:55.955000"
+          },
+          {
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "victim_vehicle": "germ_marder_1a1",
+            "victim_user_id": "236165290",
+            "victim_username": "masuda#2",
+            "victim_slot": 15,
+            "time_utc": "2026-12-09T23:04:50.535000"
+          },
+          {
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "victim_vehicle": "germ_leopard_I",
+            "victim_user_id": "99888676",
+            "victim_username": "_68342700",
+            "victim_slot": 25,
+            "time_utc": "2026-12-09T23:07:42.697000"
+          },
+          {
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "victim_vehicle": "germ_leopard_I",
+            "victim_user_id": "99888676",
+            "victim_username": "_68342700",
+            "victim_slot": 25,
+            "time_utc": "2026-12-09T23:09:55.010000"
+          },
+          {
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "victim_vehicle": "ussr_bmd_4m",
+            "victim_user_id": "204101324",
+            "victim_username": "VanishingDr4gon2",
+            "victim_slot": 29,
+            "time_utc": "2026-12-09T23:10:59.146000"
+          },
+          {
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "victim_vehicle": "cn_hj_9",
+            "victim_user_id": "192955116",
+            "victim_username": "识小宝",
+            "victim_slot": 13,
+            "time_utc": "2026-12-09T23:11:40.131000"
+          }
+        ]
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 1,
+        "vehicles": [
+          {
+            "victim_vehicle": "sw_patria_bmp_3",
+            "victim_user_id": "116646959",
+            "victim_username": "Dreck525",
+            "victim_slot": 2,
+            "killer_vehicle": "ussr_btr_82at",
+            "killer_user_id": "114392957",
+            "killer_username": "NarotoooZomaki",
+            "killer_slot": 0,
+            "time_utc": "2026-12-09T23:13:01.666000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 2328,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "saab_105g",
+        "hkp3c",
+        "sw_bkan_1c",
+        "sw_patria_bmp_3",
+        "sw_pbv_501"
+      ],
+      "is_premium": true,
+      "vehicle_kills": {
+        "sw_patria_bmp_3": 7
+      },
+      "vehicle_deaths": {
+        "sw_patria_bmp_3": 1
+      },
+      "awards": [
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "global_shadow_assassin",
+        "hidden_kill3_on_tank",
+        "hidden_kill3_streak",
+        "defender_tank",
+        "hidden_allDef_streak_2_tank",
+        "defender_tank",
+        "global_destroy_enemy_marked_by_ally",
+        "global_kills_without_death",
+        "marks_5_tanks",
+        "hidden_all_streak_tank",
+        "global_destroy_enemy_marked_by_ally",
+        "global_kills_without_death",
+        "fr_volunteer_cross_streak",
+        "defender_tank",
+        "global_kills_without_death",
+        "hidden_win_streak",
+        "squad_best",
+        "hidden_allsquad_streak"
+      ]
+    },
+    {
+      "user_id": "1248054",
+      "username": "vnp",
+      "squadron_id": "1139840",
+      "squadron_tag": "[AMER]",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Germany",
+      "team": 2,
+      "squad": 4097,
+      "auto_squad": false,
+      "slot": 3,
+      "wait_time": 5114.0,
+      "tier": 6,
+      "rank": 25,
+      "m_rank": 25,
+      "battle_rating": 9.3,
+      "min_battle_rating": 2.0,
+      "mean_battle_rating": 7.66,
+      "kills": {
+        "air": 1,
+        "ground": 0,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "fiat_g91_r3",
+            "killer_user_id": "1248054",
+            "killer_username": "vnp",
+            "killer_slot": 3,
+            "victim_vehicle": "f-100d",
+            "victim_user_id": "85884618",
+            "victim_username": "Tree_D",
+            "victim_slot": 21,
+            "time_utc": "2026-12-09T23:12:44.929000"
+          }
+        ]
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 2,
+        "vehicles": [
+          {
+            "victim_vehicle": "germ_th_800_bismark",
+            "victim_user_id": "1248054",
+            "victim_username": "vnp",
+            "victim_slot": 3,
+            "killer_vehicle": "us_m901_itv",
+            "killer_user_id": "78265804",
+            "killer_username": "Goaskthetwins",
+            "killer_slot": 19,
+            "time_utc": "2026-12-09T23:07:39.515000"
+          },
+          {
+            "victim_vehicle": "fiat_g91_r3",
+            "victim_user_id": "1248054",
+            "victim_username": "vnp",
+            "victim_slot": 3,
+            "killer_vehicle": "il_zsu_57_2",
+            "killer_user_id": "125356094",
+            "killer_username": "TwemBo",
+            "killer_slot": 4,
+            "time_utc": "2026-12-09T23:13:24.284000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 782,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "sa_313b",
+        "fiat_g91_r3",
+        "germ_leopard_c2_mexas",
+        "germ_sdkfz_234_1",
+        "germ_th_800_bismark"
+      ],
+      "is_premium": true,
+      "vehicle_kills": {
+        "fiat_g91_r3": 1
+      },
+      "vehicle_deaths": {
+        "germ_th_800_bismark": 1,
+        "fiat_g91_r3": 1
+      },
+      "awards": [
+        "squad_kill",
+        "hidden_squad_streaks_1_stage",
+        "hidden_allsquad_streak",
+        "tank_marked_enemy_destroyed_by_ally",
+        "tank_marked_enemy_destroyed_by_ally",
+        "tank_marked_enemy_destroyed_by_ally",
+        "fr_volunteer_cross_streak",
+        "defender_ground",
+        "global_avenge_friendly",
+        "hidden_kill1_on_fighter",
+        "hidden_kill_streak",
+        "hidden_marks_1_aircraft"
+      ]
+    },
+    {
+      "user_id": "125356094",
+      "username": "TwemBo",
+      "squadron_id": "1066311",
+      "squadron_tag": "-Nard0-",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Israel",
+      "team": 1,
+      "squad": 1004,
+      "auto_squad": true,
+      "slot": 4,
+      "wait_time": 26743.0,
+      "tier": 6,
+      "rank": 25,
+      "m_rank": 25,
+      "battle_rating": 9.3,
+      "min_battle_rating": 7.0,
+      "mean_battle_rating": 8.25,
+      "kills": {
+        "air": 2,
+        "ground": 0,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "il_zsu_57_2",
+            "killer_user_id": "125356094",
+            "killer_username": "TwemBo",
+            "killer_slot": 4,
+            "victim_vehicle": "h_34_france",
+            "victim_user_id": "35042668",
+            "victim_username": "SergentCriss",
+            "victim_slot": 16,
+            "time_utc": "2026-12-09T23:11:21.678000"
+          },
+          {
+            "killer_vehicle": "il_zsu_57_2",
+            "killer_user_id": "125356094",
+            "killer_username": "TwemBo",
+            "killer_slot": 4,
+            "victim_vehicle": "fiat_g91_r3",
+            "victim_user_id": "1248054",
+            "victim_username": "vnp",
+            "victim_slot": 3,
+            "time_utc": "2026-12-09T23:13:24.284000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 2,
+        "vehicles": [
+          {
+            "victim_vehicle": "il_magach_6b_gal_batash",
+            "victim_user_id": "125356094",
+            "victim_username": "TwemBo",
+            "victim_slot": 4,
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "time_utc": "2026-12-09T23:04:21.615000"
+          },
+          {
+            "victim_vehicle": "il_magach_6m",
+            "victim_user_id": "125356094",
+            "victim_username": "TwemBo",
+            "victim_slot": 4,
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "time_utc": "2026-12-09T23:09:24.565000"
+          }
+        ]
+      },
+      "capture_zone": 1,
+      "damage_zone": 0,
+      "score": 767,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "il_zsu_57_2",
+        "il_magach_6m",
+        "il_aml_90",
+        "il_magach_6b_gal_batash"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "il_zsu_57_2": 2
+      },
+      "vehicle_deaths": {
+        "il_magach_6b_gal_batash": 1,
+        "il_magach_6m": 1
+      },
+      "awards": [
+        "tank_die_hard",
+        "hidden_all_streak",
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill_streak",
+        "hidden_marks_1_aircraft",
+        "hidden_base_capturer",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "128818030",
+      "username": "ShadowOfSun",
+      "squadron_id": "1079481",
+      "squadron_tag": "=LVeFP=",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Germany",
+      "team": 2,
+      "squad": 2004,
+      "auto_squad": true,
+      "slot": 5,
+      "wait_time": 19203.0,
+      "tier": 6,
+      "rank": 26,
+      "m_rank": 26,
+      "battle_rating": 9.7,
+      "min_battle_rating": 4.0,
+      "mean_battle_rating": 8.48,
+      "kills": {
+        "air": 0,
+        "ground": 2,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "germ_kpz_70",
+            "killer_user_id": "128818030",
+            "killer_username": "ShadowOfSun",
+            "killer_slot": 5,
+            "victim_vehicle": "sw_ikv_91_105",
+            "victim_user_id": "91180433",
+            "victim_username": "DR0SHU",
+            "victim_slot": 23,
+            "time_utc": "2026-12-09T23:04:15.399000"
+          },
+          {
+            "killer_vehicle": "germ_kpz_70",
+            "killer_user_id": "128818030",
+            "killer_username": "ShadowOfSun",
+            "killer_slot": 5,
+            "victim_vehicle": "it_of_40_mk_2a",
+            "victim_user_id": "130766607",
+            "victim_username": "selvixRL",
+            "victim_slot": 6,
+            "time_utc": "2026-12-09T23:05:33.818000"
+          }
+        ]
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 3,
+        "vehicles": [
+          {
+            "victim_vehicle": "germ_kpz_70",
+            "victim_user_id": "128818030",
+            "victim_username": "ShadowOfSun",
+            "victim_slot": 5,
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "time_utc": "2026-12-09T23:02:21.540000"
+          },
+          {
+            "victim_vehicle": "germ_kpz_70",
+            "victim_user_id": "128818030",
+            "victim_username": "ShadowOfSun",
+            "victim_slot": 5,
+            "killer_vehicle": "cn_type_59d",
+            "killer_user_id": "109336810",
+            "killer_username": "RAIJUU",
+            "killer_slot": 30,
+            "time_utc": "2026-12-09T23:06:59.831000"
+          },
+          {
+            "victim_vehicle": "germ_mkpz_super_m48",
+            "victim_user_id": "128818030",
+            "victim_username": "ShadowOfSun",
+            "victim_slot": 5,
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "time_utc": "2026-12-09T23:11:33.266000"
+          }
+        ]
+      },
+      "capture_zone": 1,
+      "damage_zone": 0,
+      "score": 1622,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "germ_mkpz_super_m48",
+        "germ_kpz_t72m1",
+        "bo_105pah1_a1",
+        "germ_kpz_70",
+        "fw_190a_8_mistel"
+      ],
+      "is_premium": true,
+      "vehicle_kills": {
+        "germ_kpz_70": 2
+      },
+      "vehicle_deaths": {
+        "germ_kpz_70": 2,
+        "germ_mkpz_super_m48": 1
+      },
+      "awards": [
+        "fr_volunteer_cross_streak",
+        "squad_assist",
+        "hidden_squad_streaks_1_stage",
+        "hidden_allsquad_streak",
+        "hidden_base_capturer",
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "tank_die_hard",
+        "hidden_all_streak",
+        "squad_best"
+      ]
+    },
+    {
+      "user_id": "130766607",
+      "username": "selvixRL",
+      "squadron_id": "1128220",
+      "squadron_tag": "=Arona=",
+      "platform": "xboxScarlett",
+      "platform_type": "xboxlive",
+      "country": "Italy",
+      "team": 1,
+      "squad": 4096,
+      "auto_squad": false,
+      "slot": 6,
+      "wait_time": 920.0,
+      "tier": 6,
+      "rank": 25,
+      "m_rank": 25,
+      "battle_rating": 9.3,
+      "min_battle_rating": 9.0,
+      "mean_battle_rating": 9.2,
+      "kills": {
+        "air": 0,
+        "ground": 2,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "it_leopard_1a5",
+            "killer_user_id": "130766607",
+            "killer_username": "selvixRL",
+            "killer_slot": 6,
+            "victim_vehicle": "ussr_btr_82at",
+            "victim_user_id": "189087718",
+            "victim_username": "千年战斗女仆天童爱丽丝",
+            "victim_slot": 12,
+            "time_utc": "2026-12-09T23:03:45.269000"
+          },
+          {
+            "killer_vehicle": "it_leopard_1a5",
+            "killer_user_id": "130766607",
+            "killer_username": "selvixRL",
+            "killer_slot": 6,
+            "victim_vehicle": "ussr_btr_82at",
+            "victim_user_id": "204101324",
+            "victim_username": "VanishingDr4gon2",
+            "victim_slot": 29,
+            "time_utc": "2026-12-09T23:04:18.629000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 3,
+        "vehicles": [
+          {
+            "victim_vehicle": "it_vcc_80_hitfist_60",
+            "victim_user_id": "130766607",
+            "victim_username": "selvixRL",
+            "victim_slot": 6,
+            "killer_vehicle": "ussr_object_775",
+            "killer_user_id": "204101324",
+            "killer_username": "VanishingDr4gon2",
+            "killer_slot": 29,
+            "time_utc": "2026-12-09T23:02:00.326000"
+          },
+          {
+            "victim_vehicle": "it_leopard_1a5",
+            "victim_user_id": "130766607",
+            "victim_username": "selvixRL",
+            "victim_slot": 6,
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "time_utc": "2026-12-09T23:04:34.446000"
+          },
+          {
+            "victim_vehicle": "it_of_40_mk_2a",
+            "victim_user_id": "130766607",
+            "victim_username": "selvixRL",
+            "victim_slot": 6,
+            "killer_vehicle": "germ_kpz_70",
+            "killer_user_id": "128818030",
+            "killer_username": "ShadowOfSun",
+            "killer_slot": 5,
+            "time_utc": "2026-12-09T23:05:33.818000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 819,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "it_vcc_80_hitfist_60",
+        "it_of_40_mk_2a",
+        "it_leopard_1a5"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "it_leopard_1a5": 2
+      },
+      "vehicle_deaths": {
+        "it_vcc_80_hitfist_60": 1,
+        "it_leopard_1a5": 1,
+        "it_of_40_mk_2a": 1
+      },
+      "awards": [
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "defender_tank",
+        "global_avenge_self",
+        "hidden_allDef_streak_2_tank",
+        "hidden_global_avenge_self_stage",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "140296756",
+      "username": "DC_Arellano",
+      "squadron_id": "1093063",
+      "squadron_tag": "-LPLP-",
+      "platform": "ps5",
+      "platform_type": "psn",
+      "country": "UK",
+      "team": 1,
+      "squad": 1003,
+      "auto_squad": true,
+      "slot": 7,
+      "wait_time": 19848.0,
+      "tier": 6,
+      "rank": 25,
+      "m_rank": 25,
+      "battle_rating": 9.3,
+      "min_battle_rating": 8.7,
+      "mean_battle_rating": 9.0,
+      "kills": {
+        "air": 0,
+        "ground": 0,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": []
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 2,
+        "vehicles": [
+          {
+            "victim_vehicle": "uk_olifant_mk_2",
+            "victim_user_id": "140296756",
+            "victim_username": "DC_Arellano",
+            "victim_slot": 7,
+            "killer_vehicle": "fr_sk105_a2",
+            "killer_user_id": "35042668",
+            "killer_username": "SergentCriss",
+            "killer_slot": 16,
+            "time_utc": "2026-12-09T23:03:45.027000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 415,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "jaguar_gr1",
+        "uk_olifant_mk_2",
+        "uk_chieftain_mk_3",
+        "uk_vickers_mk_11",
+        "uk_badger"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {},
+      "vehicle_deaths": {
+        "uk_olifant_mk_2": 1,
+        "uk_badger": 1
+      },
+      "awards": [
+        "fr_volunteer_cross_streak",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "146439084",
+      "username": "Dermatobia",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Japan",
+      "team": 2,
+      "squad": 2005,
+      "auto_squad": true,
+      "slot": 8,
+      "wait_time": 2700.0,
+      "tier": 6,
+      "rank": 26,
+      "m_rank": 26,
+      "battle_rating": 9.7,
+      "min_battle_rating": 8.7,
+      "mean_battle_rating": 9.14,
+      "kills": {
+        "air": 0,
+        "ground": 0,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": []
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 1,
+        "vehicles": []
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 305,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "jp_type_87",
+        "jp_type_87_rcv",
+        "jp_type_74",
+        "jp_type_89",
+        "jp_type_16_mcv_prot"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {},
+      "vehicle_deaths": {},
+      "awards": [
+        "fr_volunteer_cross_streak",
+        "tank_marked_enemy_destroyed_by_ally"
+      ]
+    },
+    {
+      "user_id": "154711633",
+      "username": "29jaga",
+      "squadron_id": "1099214",
+      "squadron_tag": "=Zelos=",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Germany",
+      "team": 2,
+      "squad": 2004,
+      "auto_squad": true,
+      "slot": 9,
+      "wait_time": 19551.0,
+      "tier": 6,
+      "rank": 26,
+      "m_rank": 26,
+      "battle_rating": 9.7,
+      "min_battle_rating": 9.3,
+      "mean_battle_rating": 9.6,
+      "kills": {
+        "air": 0,
+        "ground": 8,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "victim_vehicle": "it_vbc_pt2",
+            "victim_user_id": "11611933",
+            "victim_username": "давай в ангар",
+            "victim_slot": 1,
+            "time_utc": "2026-12-09T23:01:19.918000"
+          },
+          {
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "victim_vehicle": "germ_kpz_70",
+            "victim_user_id": "128818030",
+            "victim_username": "ShadowOfSun",
+            "victim_slot": 5,
+            "time_utc": "2026-12-09T23:02:21.540000"
+          },
+          {
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "victim_vehicle": "us_m60a1_rise_passive_era",
+            "victim_user_id": "85884618",
+            "victim_username": "Tree_D",
+            "victim_slot": 21,
+            "time_utc": "2026-12-09T23:04:24.143000"
+          },
+          {
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "victim_vehicle": "cn_ztz_88b",
+            "victim_user_id": "162038403",
+            "victim_username": "Samurontai",
+            "victim_slot": 26,
+            "time_utc": "2026-12-09T23:06:22.890000"
+          },
+          {
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "victim_vehicle": "cn_type_59d",
+            "victim_user_id": "109336810",
+            "victim_username": "RAIJUU",
+            "victim_slot": 30,
+            "time_utc": "2026-12-09T23:08:21.330000"
+          },
+          {
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "victim_vehicle": "us_xm1_gm",
+            "victim_user_id": "88043150",
+            "victim_username": "MetalGearSteam",
+            "victim_slot": 22,
+            "time_utc": "2026-12-09T23:09:17.478000"
+          },
+          {
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "victim_vehicle": "il_magach_6m",
+            "victim_user_id": "125356094",
+            "victim_username": "TwemBo",
+            "victim_slot": 4,
+            "time_utc": "2026-12-09T23:09:24.565000"
+          },
+          {
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "victim_vehicle": "us_xm_800t",
+            "victim_user_id": "85884618",
+            "victim_username": "Tree_D",
+            "victim_slot": 21,
+            "time_utc": "2026-12-09T23:09:40.399000"
+          }
+        ]
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 3,
+        "vehicles": [
+          {
+            "victim_vehicle": "germ_kpz_t72m1",
+            "victim_user_id": "154711633",
+            "victim_username": "29jaga",
+            "victim_slot": 9,
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "time_utc": "2026-12-09T23:09:51.411000"
+          },
+          {
+            "victim_vehicle": "germ_begleitpanzer_57",
+            "victim_user_id": "154711633",
+            "victim_username": "29jaga",
+            "victim_slot": 9,
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "91180433",
+            "killer_username": "DR0SHU",
+            "killer_slot": 23,
+            "time_utc": "2026-12-09T23:10:59.468000"
+          },
+          {
+            "victim_vehicle": "germ_kpz_70",
+            "victim_user_id": "154711633",
+            "victim_username": "29jaga",
+            "victim_slot": 9,
+            "killer_vehicle": "f-100d",
+            "killer_user_id": "85884618",
+            "killer_username": "Tree_D",
+            "killer_slot": 21,
+            "time_utc": "2026-12-09T23:11:53.591000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 2737,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "germ_begleitpanzer_57",
+        "germ_kpz_70",
+        "germ_mkpz_super_m48",
+        "germ_kpz_t72m1"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "germ_kpz_t72m1": 8
+      },
+      "vehicle_deaths": {
+        "germ_kpz_t72m1": 1,
+        "germ_begleitpanzer_57": 1,
+        "germ_kpz_70": 1
+      },
+      "awards": [
+        "defender_tank",
+        "global_avenge_friendly",
+        "global_destroy_enemy_marked_by_ally",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "fr_volunteer_cross_streak",
+        "squad_assist",
+        "hidden_squad_streaks_1_stage",
+        "hidden_allsquad_streak",
+        "defender_tank",
+        "global_destroy_enemy_marked_by_ally",
+        "hidden_allDef_streak_2_tank",
+        "hidden_kill3_on_tank",
+        "hidden_kill3_streak",
+        "defender_tank",
+        "global_kills_without_death",
+        "marks_5_tanks",
+        "hidden_all_streak_tank",
+        "global_kills_without_death",
+        "global_shadow_assassin",
+        "global_kills_without_death",
+        "multi_kill_air",
+        "hidden_allMulty_streak",
+        "defender_tank",
+        "global_kills_without_death",
+        "multi_kill_air",
+        "tank_die_hard",
+        "hidden_all_streak",
+        "tank_marked_enemy_destroyed_by_ally",
+        "fr_fighter_cross_streak",
+        "squad_best",
+        "trophy_near_tankman",
+        "hidden_allNearHeroic_streak",
+        "hidden_allNearHeroic_streak_tank"
+      ]
+    },
+    {
+      "user_id": "167647109",
+      "username": "島鉄雄akira",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Japan",
+      "team": 2,
+      "squad": 2003,
+      "auto_squad": true,
+      "slot": 10,
+      "wait_time": 2098.0,
+      "tier": 6,
+      "rank": 25,
+      "m_rank": 25,
+      "battle_rating": 9.3,
+      "min_battle_rating": 7.7,
+      "mean_battle_rating": 8.78,
+      "kills": {
+        "air": 0,
+        "ground": 1,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "jp_type_87_rcv",
+            "killer_user_id": "167647109",
+            "killer_username": "島鉄雄akira",
+            "killer_slot": 10,
+            "victim_vehicle": "sw_patria_bmp_3",
+            "victim_user_id": "19608329",
+            "victim_username": "Ranol",
+            "victim_slot": 14,
+            "time_utc": "2026-12-09T23:03:41.610000"
+          }
+        ]
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 3,
+        "vehicles": [
+          {
+            "victim_vehicle": "jp_type_87_rcv",
+            "victim_user_id": "167647109",
+            "victim_username": "島鉄雄akira",
+            "victim_slot": 10,
+            "killer_vehicle": "it_vbc_pt2",
+            "killer_user_id": "11611933",
+            "killer_username": "давай в ангар",
+            "killer_slot": 1,
+            "time_utc": "2026-12-09T23:01:04.890000"
+          },
+          {
+            "victim_vehicle": "jp_type_87_rcv",
+            "victim_user_id": "167647109",
+            "victim_username": "島鉄雄akira",
+            "victim_slot": 10,
+            "killer_vehicle": "us_xm1_gm",
+            "killer_user_id": "88043150",
+            "killer_username": "MetalGearSteam",
+            "killer_slot": 22,
+            "time_utc": "2026-12-09T23:01:42.883000"
+          },
+          {
+            "victim_vehicle": "jp_type_87_rcv",
+            "victim_user_id": "167647109",
+            "victim_username": "島鉄雄akira",
+            "victim_slot": 10,
+            "killer_vehicle": "cn_m113a1_tow",
+            "killer_user_id": "109336810",
+            "killer_username": "RAIJUU",
+            "killer_slot": 30,
+            "time_utc": "2026-12-09T23:03:53.499000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 871,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "jp_type_89",
+        "jp_type_87",
+        "jp_type_87_rcv",
+        "jp_type_87_rcv_prot",
+        "jp_type_74",
+        "jp_type_74_f"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "jp_type_87_rcv": 1
+      },
+      "vehicle_deaths": {
+        "jp_type_87_rcv": 3
+      },
+      "awards": [
+        "tank_marked_enemy_destroyed_by_ally",
+        "fr_volunteer_cross_streak",
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak"
+      ]
+    },
+    {
+      "user_id": "168303066",
+      "username": "DexterMorgan-67",
+      "squadron_id": "1069658",
+      "squadron_tag": "=KWCS=",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Germany",
+      "team": 2,
+      "squad": 2001,
+      "auto_squad": true,
+      "slot": 11,
+      "wait_time": 355.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 7.3,
+      "mean_battle_rating": 8.28,
+      "kills": {
+        "air": 0,
+        "ground": 2,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "germ_pzh_2000",
+            "killer_user_id": "168303066",
+            "killer_username": "DexterMorgan-67",
+            "killer_slot": 11,
+            "victim_vehicle": "us_xm1_gm",
+            "victim_user_id": "88043150",
+            "victim_username": "MetalGearSteam",
+            "victim_slot": 22,
+            "time_utc": "2026-12-09T23:02:46.946000"
+          },
+          {
+            "killer_vehicle": "alpha_jet_a",
+            "killer_user_id": "168303066",
+            "killer_username": "DexterMorgan-67",
+            "killer_slot": 11,
+            "victim_vehicle": "us_xm_803",
+            "victim_user_id": "85000927",
+            "victim_username": "ValeriaoDaGalera",
+            "victim_slot": 20,
+            "time_utc": "2026-12-09T23:05:21.073000"
+          }
+        ]
+      },
+      "assists": 2,
+      "deaths": {
+        "total": 3,
+        "vehicles": [
+          {
+            "victim_vehicle": "germ_pzh_2000",
+            "victim_user_id": "168303066",
+            "victim_username": "DexterMorgan-67",
+            "victim_slot": 11,
+            "killer_vehicle": "us_m60a3_tts",
+            "killer_user_id": "110134000",
+            "killer_username": "ThicccMeatyShaft",
+            "killer_slot": 24,
+            "time_utc": "2026-12-09T23:03:13.911000"
+          },
+          {
+            "victim_vehicle": "alpha_jet_a",
+            "victim_user_id": "168303066",
+            "victim_username": "DexterMorgan-67",
+            "victim_slot": 11,
+            "killer_vehicle": "us_xm_800t",
+            "killer_user_id": "85884618",
+            "killer_username": "Tree_D",
+            "killer_slot": 21,
+            "time_utc": "2026-12-09T23:10:27.003000"
+          },
+          {
+            "victim_vehicle": "germ_marder_1a3",
+            "victim_user_id": "168303066",
+            "victim_username": "DexterMorgan-67",
+            "victim_slot": 11,
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "91180433",
+            "killer_username": "DR0SHU",
+            "killer_slot": 23,
+            "time_utc": "2026-12-09T23:10:40.212000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 1456,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "alpha_jet_a",
+        "germ_thyssen_henschel_tam",
+        "germ_pzh_2000",
+        "germ_marder_1a3",
+        "germ_wiesel_1_mk20",
+        "germ_leopard_I_a1"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "germ_pzh_2000": 1,
+        "alpha_jet_a": 1
+      },
+      "vehicle_deaths": {
+        "germ_pzh_2000": 1,
+        "alpha_jet_a": 1,
+        "germ_marder_1a3": 1
+      },
+      "awards": [
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank_destroyer",
+        "hidden_kill_streak",
+        "marks_killed_plane_10_ranks_higher",
+        "hidden_all_streak",
+        "global_destroy_enemy_marked_by_ally",
+        "fr_volunteer_cross_streak",
+        "fr_volunteer_cross_streak"
+      ]
+    },
+    {
+      "user_id": "189087718",
+      "username": "千年战斗女仆天童爱丽丝",
+      "squadron_id": "1134377",
+      "squadron_tag": "=ROSEI=",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Russia",
+      "team": 2,
+      "squad": 2002,
+      "auto_squad": true,
+      "slot": 12,
+      "wait_time": 11664.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 7.7,
+      "mean_battle_rating": 8.43,
+      "kills": {
+        "air": 0,
+        "ground": 3,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "ussr_btr_82at",
+            "killer_user_id": "189087718",
+            "killer_username": "千年战斗女仆天童爱丽丝",
+            "killer_slot": 12,
+            "victim_vehicle": "us_xm_803",
+            "victim_user_id": "78265804",
+            "victim_username": "Goaskthetwins",
+            "victim_slot": 19,
+            "time_utc": "2026-12-09T23:01:42.708000"
+          },
+          {
+            "killer_vehicle": "ussr_it_1",
+            "killer_user_id": "189087718",
+            "killer_username": "千年战斗女仆天童爱丽丝",
+            "killer_slot": 12,
+            "victim_vehicle": "us_m103",
+            "victim_user_id": "153264732",
+            "victim_username": "2682823489",
+            "victim_slot": 28,
+            "time_utc": "2026-12-09T23:05:49.479000"
+          },
+          {
+            "killer_vehicle": "ussr_it_1",
+            "killer_user_id": "189087718",
+            "killer_username": "千年战斗女仆天童爱丽丝",
+            "killer_slot": 12,
+            "victim_vehicle": "sw_pbv_302_bill",
+            "victim_user_id": "19608329",
+            "victim_username": "Ranol",
+            "victim_slot": 14,
+            "time_utc": "2026-12-09T23:06:02.135000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 4,
+        "vehicles": [
+          {
+            "victim_vehicle": "ussr_btr_82at",
+            "victim_user_id": "189087718",
+            "victim_username": "千年战斗女仆天童爱丽丝",
+            "victim_slot": 12,
+            "killer_vehicle": "it_leopard_1a5",
+            "killer_user_id": "130766607",
+            "killer_username": "selvixRL",
+            "killer_slot": 6,
+            "time_utc": "2026-12-09T23:03:45.269000"
+          },
+          {
+            "victim_vehicle": "ussr_it_1",
+            "victim_user_id": "189087718",
+            "victim_username": "千年战斗女仆天童爱丽丝",
+            "victim_slot": 12,
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "time_utc": "2026-12-09T23:06:18.487000"
+          },
+          {
+            "victim_vehicle": "ussr_it_1",
+            "victim_user_id": "189087718",
+            "victim_username": "千年战斗女仆天童爱丽丝",
+            "victim_slot": 12,
+            "killer_vehicle": "cn_type_59d",
+            "killer_user_id": "109336810",
+            "killer_username": "RAIJUU",
+            "killer_slot": 30,
+            "time_utc": "2026-12-09T23:07:21.308000"
+          },
+          {
+            "victim_vehicle": "ussr_t_10m",
+            "victim_user_id": "189087718",
+            "victim_username": "千年战斗女仆天童爱丽丝",
+            "victim_slot": 12,
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "time_utc": "2026-12-09T23:09:12.751000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 1212,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "ussr_btr_82at",
+        "ussr_t_10m",
+        "ussr_is_4m",
+        "ussr_it_1"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "ussr_btr_82at": 1,
+        "ussr_it_1": 2
+      },
+      "vehicle_deaths": {
+        "ussr_btr_82at": 1,
+        "ussr_it_1": 2,
+        "ussr_t_10m": 1
+      },
+      "awards": [
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "global_destroy_enemy_marked_by_ally",
+        "hidden_kill1_on_tank_destroyer",
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill3_streak",
+        "multi_kill_air",
+        "tank_kill_without_fail",
+        "hidden_allMulty_streak",
+        "tank_die_hard",
+        "hidden_all_streak"
+      ]
+    },
+    {
+      "user_id": "192955116",
+      "username": "识小宝",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "China",
+      "team": 1,
+      "squad": 1003,
+      "auto_squad": true,
+      "slot": 13,
+      "wait_time": 4077.0,
+      "tier": 6,
+      "rank": 25,
+      "m_rank": 25,
+      "battle_rating": 9.3,
+      "min_battle_rating": 8.7,
+      "mean_battle_rating": 8.94,
+      "kills": {
+        "air": 0,
+        "ground": 6,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "victim_vehicle": "fr_amx_32_105",
+            "victim_user_id": "6003529",
+            "victim_username": "DanilZombak2018",
+            "victim_slot": 18,
+            "time_utc": "2026-12-09T23:03:07.542000"
+          },
+          {
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "victim_vehicle": "ussr_t_55_amd_1",
+            "victim_user_id": "42225308",
+            "victim_username": "Болотная блядота",
+            "victim_slot": 17,
+            "time_utc": "2026-12-09T23:03:16.775000"
+          },
+          {
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "victim_vehicle": "ussr_it_1",
+            "victim_user_id": "189087718",
+            "victim_username": "千年战斗女仆天童爱丽丝",
+            "victim_slot": 12,
+            "time_utc": "2026-12-09T23:06:18.487000"
+          },
+          {
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "victim_vehicle": "ussr_t_10m",
+            "victim_user_id": "189087718",
+            "victim_username": "千年战斗女仆天童爱丽丝",
+            "victim_slot": 12,
+            "time_utc": "2026-12-09T23:09:12.751000"
+          },
+          {
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "victim_vehicle": "germ_kpz_t72m1",
+            "victim_user_id": "154711633",
+            "victim_username": "29jaga",
+            "victim_slot": 9,
+            "time_utc": "2026-12-09T23:09:51.411000"
+          },
+          {
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "victim_vehicle": "germ_mkpz_super_m48",
+            "victim_user_id": "128818030",
+            "victim_username": "ShadowOfSun",
+            "victim_slot": 5,
+            "time_utc": "2026-12-09T23:11:33.266000"
+          }
+        ]
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 3,
+        "vehicles": [
+          {
+            "victim_vehicle": "cn_hj_9",
+            "victim_user_id": "192955116",
+            "victim_username": "识小宝",
+            "victim_slot": 13,
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "time_utc": "2026-12-09T23:11:40.131000"
+          },
+          {
+            "victim_vehicle": "cn_hj_9",
+            "victim_user_id": "192955116",
+            "victim_username": "识小宝",
+            "victim_slot": 13,
+            "killer_vehicle": "ussr_btr_82at",
+            "killer_user_id": "114392957",
+            "killer_username": "NarotoooZomaki",
+            "killer_slot": 0,
+            "time_utc": "2026-12-09T23:11:57.839000"
+          },
+          {
+            "victim_vehicle": "cn_ptl_02",
+            "victim_user_id": "192955116",
+            "victim_username": "识小宝",
+            "victim_slot": 13,
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "time_utc": "2026-12-09T23:13:13.837000"
+          }
+        ]
+      },
+      "capture_zone": 1,
+      "damage_zone": 0,
+      "score": 2213,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "cn_ptl_02",
+        "cn_ptz_89",
+        "cn_type_59d",
+        "cn_hj_9",
+        "cn_pgz_88"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "cn_hj_9": 6
+      },
+      "vehicle_deaths": {
+        "cn_hj_9": 2,
+        "cn_ptl_02": 1
+      },
+      "awards": [
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank_destroyer",
+        "hidden_kill_streak",
+        "multi_kill_air",
+        "hidden_allMulty_streak",
+        "global_base_defender",
+        "hidden_kill3_on_tank_destroyer",
+        "hidden_kill3_streak",
+        "tank_kill_without_fail",
+        "tank_kill_without_fail",
+        "defender_tank",
+        "global_avenge_friendly",
+        "hidden_allDef_streak_2_tank",
+        "marks_5_tanks",
+        "tank_kill_without_fail",
+        "hidden_all_streak_tank",
+        "defender_tank",
+        "tank_kill_without_fail",
+        "fr_volunteer_cross_streak",
+        "hidden_base_capturer",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "19608329",
+      "username": "Ranol",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Sweden",
+      "team": 1,
+      "squad": 1002,
+      "auto_squad": true,
+      "slot": 14,
+      "wait_time": 22926.0,
+      "tier": 6,
+      "rank": 25,
+      "m_rank": 25,
+      "battle_rating": 9.3,
+      "min_battle_rating": 8.7,
+      "mean_battle_rating": 9.05,
+      "kills": {
+        "air": 4,
+        "ground": 1,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "sw_itpsv_90",
+            "killer_user_id": "19608329",
+            "killer_username": "Ranol",
+            "killer_slot": 14,
+            "victim_vehicle": null,
+            "victim_user_id": null,
+            "victim_username": null,
+            "victim_slot": null,
+            "time_utc": "2026-12-09T23:06:54.510000"
+          },
+          {
+            "killer_vehicle": "sw_itpsv_90",
+            "killer_user_id": "19608329",
+            "killer_username": "Ranol",
+            "killer_slot": 14,
+            "victim_vehicle": "yak-28b",
+            "victim_user_id": "42225308",
+            "victim_username": "Болотная блядота",
+            "victim_slot": 17,
+            "time_utc": "2026-12-09T23:07:37.148000"
+          },
+          {
+            "killer_vehicle": "sw_itpsv_90",
+            "killer_user_id": "19608329",
+            "killer_username": "Ranol",
+            "killer_slot": 14,
+            "victim_vehicle": "alpha_jet_e",
+            "victim_user_id": "35042668",
+            "victim_username": "SergentCriss",
+            "victim_slot": 16,
+            "time_utc": "2026-12-09T23:09:31.190000"
+          },
+          {
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "19608329",
+            "killer_username": "Ranol",
+            "killer_slot": 14,
+            "victim_vehicle": "germ_thyssen_henschel_tam",
+            "victim_user_id": "85350772",
+            "victim_username": "The_Interceptor_",
+            "victim_slot": 27,
+            "time_utc": "2026-12-09T23:11:10.905000"
+          },
+          {
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "19608329",
+            "killer_username": "Ranol",
+            "killer_slot": 14,
+            "victim_vehicle": "alpha_jet_e",
+            "victim_user_id": "35042668",
+            "victim_username": "SergentCriss",
+            "victim_slot": 16,
+            "time_utc": "2026-12-09T23:11:42.819000"
+          }
+        ]
+      },
+      "assists": 2,
+      "deaths": {
+        "total": 4,
+        "vehicles": [
+          {
+            "victim_vehicle": "sw_cv_90105",
+            "victim_user_id": "19608329",
+            "victim_username": "Ranol",
+            "victim_slot": 14,
+            "killer_vehicle": "fr_amx_32_105",
+            "killer_user_id": "6003529",
+            "killer_username": "DanilZombak2018",
+            "killer_slot": 18,
+            "time_utc": "2026-12-09T23:01:27.928000"
+          },
+          {
+            "victim_vehicle": "sw_patria_bmp_3",
+            "victim_user_id": "19608329",
+            "victim_username": "Ranol",
+            "victim_slot": 14,
+            "killer_vehicle": "jp_type_87_rcv",
+            "killer_user_id": "167647109",
+            "killer_username": "島鉄雄akira",
+            "killer_slot": 10,
+            "time_utc": "2026-12-09T23:03:41.610000"
+          },
+          {
+            "victim_vehicle": "sw_pbv_302_bill",
+            "victim_user_id": "19608329",
+            "victim_username": "Ranol",
+            "victim_slot": 14,
+            "killer_vehicle": "ussr_it_1",
+            "killer_user_id": "189087718",
+            "killer_username": "千年战斗女仆天童爱丽丝",
+            "killer_slot": 12,
+            "time_utc": "2026-12-09T23:06:02.135000"
+          },
+          {
+            "victim_vehicle": "sw_itpsv_90",
+            "victim_user_id": "19608329",
+            "victim_username": "Ranol",
+            "victim_slot": 14,
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "time_utc": "2026-12-09T23:09:55.248000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 2184,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "sw_cv_90105",
+        "sw_patria_bmp_3",
+        "sw_ikv_91_105",
+        "sw_pbv_302_bill",
+        "sw_itpsv_90",
+        "sw_cv_9030_fin"
+      ],
+      "is_premium": true,
+      "vehicle_kills": {
+        "sw_itpsv_90": 3,
+        "sw_ikv_91_105": 2
+      },
+      "vehicle_deaths": {
+        "sw_cv_90105": 1,
+        "sw_patria_bmp_3": 1,
+        "sw_pbv_302_bill": 1,
+        "sw_itpsv_90": 1
+      },
+      "awards": [
+        "fr_volunteer_cross_streak",
+        "squad_kill",
+        "hidden_squad_streaks_1_stage",
+        "hidden_allsquad_streak",
+        "hidden_kill_streak",
+        "hidden_marks_1_aircraft",
+        "fr_volunteer_cross_streak",
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "squad_kill",
+        "hidden_squad_streaks_2_stage",
+        "defender_tank",
+        "hidden_allDef_streak_2_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill3_streak",
+        "defender_tank",
+        "multi_kill_air",
+        "hidden_allMulty_streak",
+        "tank_marked_enemy_destroyed_by_ally",
+        "hidden_win_streak",
+        "squad_best"
+      ]
+    },
+    {
+      "user_id": "236165290",
+      "username": "masuda#2",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Germany",
+      "team": 2,
+      "squad": 2002,
+      "auto_squad": true,
+      "slot": 15,
+      "wait_time": 2987.0,
+      "tier": 5,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 3.0,
+      "mean_battle_rating": 6.54,
+      "kills": {
+        "air": 0,
+        "ground": 0,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": []
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 2,
+        "vehicles": [
+          {
+            "victim_vehicle": "germ_marder_1a1",
+            "victim_user_id": "236165290",
+            "victim_username": "masuda#2",
+            "victim_slot": 15,
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "time_utc": "2026-12-09T23:04:50.535000"
+          },
+          {
+            "victim_vehicle": "germ_marder_1a1",
+            "victim_user_id": "236165290",
+            "victim_username": "masuda#2",
+            "victim_slot": 15,
+            "killer_vehicle": "us_xm_803",
+            "killer_user_id": "78265804",
+            "killer_username": "Goaskthetwins",
+            "killer_slot": 19,
+            "time_utc": "2026-12-09T23:04:52.816000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 437,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "sa_313b",
+        "ju-87d-5",
+        "germ_le_kpz_m41",
+        "germ_marder_1a1",
+        "germ_pzkpfw_VI_ausf_b_tiger_IIp"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {},
+      "vehicle_deaths": {
+        "germ_marder_1a1": 2
+      },
+      "awards": [
+        "fr_volunteer_cross_streak",
+        "squad_kill",
+        "hidden_squad_streaks_1_stage",
+        "hidden_allsquad_streak",
+        "squad_kill",
+        "hidden_squad_streaks_2_stage"
+      ]
+    },
+    {
+      "user_id": "35042668",
+      "username": "SergentCriss",
+      "squadron_id": "1061319",
+      "squadron_tag": "[QcAcQ]",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "France",
+      "team": 2,
+      "squad": 2000,
+      "auto_squad": true,
+      "slot": 16,
+      "wait_time": 11016.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 8.0,
+      "mean_battle_rating": 8.69,
+      "kills": {
+        "air": 0,
+        "ground": 3,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "fr_sk105_a2",
+            "killer_user_id": "35042668",
+            "killer_username": "SergentCriss",
+            "killer_slot": 16,
+            "victim_vehicle": "uk_olifant_mk_2",
+            "victim_user_id": "140296756",
+            "victim_username": "DC_Arellano",
+            "victim_slot": 7,
+            "time_utc": "2026-12-09T23:03:45.027000"
+          },
+          {
+            "killer_vehicle": "fr_sk105_a2",
+            "killer_user_id": "35042668",
+            "killer_username": "SergentCriss",
+            "killer_slot": 16,
+            "victim_vehicle": "us_xm_803",
+            "victim_user_id": "78265804",
+            "victim_username": "Goaskthetwins",
+            "victim_slot": 19,
+            "time_utc": "2026-12-09T23:05:29.898000"
+          },
+          {
+            "killer_vehicle": "alpha_jet_e",
+            "killer_user_id": "35042668",
+            "killer_username": "SergentCriss",
+            "killer_slot": 16,
+            "victim_vehicle": "us_m901_itv",
+            "victim_user_id": "78265804",
+            "victim_username": "Goaskthetwins",
+            "victim_slot": 19,
+            "time_utc": "2026-12-09T23:09:16.912000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 4,
+        "vehicles": [
+          {
+            "victim_vehicle": "fr_sk105_a2",
+            "victim_user_id": "35042668",
+            "victim_username": "SergentCriss",
+            "victim_slot": 16,
+            "killer_vehicle": "us_m901_itv",
+            "killer_user_id": "78265804",
+            "killer_username": "Goaskthetwins",
+            "killer_slot": 19,
+            "time_utc": "2026-12-09T23:07:35.103000"
+          },
+          {
+            "victim_vehicle": "alpha_jet_e",
+            "victim_user_id": "35042668",
+            "victim_username": "SergentCriss",
+            "victim_slot": 16,
+            "killer_vehicle": "sw_itpsv_90",
+            "killer_user_id": "19608329",
+            "killer_username": "Ranol",
+            "killer_slot": 14,
+            "time_utc": "2026-12-09T23:09:31.190000"
+          },
+          {
+            "victim_vehicle": "h_34_france",
+            "victim_user_id": "35042668",
+            "victim_username": "SergentCriss",
+            "victim_slot": 16,
+            "killer_vehicle": "il_zsu_57_2",
+            "killer_user_id": "125356094",
+            "killer_username": "TwemBo",
+            "killer_slot": 4,
+            "time_utc": "2026-12-09T23:11:21.678000"
+          },
+          {
+            "victim_vehicle": "alpha_jet_e",
+            "victim_user_id": "35042668",
+            "victim_username": "SergentCriss",
+            "victim_slot": 16,
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "19608329",
+            "killer_username": "Ranol",
+            "killer_slot": 14,
+            "time_utc": "2026-12-09T23:11:42.819000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 1572,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "fr_prtl",
+        "h_34_france",
+        "fr_vcac_mephisto",
+        "alpha_jet_e",
+        "fr_mars_15",
+        "fr_amx_30_b2_brenus",
+        "fr_sk105_a2"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "fr_sk105_a2": 2,
+        "alpha_jet_e": 1
+      },
+      "vehicle_deaths": {
+        "fr_sk105_a2": 1,
+        "alpha_jet_e": 2,
+        "h_34_france": 1
+      },
+      "awards": [
+        "tank_marked_enemy_destroyed_by_ally",
+        "global_destroy_enemy_marked_by_ally",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "tank_marked_enemy_destroyed_by_ally",
+        "defender_tank",
+        "global_avenge_friendly",
+        "hidden_allDef_streak_1_tank",
+        "defender_ground",
+        "global_avenge_self",
+        "hidden_global_avenge_self_stage",
+        "hidden_kill3_streak"
+      ]
+    },
+    {
+      "user_id": "42225308",
+      "username": "Болотная блядота",
+      "squadron_id": "1157570",
+      "squadron_tag": "-5K60B-",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Russia",
+      "team": 2,
+      "squad": 2003,
+      "auto_squad": true,
+      "slot": 17,
+      "wait_time": 12619.0,
+      "tier": 6,
+      "rank": 25,
+      "m_rank": 25,
+      "battle_rating": 9.3,
+      "min_battle_rating": 7.7,
+      "mean_battle_rating": 8.8,
+      "kills": {
+        "air": 0,
+        "ground": 1,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "ussr_t_55_amd_1",
+            "killer_user_id": "42225308",
+            "killer_username": "Болотная блядота",
+            "killer_slot": 17,
+            "victim_vehicle": "cn_ztz_88a",
+            "victim_user_id": "162038403",
+            "victim_username": "Samurontai",
+            "victim_slot": 26,
+            "time_utc": "2026-12-09T23:02:12.571000"
+          }
+        ]
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 4,
+        "vehicles": [
+          {
+            "victim_vehicle": "ussr_t_55_amd_1",
+            "victim_user_id": "42225308",
+            "victim_username": "Болотная блядота",
+            "victim_slot": 17,
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "time_utc": "2026-12-09T23:03:16.775000"
+          },
+          {
+            "victim_vehicle": "ussr_t_55_amd_1",
+            "victim_user_id": "42225308",
+            "victim_username": "Болотная блядота",
+            "victim_slot": 17,
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "91180433",
+            "killer_username": "DR0SHU",
+            "killer_slot": 23,
+            "time_utc": "2026-12-09T23:03:27.318000"
+          },
+          {
+            "victim_vehicle": "yak-28b",
+            "victim_user_id": "42225308",
+            "victim_username": "Болотная блядота",
+            "victim_slot": 17,
+            "killer_vehicle": "sw_itpsv_90",
+            "killer_user_id": "19608329",
+            "killer_username": "Ranol",
+            "killer_slot": 14,
+            "time_utc": "2026-12-09T23:07:37.148000"
+          },
+          {
+            "victim_vehicle": "ussr_zsu_23_4m4",
+            "victim_user_id": "42225308",
+            "victim_username": "Болотная блядота",
+            "victim_slot": 17,
+            "killer_vehicle": "f-100d",
+            "killer_user_id": "85884618",
+            "killer_username": "Tree_D",
+            "killer_slot": 21,
+            "time_utc": "2026-12-09T23:12:14.803000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 923,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "mig-21_f13",
+        "yak-28b",
+        "ussr_t_55_amd_1",
+        "ussr_btr_82at",
+        "ussr_object_775"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "ussr_t_55_amd_1": 1
+      },
+      "vehicle_deaths": {
+        "ussr_t_55_amd_1": 2,
+        "yak-28b": 1
+      },
+      "awards": [
+        "tank_help_with_repairing",
+        "defender_tank",
+        "global_destroy_enemy_marked_by_ally",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "tank_die_hard",
+        "hidden_all_streak",
+        "fr_volunteer_cross_streak"
+      ]
+    },
+    {
+      "user_id": "6003529",
+      "username": "DanilZombak2018",
+      "squadron_id": "1016735",
+      "squadron_tag": "═NASHI║",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "France",
+      "team": 2,
+      "squad": 4097,
+      "auto_squad": false,
+      "slot": 18,
+      "wait_time": 5114.0,
+      "tier": 6,
+      "rank": 25,
+      "m_rank": 25,
+      "battle_rating": 9.3,
+      "min_battle_rating": 8.3,
+      "mean_battle_rating": 8.77,
+      "kills": {
+        "air": 0,
+        "ground": 1,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "fr_amx_32_105",
+            "killer_user_id": "6003529",
+            "killer_username": "DanilZombak2018",
+            "killer_slot": 18,
+            "victim_vehicle": "sw_cv_90105",
+            "victim_user_id": "19608329",
+            "victim_username": "Ranol",
+            "victim_slot": 14,
+            "time_utc": "2026-12-09T23:01:27.928000"
+          }
+        ]
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 1,
+        "vehicles": [
+          {
+            "victim_vehicle": "fr_amx_32_105",
+            "victim_user_id": "6003529",
+            "victim_username": "DanilZombak2018",
+            "victim_slot": 18,
+            "killer_vehicle": "cn_hj_9",
+            "killer_user_id": "192955116",
+            "killer_username": "识小宝",
+            "killer_slot": 13,
+            "time_utc": "2026-12-09T23:03:07.542000"
+          }
+        ]
+      },
+      "capture_zone": 1,
+      "damage_zone": 0,
+      "score": 663,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "fr_vcac_mephisto",
+        "fr_amx_32_105",
+        "so_4050_vautour_2n"
+      ],
+      "is_premium": true,
+      "vehicle_kills": {
+        "fr_amx_32_105": 1
+      },
+      "vehicle_deaths": {
+        "fr_amx_32_105": 1
+      },
+      "awards": [
+        "global_destroy_enemy_marked_by_ally",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "hidden_base_capturer",
+        "fr_volunteer_cross_streak"
+      ]
+    },
+    {
+      "user_id": "78265804",
+      "username": "Goaskthetwins",
+      "squadron_id": "1089195",
+      "squadron_tag": "=RARC=",
+      "platform": "xboxOne",
+      "platform_type": "xboxlive",
+      "country": "USA",
+      "team": 1,
+      "squad": 1001,
+      "auto_squad": true,
+      "slot": 19,
+      "wait_time": 14431.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 7.7,
+      "mean_battle_rating": 8.46,
+      "kills": {
+        "air": 0,
+        "ground": 3,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "us_xm_803",
+            "killer_user_id": "78265804",
+            "killer_username": "Goaskthetwins",
+            "killer_slot": 19,
+            "victim_vehicle": "germ_marder_1a1",
+            "victim_user_id": "236165290",
+            "victim_username": "masuda#2",
+            "victim_slot": 15,
+            "time_utc": "2026-12-09T23:04:52.816000"
+          },
+          {
+            "killer_vehicle": "us_m901_itv",
+            "killer_user_id": "78265804",
+            "killer_username": "Goaskthetwins",
+            "killer_slot": 19,
+            "victim_vehicle": "fr_sk105_a2",
+            "victim_user_id": "35042668",
+            "victim_username": "SergentCriss",
+            "victim_slot": 16,
+            "time_utc": "2026-12-09T23:07:35.103000"
+          },
+          {
+            "killer_vehicle": "us_m901_itv",
+            "killer_user_id": "78265804",
+            "killer_username": "Goaskthetwins",
+            "killer_slot": 19,
+            "victim_vehicle": "germ_th_800_bismark",
+            "victim_user_id": "1248054",
+            "victim_username": "vnp",
+            "victim_slot": 3,
+            "time_utc": "2026-12-09T23:07:39.515000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 3,
+        "vehicles": [
+          {
+            "victim_vehicle": "us_xm_803",
+            "victim_user_id": "78265804",
+            "victim_username": "Goaskthetwins",
+            "victim_slot": 19,
+            "killer_vehicle": "ussr_btr_82at",
+            "killer_user_id": "189087718",
+            "killer_username": "千年战斗女仆天童爱丽丝",
+            "killer_slot": 12,
+            "time_utc": "2026-12-09T23:01:42.708000"
+          },
+          {
+            "victim_vehicle": "us_xm_803",
+            "victim_user_id": "78265804",
+            "victim_username": "Goaskthetwins",
+            "victim_slot": 19,
+            "killer_vehicle": "fr_sk105_a2",
+            "killer_user_id": "35042668",
+            "killer_username": "SergentCriss",
+            "killer_slot": 16,
+            "time_utc": "2026-12-09T23:05:29.898000"
+          },
+          {
+            "victim_vehicle": "us_m901_itv",
+            "victim_user_id": "78265804",
+            "victim_username": "Goaskthetwins",
+            "victim_slot": 19,
+            "killer_vehicle": "alpha_jet_e",
+            "killer_user_id": "35042668",
+            "killer_username": "SergentCriss",
+            "killer_slot": 16,
+            "time_utc": "2026-12-09T23:09:16.912000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 1219,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "us_xm246",
+        "ah_1g",
+        "us_m3_bradley",
+        "us_m901_itv",
+        "us_xm_803"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "us_xm_803": 1,
+        "us_m901_itv": 2
+      },
+      "vehicle_deaths": {
+        "us_xm_803": 2,
+        "us_m901_itv": 1
+      },
+      "awards": [
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "defender_tank",
+        "global_avenge_self",
+        "hidden_allDef_streak_1_tank",
+        "hidden_global_avenge_self_stage",
+        "hidden_kill1_on_tank_destroyer",
+        "hidden_kill3_streak",
+        "marks_killed_plane_10_ranks_higher",
+        "multi_kill_air",
+        "tank_kill_without_fail",
+        "hidden_allMulty_streak",
+        "hidden_all_streak",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "85000927",
+      "username": "ValeriaoDaGalera",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "USA",
+      "team": 1,
+      "squad": 1001,
+      "auto_squad": true,
+      "slot": 20,
+      "wait_time": 24862.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 8.3,
+      "mean_battle_rating": 8.75,
+      "kills": {
+        "air": 0,
+        "ground": 0,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": []
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 2,
+        "vehicles": [
+          {
+            "victim_vehicle": "us_xm_803",
+            "victim_user_id": "85000927",
+            "victim_username": "ValeriaoDaGalera",
+            "victim_slot": 20,
+            "killer_vehicle": "germ_thyssen_henschel_tam",
+            "killer_user_id": "85350772",
+            "killer_username": "The_Interceptor_",
+            "killer_slot": 27,
+            "time_utc": "2026-12-09T23:05:11.402000"
+          },
+          {
+            "victim_vehicle": "us_xm_803",
+            "victim_user_id": "85000927",
+            "victim_username": "ValeriaoDaGalera",
+            "victim_slot": 20,
+            "killer_vehicle": "alpha_jet_a",
+            "killer_user_id": "168303066",
+            "killer_username": "DexterMorgan-67",
+            "killer_slot": 11,
+            "time_utc": "2026-12-09T23:05:21.073000"
+          }
+        ]
+      },
+      "capture_zone": 1,
+      "damage_zone": 0,
+      "score": 605,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "us_xm_803",
+        "us_m3_bradley",
+        "a_4b",
+        "us_xm_800t"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {},
+      "vehicle_deaths": {
+        "us_xm_803": 2
+      },
+      "awards": [
+        "tank_die_hard",
+        "hidden_all_streak",
+        "hidden_base_capturer",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "85884618",
+      "username": "Tree_D",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "USA",
+      "team": 1,
+      "squad": 1000,
+      "auto_squad": true,
+      "slot": 21,
+      "wait_time": 9030.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 7.3,
+      "mean_battle_rating": 8.6,
+      "kills": {
+        "air": 1,
+        "ground": 3,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "us_xm_800t",
+            "killer_user_id": "85884618",
+            "killer_username": "Tree_D",
+            "killer_slot": 21,
+            "victim_vehicle": "alpha_jet_a",
+            "victim_user_id": "168303066",
+            "victim_username": "DexterMorgan-67",
+            "victim_slot": 11,
+            "time_utc": "2026-12-09T23:10:27.003000"
+          },
+          {
+            "killer_vehicle": "us_xm_800t",
+            "killer_user_id": "85884618",
+            "killer_username": "Tree_D",
+            "killer_slot": 21,
+            "victim_vehicle": "germ_wiesel_1_mk20",
+            "victim_user_id": "99888676",
+            "victim_username": "_68342700",
+            "victim_slot": 25,
+            "time_utc": "2026-12-09T23:10:49.926000"
+          },
+          {
+            "killer_vehicle": "f-100d",
+            "killer_user_id": "85884618",
+            "killer_username": "Tree_D",
+            "killer_slot": 21,
+            "victim_vehicle": "germ_kpz_70",
+            "victim_user_id": "154711633",
+            "victim_username": "29jaga",
+            "victim_slot": 9,
+            "time_utc": "2026-12-09T23:11:53.591000"
+          },
+          {
+            "killer_vehicle": "f-100d",
+            "killer_user_id": "85884618",
+            "killer_username": "Tree_D",
+            "killer_slot": 21,
+            "victim_vehicle": "ussr_zsu_23_4m4",
+            "victim_user_id": "42225308",
+            "victim_username": "Болотная блядота",
+            "victim_slot": 17,
+            "time_utc": "2026-12-09T23:12:14.803000"
+          }
+        ]
+      },
+      "assists": 4,
+      "deaths": {
+        "total": 4,
+        "vehicles": [
+          {
+            "victim_vehicle": "us_m60a1_rise_passive_era",
+            "victim_user_id": "85884618",
+            "victim_username": "Tree_D",
+            "victim_slot": 21,
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "time_utc": "2026-12-09T23:04:24.143000"
+          },
+          {
+            "victim_vehicle": "us_xm_800t",
+            "victim_user_id": "85884618",
+            "victim_username": "Tree_D",
+            "victim_slot": 21,
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "time_utc": "2026-12-09T23:09:40.399000"
+          },
+          {
+            "victim_vehicle": "us_xm_800t",
+            "victim_user_id": "85884618",
+            "victim_username": "Tree_D",
+            "victim_slot": 21,
+            "killer_vehicle": "ussr_btr_82at",
+            "killer_user_id": "114392957",
+            "killer_username": "NarotoooZomaki",
+            "killer_slot": 0,
+            "time_utc": "2026-12-09T23:10:52.857000"
+          },
+          {
+            "victim_vehicle": "f-100d",
+            "victim_user_id": "85884618",
+            "victim_username": "Tree_D",
+            "victim_slot": 21,
+            "killer_vehicle": "fiat_g91_r3",
+            "killer_user_id": "1248054",
+            "killer_username": "vnp",
+            "killer_slot": 3,
+            "time_utc": "2026-12-09T23:12:44.929000"
+          }
+        ]
+      },
+      "capture_zone": 1,
+      "damage_zone": 0,
+      "score": 2816,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "us_m163_vulcan",
+        "us_xm_800t",
+        "us_m60a1_rise_passive_era",
+        "f-100d",
+        "us_xm_803"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "us_xm_800t": 2,
+        "f-100d": 2
+      },
+      "vehicle_deaths": {
+        "us_m60a1_rise_passive_era": 1,
+        "us_xm_800t": 2,
+        "f-100d": 1
+      },
+      "awards": [
+        "hidden_base_capturer",
+        "tank_die_hard",
+        "hidden_all_streak",
+        "fr_volunteer_cross_streak",
+        "tank_marked_enemy_destroyed_by_ally",
+        "fr_volunteer_cross_streak",
+        "tank_marked_enemy_destroyed_by_ally",
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "hidden_marks_1_aircraft",
+        "fr_volunteer_cross_streak",
+        "row_air_assist",
+        "tank_marked_enemy_destroyed_by_ally",
+        "defender_tank",
+        "hidden_allDef_streak_2_tank",
+        "multi_kill_air",
+        "hidden_allMulty_streak",
+        "tank_marked_enemy_destroyed_by_ally",
+        "fr_volunteer_cross_streak",
+        "tank_marked_enemy_destroyed_by_ally",
+        "global_destroy_enemy_marked_by_ally",
+        "hidden_kill1_on_fighter",
+        "hidden_kill3_streak",
+        "multi_kill_air",
+        "heroic_wingman",
+        "hidden_allHeroic_streak",
+        "hidden_allHeroic_streak_air",
+        "hidden_allHeroic_streak_tank",
+        "hidden_allNearHeroic_streak",
+        "hidden_allNearHeroic_streak_air",
+        "hidden_allNearHeroic_streak_tank",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "88043150",
+      "username": "MetalGearSteam",
+      "squadron_id": "1156060",
+      "squadron_tag": "=PDRO5=",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "USA",
+      "team": 1,
+      "squad": 1004,
+      "auto_squad": true,
+      "slot": 22,
+      "wait_time": 6728.0,
+      "tier": 6,
+      "rank": 26,
+      "m_rank": 26,
+      "battle_rating": 9.7,
+      "min_battle_rating": 9.7,
+      "mean_battle_rating": 9.7,
+      "kills": {
+        "air": 0,
+        "ground": 1,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "us_xm1_gm",
+            "killer_user_id": "88043150",
+            "killer_username": "MetalGearSteam",
+            "killer_slot": 22,
+            "victim_vehicle": "jp_type_87_rcv",
+            "victim_user_id": "167647109",
+            "victim_username": "島鉄雄akira",
+            "victim_slot": 10,
+            "time_utc": "2026-12-09T23:01:42.883000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 1,
+        "vehicles": [
+          {
+            "victim_vehicle": "us_xm1_gm",
+            "victim_user_id": "88043150",
+            "victim_username": "MetalGearSteam",
+            "victim_slot": 22,
+            "killer_vehicle": "germ_pzh_2000",
+            "killer_user_id": "168303066",
+            "killer_username": "DexterMorgan-67",
+            "killer_slot": 11,
+            "time_utc": "2026-12-09T23:02:46.946000"
+          }
+        ]
+      },
+      "capture_zone": 1,
+      "damage_zone": 0,
+      "score": 677,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "us_xm1_gm"
+      ],
+      "is_premium": true,
+      "vehicle_kills": {
+        "us_xm1_gm": 1
+      },
+      "vehicle_deaths": {
+        "us_xm1_gm": 1
+      },
+      "awards": [
+        "defender_tank",
+        "global_destroy_enemy_marked_by_ally",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "hidden_base_capturer",
+        "tank_die_hard",
+        "hidden_all_streak",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "91180433",
+      "username": "DR0SHU",
+      "squadron_id": "1034441",
+      "squadron_tag": "=Infi=",
+      "platform": "xboxScarlett",
+      "platform_type": "xboxlive",
+      "country": "Sweden",
+      "team": 1,
+      "squad": 4096,
+      "auto_squad": false,
+      "slot": 23,
+      "wait_time": 920.0,
+      "tier": 6,
+      "rank": 25,
+      "m_rank": 25,
+      "battle_rating": 9.0,
+      "min_battle_rating": 8.3,
+      "mean_battle_rating": 8.76,
+      "kills": {
+        "air": 0,
+        "ground": 5,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "91180433",
+            "killer_username": "DR0SHU",
+            "killer_slot": 23,
+            "victim_vehicle": "germ_thyssen_henschel_tam",
+            "victim_user_id": "85350772",
+            "victim_username": "The_Interceptor_",
+            "victim_slot": 27,
+            "time_utc": "2026-12-09T23:01:47.598000"
+          },
+          {
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "91180433",
+            "killer_username": "DR0SHU",
+            "killer_slot": 23,
+            "victim_vehicle": "ussr_t_55_amd_1",
+            "victim_user_id": "42225308",
+            "victim_username": "Болотная блядота",
+            "victim_slot": 17,
+            "time_utc": "2026-12-09T23:03:27.318000"
+          },
+          {
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "91180433",
+            "killer_username": "DR0SHU",
+            "killer_slot": 23,
+            "victim_vehicle": "germ_marder_1a3",
+            "victim_user_id": "168303066",
+            "victim_username": "DexterMorgan-67",
+            "victim_slot": 11,
+            "time_utc": "2026-12-09T23:10:40.212000"
+          },
+          {
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "91180433",
+            "killer_username": "DR0SHU",
+            "killer_slot": 23,
+            "victim_vehicle": "germ_begleitpanzer_57",
+            "victim_user_id": "154711633",
+            "victim_username": "29jaga",
+            "victim_slot": 9,
+            "time_utc": "2026-12-09T23:10:59.468000"
+          },
+          {
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "91180433",
+            "killer_username": "DR0SHU",
+            "killer_slot": 23,
+            "victim_vehicle": "germ_kpz_t72m1",
+            "victim_user_id": "128818030",
+            "victim_username": "ShadowOfSun",
+            "victim_slot": 5,
+            "time_utc": "2026-12-09T23:13:29.678000"
+          }
+        ]
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 1,
+        "vehicles": [
+          {
+            "victim_vehicle": "sw_ikv_91_105",
+            "victim_user_id": "91180433",
+            "victim_username": "DR0SHU",
+            "victim_slot": 23,
+            "killer_vehicle": "germ_kpz_70",
+            "killer_user_id": "128818030",
+            "killer_username": "ShadowOfSun",
+            "killer_slot": 5,
+            "time_utc": "2026-12-09T23:04:15.399000"
+          }
+        ]
+      },
+      "capture_zone": 1,
+      "damage_zone": 0,
+      "score": 2323,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "sw_itpsv_90",
+        "sw_ikv_91_105",
+        "sw_landsverk_ush_405",
+        "sw_cv_90105",
+        "sw_strv_103c",
+        "sw_strv_103a",
+        "saab_105g"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "sw_ikv_91_105": 5
+      },
+      "vehicle_deaths": {
+        "sw_ikv_91_105": 1
+      },
+      "awards": [
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "tank_die_hard",
+        "hidden_all_streak",
+        "hidden_base_capturer",
+        "global_avenge_self",
+        "global_destroy_enemy_marked_by_ally",
+        "hidden_global_avenge_self_stage",
+        "hidden_kill3_on_tank",
+        "hidden_kill3_streak",
+        "global_destroy_enemy_marked_by_ally",
+        "multi_kill_air",
+        "hidden_allMulty_streak",
+        "fr_volunteer_cross_streak",
+        "tank_marked_enemy_destroyed_by_ally",
+        "global_destroy_enemy_marked_by_ally",
+        "marks_5_tanks",
+        "hidden_all_streak_tank",
+        "final_blow",
+        "hidden_all_streak_air",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "110134000",
+      "username": "ThicccMeatyShaft",
+      "squadron_id": "1040795",
+      "squadron_tag": "[IPRIT]",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "USA",
+      "team": 1,
+      "squad": 1005,
+      "auto_squad": true,
+      "slot": 24,
+      "wait_time": 464.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 8.3,
+      "mean_battle_rating": 8.72,
+      "kills": {
+        "air": 0,
+        "ground": 2,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "us_m60a3_tts",
+            "killer_user_id": "110134000",
+            "killer_username": "ThicccMeatyShaft",
+            "killer_slot": 24,
+            "victim_vehicle": "germ_raketenjagdpanzer_2_hot",
+            "victim_user_id": "99888676",
+            "victim_username": "_68342700",
+            "victim_slot": 25,
+            "time_utc": "2026-12-09T23:02:30.191000"
+          },
+          {
+            "killer_vehicle": "us_m60a3_tts",
+            "killer_user_id": "110134000",
+            "killer_username": "ThicccMeatyShaft",
+            "killer_slot": 24,
+            "victim_vehicle": "germ_pzh_2000",
+            "victim_user_id": "168303066",
+            "victim_username": "DexterMorgan-67",
+            "victim_slot": 11,
+            "time_utc": "2026-12-09T23:03:13.911000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 1,
+        "vehicles": [
+          {
+            "victim_vehicle": "us_m60a3_tts",
+            "victim_user_id": "110134000",
+            "victim_username": "ThicccMeatyShaft",
+            "victim_slot": 24,
+            "killer_vehicle": "germ_thyssen_henschel_tam",
+            "killer_user_id": "85350772",
+            "killer_username": "The_Interceptor_",
+            "killer_slot": 27,
+            "time_utc": "2026-12-09T23:04:12.854000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 568,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "us_xm_803",
+        "us_xm246",
+        "us_m60a2",
+        "us_m60a3_tts",
+        "us_m3_bradley"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "us_m60a3_tts": 2
+      },
+      "vehicle_deaths": {
+        "us_m60a3_tts": 1
+      },
+      "awards": [
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "defender_tank",
+        "global_avenge_friendly",
+        "hidden_allDef_streak_1_tank",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "99888676",
+      "username": "_68342700",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Germany",
+      "team": 2,
+      "squad": 2005,
+      "auto_squad": true,
+      "slot": 25,
+      "wait_time": 9278.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 7.3,
+      "mean_battle_rating": 8.26,
+      "kills": {
+        "air": 0,
+        "ground": 1,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "germ_leopard_I",
+            "killer_user_id": "99888676",
+            "killer_username": "_68342700",
+            "killer_slot": 25,
+            "victim_vehicle": "cn_m113a1_tow",
+            "victim_user_id": "109336810",
+            "victim_username": "RAIJUU",
+            "victim_slot": 30,
+            "time_utc": "2026-12-09T23:05:36.268000"
+          }
+        ]
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 5,
+        "vehicles": [
+          {
+            "victim_vehicle": "germ_raketenjagdpanzer_2_hot",
+            "victim_user_id": "99888676",
+            "victim_username": "_68342700",
+            "victim_slot": 25,
+            "killer_vehicle": "us_m60a3_tts",
+            "killer_user_id": "110134000",
+            "killer_username": "ThicccMeatyShaft",
+            "killer_slot": 24,
+            "time_utc": "2026-12-09T23:02:30.191000"
+          },
+          {
+            "victim_vehicle": "germ_flakpz_I_Gepard",
+            "victim_user_id": "99888676",
+            "victim_username": "_68342700",
+            "victim_slot": 25,
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "time_utc": "2026-12-09T23:03:55.955000"
+          },
+          {
+            "victim_vehicle": "germ_leopard_I",
+            "victim_user_id": "99888676",
+            "victim_username": "_68342700",
+            "victim_slot": 25,
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "time_utc": "2026-12-09T23:07:42.697000"
+          },
+          {
+            "victim_vehicle": "germ_leopard_I",
+            "victim_user_id": "99888676",
+            "victim_username": "_68342700",
+            "victim_slot": 25,
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "time_utc": "2026-12-09T23:09:55.010000"
+          },
+          {
+            "victim_vehicle": "germ_wiesel_1_mk20",
+            "victim_user_id": "99888676",
+            "victim_username": "_68342700",
+            "victim_slot": 25,
+            "killer_vehicle": "us_xm_800t",
+            "killer_user_id": "85884618",
+            "killer_username": "Tree_D",
+            "killer_slot": 21,
+            "time_utc": "2026-12-09T23:10:49.926000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 977,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "germ_wiesel_1_mk20",
+        "sa_313b",
+        "germ_leopard_I",
+        "germ_flakpz_I_Gepard",
+        "germ_raketenjagdpanzer_2_hot"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "germ_leopard_I": 1
+      },
+      "vehicle_deaths": {
+        "germ_raketenjagdpanzer_2_hot": 1,
+        "germ_flakpz_I_Gepard": 1,
+        "germ_leopard_I": 2,
+        "germ_wiesel_1_mk20": 1
+      },
+      "awards": [
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "tank_die_hard",
+        "hidden_all_streak",
+        "fr_volunteer_cross_streak"
+      ]
+    },
+    {
+      "user_id": "162038403",
+      "username": "Samurontai",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "China",
+      "team": 1,
+      "squad": 1006,
+      "auto_squad": true,
+      "slot": 26,
+      "wait_time": 716.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 8.3,
+      "mean_battle_rating": 8.74,
+      "kills": {
+        "air": 0,
+        "ground": 0,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": []
+      },
+      "assists": 3,
+      "deaths": {
+        "total": 3,
+        "vehicles": [
+          {
+            "victim_vehicle": "cn_ztz_88a",
+            "victim_user_id": "162038403",
+            "victim_username": "Samurontai",
+            "victim_slot": 26,
+            "killer_vehicle": "ussr_t_55_amd_1",
+            "killer_user_id": "42225308",
+            "killer_username": "Болотная блядота",
+            "killer_slot": 17,
+            "time_utc": "2026-12-09T23:02:12.571000"
+          },
+          {
+            "victim_vehicle": "cn_ztz_88b",
+            "victim_user_id": "162038403",
+            "victim_username": "Samurontai",
+            "victim_slot": 26,
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "time_utc": "2026-12-09T23:06:22.890000"
+          },
+          {
+            "victim_vehicle": "cn_ztz_88a",
+            "victim_user_id": "162038403",
+            "victim_username": "Samurontai",
+            "victim_slot": 26,
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "time_utc": "2026-12-09T23:07:58.943000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 774,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "cn_m_41d",
+        "cn_type_69",
+        "cn_type_59d",
+        "cn_ztz_88a",
+        "cn_ztz_88b"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {},
+      "vehicle_deaths": {
+        "cn_ztz_88a": 2,
+        "cn_ztz_88b": 1
+      },
+      "awards": [
+        "fr_volunteer_cross_streak",
+        "tank_die_hard",
+        "hidden_all_streak",
+        "fr_volunteer_cross_streak",
+        "fr_volunteer_cross_streak",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "85350772",
+      "username": "The_Interceptor_",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Germany",
+      "team": 2,
+      "squad": 2006,
+      "auto_squad": true,
+      "slot": 27,
+      "wait_time": 7710.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 8.0,
+      "mean_battle_rating": 8.68,
+      "kills": {
+        "air": 0,
+        "ground": 3,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "germ_thyssen_henschel_tam",
+            "killer_user_id": "85350772",
+            "killer_username": "The_Interceptor_",
+            "killer_slot": 27,
+            "victim_vehicle": "us_m60a3_tts",
+            "victim_user_id": "110134000",
+            "victim_username": "ThicccMeatyShaft",
+            "victim_slot": 24,
+            "time_utc": "2026-12-09T23:04:12.854000"
+          },
+          {
+            "killer_vehicle": "germ_thyssen_henschel_tam",
+            "killer_user_id": "85350772",
+            "killer_username": "The_Interceptor_",
+            "killer_slot": 27,
+            "victim_vehicle": "us_xm_803",
+            "victim_user_id": "85000927",
+            "victim_username": "ValeriaoDaGalera",
+            "victim_slot": 20,
+            "time_utc": "2026-12-09T23:05:11.402000"
+          },
+          {
+            "killer_vehicle": "germ_thyssen_henschel_tam",
+            "killer_user_id": "85350772",
+            "killer_username": "The_Interceptor_",
+            "killer_slot": 27,
+            "victim_vehicle": "us_xm246",
+            "victim_user_id": "153264732",
+            "victim_username": "2682823489",
+            "victim_slot": 28,
+            "time_utc": "2026-12-09T23:09:23.752000"
+          }
+        ]
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 2,
+        "vehicles": [
+          {
+            "victim_vehicle": "germ_thyssen_henschel_tam",
+            "victim_user_id": "85350772",
+            "victim_username": "The_Interceptor_",
+            "victim_slot": 27,
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "91180433",
+            "killer_username": "DR0SHU",
+            "killer_slot": 23,
+            "time_utc": "2026-12-09T23:01:47.598000"
+          },
+          {
+            "victim_vehicle": "germ_thyssen_henschel_tam",
+            "victim_user_id": "85350772",
+            "victim_username": "The_Interceptor_",
+            "victim_slot": 27,
+            "killer_vehicle": "sw_ikv_91_105",
+            "killer_user_id": "19608329",
+            "killer_username": "Ranol",
+            "killer_slot": 14,
+            "time_utc": "2026-12-09T23:11:10.905000"
+          }
+        ]
+      },
+      "capture_zone": 1,
+      "damage_zone": 0,
+      "score": 1533,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "uh_1d",
+        "germ_thyssen_henschel_tam",
+        "germ_leopard_I",
+        "germ_leopard_I_a1",
+        "germ_flakpz_I_Gepard"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "germ_thyssen_henschel_tam": 3
+      },
+      "vehicle_deaths": {
+        "germ_thyssen_henschel_tam": 2
+      },
+      "awards": [
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "global_destroy_enemy_marked_by_ally",
+        "fr_volunteer_cross_streak",
+        "defender_tank",
+        "hidden_allDef_streak_2_tank",
+        "hidden_kill3_on_tank",
+        "hidden_kill3_streak",
+        "hidden_base_capturer"
+      ]
+    },
+    {
+      "user_id": "153264732",
+      "username": "2682823489",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "USA",
+      "team": 1,
+      "squad": 1006,
+      "auto_squad": true,
+      "slot": 28,
+      "wait_time": 197.0,
+      "tier": 6,
+      "rank": 24,
+      "m_rank": 24,
+      "battle_rating": 9.0,
+      "min_battle_rating": 7.7,
+      "mean_battle_rating": 8.34,
+      "kills": {
+        "air": 0,
+        "ground": 0,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": []
+      },
+      "assists": 1,
+      "deaths": {
+        "total": 3,
+        "vehicles": [
+          {
+            "victim_vehicle": "us_m551",
+            "victim_user_id": "153264732",
+            "victim_username": "2682823489",
+            "victim_slot": 28,
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "time_utc": "2026-12-09T23:01:47.598000"
+          },
+          {
+            "victim_vehicle": "us_m103",
+            "victim_user_id": "153264732",
+            "victim_username": "2682823489",
+            "victim_slot": 28,
+            "killer_vehicle": "ussr_it_1",
+            "killer_user_id": "189087718",
+            "killer_username": "千年战斗女仆天童爱丽丝",
+            "killer_slot": 12,
+            "time_utc": "2026-12-09T23:05:49.479000"
+          },
+          {
+            "victim_vehicle": "us_xm246",
+            "victim_user_id": "153264732",
+            "victim_username": "2682823489",
+            "victim_slot": 28,
+            "killer_vehicle": "germ_thyssen_henschel_tam",
+            "killer_user_id": "85350772",
+            "killer_username": "The_Interceptor_",
+            "killer_slot": 27,
+            "time_utc": "2026-12-09T23:09:23.752000"
+          }
+        ]
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 431,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "us_m551",
+        "us_xm246",
+        "us_m103",
+        "us_xm_800t",
+        "us_m60"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {},
+      "vehicle_deaths": {
+        "us_m551": 1,
+        "us_m103": 1,
+        "us_xm246": 1
+      },
+      "awards": [
+        "fr_volunteer_cross_streak",
+        "hidden_win_streak"
+      ]
+    },
+    {
+      "user_id": "204101324",
+      "username": "VanishingDr4gon2",
+      "squadron_id": "1110376",
+      "squadron_tag": "┾TDLD┿",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Russia",
+      "team": 2,
+      "squad": 2006,
+      "auto_squad": true,
+      "slot": 29,
+      "wait_time": 4741.0,
+      "tier": 6,
+      "rank": 26,
+      "m_rank": 26,
+      "battle_rating": 9.7,
+      "min_battle_rating": 9.0,
+      "mean_battle_rating": 9.33,
+      "kills": {
+        "air": 0,
+        "ground": 1,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "ussr_object_775",
+            "killer_user_id": "204101324",
+            "killer_username": "VanishingDr4gon2",
+            "killer_slot": 29,
+            "victim_vehicle": "it_vcc_80_hitfist_60",
+            "victim_user_id": "130766607",
+            "victim_username": "selvixRL",
+            "victim_slot": 6,
+            "time_utc": "2026-12-09T23:02:00.326000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 3,
+        "vehicles": [
+          {
+            "victim_vehicle": "ussr_object_775",
+            "victim_user_id": "204101324",
+            "victim_username": "VanishingDr4gon2",
+            "victim_slot": 29,
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "time_utc": "2026-12-09T23:02:49.974000"
+          },
+          {
+            "victim_vehicle": "ussr_btr_82at",
+            "victim_user_id": "204101324",
+            "victim_username": "VanishingDr4gon2",
+            "victim_slot": 29,
+            "killer_vehicle": "it_leopard_1a5",
+            "killer_user_id": "130766607",
+            "killer_username": "selvixRL",
+            "killer_slot": 6,
+            "time_utc": "2026-12-09T23:04:18.629000"
+          },
+          {
+            "victim_vehicle": "ussr_bmd_4m",
+            "victim_user_id": "204101324",
+            "victim_username": "VanishingDr4gon2",
+            "victim_slot": 29,
+            "killer_vehicle": "sw_patria_bmp_3",
+            "killer_user_id": "116646959",
+            "killer_username": "Dreck525",
+            "killer_slot": 2,
+            "time_utc": "2026-12-09T23:10:59.146000"
+          }
+        ]
+      },
+      "capture_zone": 1,
+      "damage_zone": 0,
+      "score": 964,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "ussr_btr_82at",
+        "ussr_bmd_4m",
+        "ussr_object_775"
+      ],
+      "is_premium": true,
+      "vehicle_kills": {
+        "ussr_object_775": 1
+      },
+      "vehicle_deaths": {
+        "ussr_object_775": 1,
+        "ussr_btr_82at": 1,
+        "ussr_bmd_4m": 1
+      },
+      "awards": [
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank_destroyer",
+        "hidden_kill_streak",
+        "hidden_base_capturer",
+        "tank_marked_enemy_destroyed_by_ally"
+      ]
+    },
+    {
+      "user_id": "109336810",
+      "username": "RAIJUU",
+      "squadron_id": "1138211",
+      "squadron_tag": "^MAMB0^",
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "China",
+      "team": 1,
+      "squad": 1007,
+      "auto_squad": true,
+      "slot": 30,
+      "wait_time": 302.0,
+      "tier": 6,
+      "rank": 23,
+      "m_rank": 23,
+      "battle_rating": 8.7,
+      "min_battle_rating": 7.7,
+      "mean_battle_rating": 8.34,
+      "kills": {
+        "air": 0,
+        "ground": 3,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "cn_m113a1_tow",
+            "killer_user_id": "109336810",
+            "killer_username": "RAIJUU",
+            "killer_slot": 30,
+            "victim_vehicle": "jp_type_87_rcv",
+            "victim_user_id": "167647109",
+            "victim_username": "島鉄雄akira",
+            "victim_slot": 10,
+            "time_utc": "2026-12-09T23:03:53.499000"
+          },
+          {
+            "killer_vehicle": "cn_type_59d",
+            "killer_user_id": "109336810",
+            "killer_username": "RAIJUU",
+            "killer_slot": 30,
+            "victim_vehicle": "germ_kpz_70",
+            "victim_user_id": "128818030",
+            "victim_username": "ShadowOfSun",
+            "victim_slot": 5,
+            "time_utc": "2026-12-09T23:06:59.831000"
+          },
+          {
+            "killer_vehicle": "cn_type_59d",
+            "killer_user_id": "109336810",
+            "killer_username": "RAIJUU",
+            "killer_slot": 30,
+            "victim_vehicle": "ussr_it_1",
+            "victim_user_id": "189087718",
+            "victim_username": "千年战斗女仆天童爱丽丝",
+            "victim_slot": 12,
+            "time_utc": "2026-12-09T23:07:21.308000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 2,
+        "vehicles": [
+          {
+            "victim_vehicle": "cn_m113a1_tow",
+            "victim_user_id": "109336810",
+            "victim_username": "RAIJUU",
+            "victim_slot": 30,
+            "killer_vehicle": "germ_leopard_I",
+            "killer_user_id": "99888676",
+            "killer_username": "_68342700",
+            "killer_slot": 25,
+            "time_utc": "2026-12-09T23:05:36.268000"
+          },
+          {
+            "victim_vehicle": "cn_type_59d",
+            "victim_user_id": "109336810",
+            "victim_username": "RAIJUU",
+            "victim_slot": 30,
+            "killer_vehicle": "germ_kpz_t72m1",
+            "killer_user_id": "154711633",
+            "killer_username": "29jaga",
+            "killer_slot": 9,
+            "time_utc": "2026-12-09T23:08:21.330000"
+          }
+        ]
+      },
+      "capture_zone": 1,
+      "damage_zone": 0,
+      "score": 1332,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "cn_m113a1_tow",
+        "cn_type_86",
+        "cn_type_59d",
+        "cn_pgz_88",
+        "cn_type_69"
+      ],
+      "is_premium": false,
+      "vehicle_kills": {
+        "cn_m113a1_tow": 1,
+        "cn_type_59d": 2
+      },
+      "vehicle_deaths": {
+        "cn_m113a1_tow": 1,
+        "cn_type_59d": 1
+      },
+      "awards": [
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank_destroyer",
+        "hidden_kill_streak",
+        "marks_killed_plane_10_ranks_higher",
+        "hidden_all_streak",
+        "defender_tank",
+        "hidden_allDef_streak_2_tank",
+        "hidden_david_2_kill",
+        "hidden_kill1_on_tank",
+        "defender_tank",
+        "global_destroy_enemy_marked_by_ally",
+        "hidden_kill3_streak",
+        "multi_kill_air",
+        "hidden_allMulty_streak",
+        "hidden_base_capturer",
+        "hidden_win_streak",
+        "trophy_near_punisher",
+        "hidden_allNearHeroic_streak",
+        "hidden_allNearHeroic_streak_air",
+        "hidden_allNearHeroic_streak_tank"
+      ]
+    },
+    {
+      "user_id": "225249407",
+      "username": "edgar_521",
+      "squadron_id": null,
+      "squadron_tag": null,
+      "platform": "win64",
+      "platform_type": "pc",
+      "country": "Germany",
+      "team": 2,
+      "squad": 2007,
+      "auto_squad": true,
+      "slot": 31,
+      "wait_time": 10879.0,
+      "tier": 6,
+      "rank": 23,
+      "m_rank": 23,
+      "battle_rating": 8.7,
+      "min_battle_rating": 7.7,
+      "mean_battle_rating": 8.02,
+      "kills": {
+        "air": 0,
+        "ground": 6,
+        "naval": 0,
+        "team": 0,
+        "ai_air": 0,
+        "ai_ground": 0,
+        "ai_naval": 0,
+        "vehicles": [
+          {
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "victim_vehicle": "us_m551",
+            "victim_user_id": "153264732",
+            "victim_username": "2682823489",
+            "victim_slot": 28,
+            "time_utc": "2026-12-09T23:01:47.598000"
+          },
+          {
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "victim_vehicle": "il_magach_6b_gal_batash",
+            "victim_user_id": "125356094",
+            "victim_username": "TwemBo",
+            "victim_slot": 4,
+            "time_utc": "2026-12-09T23:04:21.615000"
+          },
+          {
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "victim_vehicle": "it_leopard_1a5",
+            "victim_user_id": "130766607",
+            "victim_username": "selvixRL",
+            "victim_slot": 6,
+            "time_utc": "2026-12-09T23:04:34.446000"
+          },
+          {
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "victim_vehicle": "cn_ztz_88a",
+            "victim_user_id": "162038403",
+            "victim_username": "Samurontai",
+            "victim_slot": 26,
+            "time_utc": "2026-12-09T23:07:58.943000"
+          },
+          {
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "victim_vehicle": "sw_itpsv_90",
+            "victim_user_id": "19608329",
+            "victim_username": "Ranol",
+            "victim_slot": 14,
+            "time_utc": "2026-12-09T23:09:55.248000"
+          },
+          {
+            "killer_vehicle": "germ_leopard_I_a1",
+            "killer_user_id": "225249407",
+            "killer_username": "edgar_521",
+            "killer_slot": 31,
+            "victim_vehicle": "cn_ptl_02",
+            "victim_user_id": "192955116",
+            "victim_username": "识小宝",
+            "victim_slot": 13,
+            "time_utc": "2026-12-09T23:13:13.837000"
+          }
+        ]
+      },
+      "assists": 0,
+      "deaths": {
+        "total": 0,
+        "vehicles": []
+      },
+      "capture_zone": 0,
+      "damage_zone": 0,
+      "score": 1736,
+      "award_damage": 0,
+      "missile_evades": 0,
+      "lineup": [
+        "germ_bmp_1_ddr",
+        "germ_leopard_I_a1",
+        "germ_marder_1a3",
+        "germ_marder_clovis",
+        "germ_marder_1a1",
+        "germ_leopard_I"
+      ],
+      "is_premium": true,
+      "vehicle_kills": {
+        "germ_leopard_I_a1": 6
+      },
+      "vehicle_deaths": {},
+      "awards": [
+        "defender_tank",
+        "hidden_allDef_streak_1_tank",
+        "hidden_kill1_on_tank",
+        "hidden_kill_streak",
+        "defender_tank",
+        "global_avenge_friendly",
+        "global_shadow_assassin",
+        "hidden_allDef_streak_2_tank",
+        "hidden_kill3_on_tank",
+        "hidden_kill3_streak",
+        "multi_kill_air",
+        "hidden_allMulty_streak",
+        "defender_tank",
+        "global_shadow_assassin",
+        "global_kills_without_death",
+        "global_shadow_assassin",
+        "marks_5_tanks",
+        "hidden_all_streak_tank",
+        "global_kills_without_death",
+        "global_shadow_assassin"
+      ]
+    }
+  ]
+}

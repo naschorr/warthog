@@ -12,6 +12,7 @@ from src.replay_data_grabber.services.replay_stream_decoder_service import (
     _LateSpawnEvent,
     _ReplaySchemaStrategy,
     _StreamParseState,
+    _TankModelsEvent,
     _ZLIB_REPLAY_SCHEMA,
     _ZSTANDARD_REPLAY_SCHEMA,
 )
@@ -161,3 +162,54 @@ def test_build_result_marks_only_scoreboard_deaths_as_counted(
     assert detail.victim_vehicle == "uk_tank"
     assert detail.victim_death_counted is expected_counted
     assert sum(result.vehicle_deaths.get(1, {}).values()) == death_cap
+
+
+def test_build_result_does_not_assign_a_second_victim_while_known_entity_is_alive() -> None:
+    state = _StreamParseState(
+        tick_offsets=[0, 10, 20, 30, 40, 50, 60],
+        kill_events=[
+            _KillEvent(10, 1, 1, "germ_marder_1a1", 3000, 2093),
+            _KillEvent(20, 2, 16, "us_xm_803", 2202, 2203),
+            _KillEvent(30, 3, 16, "us_xm_803", 2093, 2203),
+            _KillEvent(60, 6, 16, "us_xm_803", 162, 2203),
+        ],
+        vehicle_activation_events=[
+            _TankModelsEvent(0, 1, "germ_marder_1a1"),
+            _TankModelsEvent(40, 1, "sa_313b"),
+        ],
+    )
+
+    result = ReplayStreamDecoderService()._build_result(
+        state,
+        slot_deaths={1: 2},
+        slot_teams={1: 1, 16: 2},
+    )
+
+    assert result.kill_details[1].victim_slot is None
+    assert result.kill_details[2].victim_slot == 1
+    assert result.kill_details[2].victim_vehicle == "germ_marder_1a1"
+    assert result.kill_details[3].victim_slot == 1
+    assert result.kill_details[3].victim_vehicle == "sa_313b"
+
+
+def test_build_result_uses_current_vehicle_after_eid_reuse() -> None:
+    state = _StreamParseState(
+        tick_offsets=[0, 10, 20, 30, 40, 50, 60],
+        kill_events=[
+            _KillEvent(30, 3, 2, "us_tank", 174, 2200),
+            _KillEvent(60, 6, 3, "uk_tank", 174, 2201),
+        ],
+        late_spawn_events=[_LateSpawnEvent(10, 174, 1, "alpha_jet_e")],
+        vehicle_activation_events=[
+            _TankModelsEvent(0, 1, "alpha_jet_e"),
+            _TankModelsEvent(40, 1, "h_34_france"),
+        ],
+    )
+
+    result = ReplayStreamDecoderService()._build_result(state, slot_deaths={1: 2})
+
+    assert result.kill_details[0].victim_slot == 1
+    assert result.kill_details[0].victim_vehicle == "alpha_jet_e"
+    assert result.kill_details[1].victim_slot == 1
+    assert result.kill_details[1].victim_vehicle == "h_34_france"
+    assert result.vehicle_deaths[1] == {"alpha_jet_e": 1, "h_34_france": 1}
