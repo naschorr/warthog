@@ -8,6 +8,7 @@ from src.replay_data_explorer.graphs.boosters import (
     analyze_booster_activation_cohorts,
     booster_performance_shared,
     create_booster_activation_cohort_figure,
+    line_br_delta_with_boosters,
     line_kd_with_boosters,
     line_score_with_boosters,
     line_win_rate_with_boosters,
@@ -309,6 +310,231 @@ def test_booster_graph_shows_metric_lines_and_hoverable_colored_regions(monkeypa
         assert note.y == pytest.approx(-0.35)
         assert note.yanchor == "top"
         assert note.align == "center"
+
+
+def test_br_delta_booster_graph_normalizes_and_defaults_to_replay_author(monkeypatch):
+    activation_time = datetime(2026, 1, 1, 10, tzinfo=timezone.utc)
+    booster_service = BoosterService(
+        [
+            BoosterActivation(
+                activation_timestamp=activation_time,
+                type="research",
+                amount_percent=100,
+                duration_matches=5,
+                duration_hours=24,
+            )
+        ]
+    )
+    performance_df = pd.DataFrame(
+        [
+            _performance_row(
+                activation_time + timedelta(minutes=10 + index * 30),
+                session_id=f"br-delta-{index}",
+                score=100,
+                kills={"air": 1},
+                deaths=1,
+                status="success",
+                battle_rating_delta=delta,
+            )
+            for index, delta in enumerate((-1.0, -0.5, 0.0))
+        ]
+    )
+    performance_df["player.username"] = "Ranol"
+    monkeypatch.setattr(booster_performance_shared.config, "player_name", None)
+
+    figure = line_br_delta_with_boosters.create_line_br_delta_with_boosters(
+        performance_df,
+        match_history_df=performance_df,
+        country_filters=[],
+        booster_service=booster_service,
+    )
+
+    br_delta_line = next(trace for trace in figure.data if trace.name == "BR Delta")
+    title = next(
+        annotation.text for annotation in figure.layout.annotations if annotation.y > 1
+    )
+    note = next(
+        annotation.text for annotation in figure.layout.annotations if annotation.y < 0
+    )
+    assert list(br_delta_line.y) == pytest.approx([-0.5, 0.0, 0.5])
+    assert list(br_delta_line.customdata[0])[-1] == -1.0
+    assert "Raw BR delta" in br_delta_line.hovertemplate
+    assert title.startswith("Battle Rating Delta with Active Boosters<br>")
+    assert "Player: Ranol" in title
+    assert figure.layout.yaxis.title.text == "Battle Rating Delta (Normalized)"
+    assert list(figure.layout.yaxis.range) == [-0.55, 0.55]
+    assert any(shape.type == "rect" for shape in figure.layout.shapes)
+    assert "0 is balanced" in note
+    assert "Boosted Battles: 100.0%" in title
+
+
+def test_br_delta_booster_cohorts_and_analysis(monkeypatch):
+    start = datetime(2026, 1, 1, 10, tzinfo=timezone.utc)
+    starts = [start + timedelta(days=index) for index in range(24)]
+    research = BoosterActivation(
+        activation_timestamp=start,
+        type="research",
+        amount_percent=100,
+        duration_matches=24,
+        duration_hours=24 * 30,
+    )
+    silver_lions = BoosterActivation(
+        activation_timestamp=start,
+        type="silver_lions",
+        amount_percent=100,
+        duration_matches=24,
+        duration_hours=24 * 30,
+    )
+    active_boosters = {
+        match_start: (
+            []
+            if index % 4 == 0
+            else [research]
+            if index % 4 == 1
+            else [silver_lions]
+            if index % 4 == 2
+            else [research, silver_lions]
+        )
+        for index, match_start in enumerate(starts)
+    }
+
+    class BoosterServiceStub:
+        first_activation_timestamp = None
+        calculate_effective_boosters = staticmethod(
+            BoosterService.calculate_effective_boosters
+        )
+
+        def get_active_boosters(
+            self,
+            interval_start,
+            interval_end,
+            *,
+            match_start_times=(),
+        ):
+            return active_boosters[interval_start]
+
+    performance_df = pd.DataFrame(
+        [
+            _performance_row(
+                starts[index],
+                session_id=f"br-cohort-{index}",
+                score=100,
+                kills={"air": 1},
+                deaths=1,
+                status="success",
+                battle_rating_delta=(-0.5, -0.4, -0.3, -0.2)[index % 4],
+            )
+            for index in range(len(starts))
+        ]
+    )
+    performance_df["player.username"] = "Ranol"
+    monkeypatch.setattr(booster_performance_shared.config, "player_name", None)
+    booster_service = BoosterServiceStub()
+
+    analysis = analyze_booster_activation_cohorts(
+        performance_df,
+        "battle_rating_delta",
+        booster_service=booster_service,
+    )
+    assert analysis is not None
+    assert list(analysis.columns) == [
+        "Cohort",
+        "Matches",
+        "Median BR delta (normalized)",
+        "Median BR-delta difference vs no boosters",
+        "95% CI for BR-delta difference",
+    ]
+    cohorts = analysis.set_index("Cohort")
+    assert list(cohorts.index) == [
+        "No boosters",
+        "Research only",
+        "Silver Lions only",
+        "Both boosters",
+    ]
+    assert list(cohorts["Matches"]) == [6, 6, 6, 6]
+    assert list(cohorts["Median BR delta (normalized)"]) == pytest.approx(
+        [0.0, 0.1, 0.2, 0.3]
+    )
+    assert list(cohorts["Median BR-delta difference vs no boosters"]) == pytest.approx(
+        [0.0, 0.1, 0.2, 0.3]
+    )
+    assert cohorts.loc["Research only", "95% CI for BR-delta difference"] == "0.1 to 0.1"
+
+    figure = create_booster_activation_cohort_figure(
+        performance_df,
+        "battle_rating_delta",
+        booster_service=booster_service,
+        country_filters=[],
+    )
+    assert figure is not None
+    cohort_title = next(
+        annotation.text
+        for annotation in figure.layout.annotations
+        if annotation.y > 1
+    )
+    cohort_note = next(
+        annotation.text
+        for annotation in figure.layout.annotations
+        if annotation.y < 0
+    )
+    box_traces = [trace for trace in figure.data if trace.type == "box"]
+    assert len(box_traces) == 4
+    assert figure.layout.yaxis.title.text == "BR delta (normalized)"
+    assert "Player: Ranol" in cohort_title
+    assert "Min Appearances: 5" in cohort_title
+    assert "more positive = more downtier" in cohort_note
+    assert any(
+        shape.type == "line" and shape.y0 == 0 and shape.line.color == "lightgray"
+        for shape in figure.layout.shapes
+    )
+    assert len(_dotted_reference_lines(figure)) == 1
+    assert figure.layout.height == 520
+    assert figure.layout.margin.t == 120
+    assert figure.layout.margin.b == 120
+
+    dose_response_figure = (
+        line_br_delta_with_boosters.create_br_delta_booster_dose_response(
+            performance_df,
+            booster_service=booster_service,
+            country_filters=[],
+        )
+    )
+    assert dose_response_figure is not None
+    dose_response_title = next(
+        annotation.text
+        for annotation in dose_response_figure.layout.annotations
+        if annotation.y > 1
+    )
+    assert "Player: Ranol" in dose_response_title
+    assert "Min Appearances: 5" in dose_response_title
+    assert dose_response_figure.layout.yaxis.title.text == "BR delta (normalized)"
+    assert len([trace for trace in dose_response_figure.data if trace.type == "box"]) == 4
+    assert len(_dotted_reference_lines(dose_response_figure)) == 2
+
+    adjusted_analysis = line_br_delta_with_boosters.analyze_br_delta_with_boosters(
+        performance_df,
+        booster_service=booster_service,
+    )
+    assert adjusted_analysis is not None
+    assert list(adjusted_analysis.columns) == [
+        "Booster",
+        "Booster %",
+        "Matches",
+        "Booster instances",
+        "Median BR delta (normalized)",
+        "Adjusted BR-delta difference vs 0%",
+        "Adjusted 95% CI for BR-delta difference",
+        "Model matches",
+    ]
+    assert set(adjusted_analysis["Booster %"]) == {"0%", "100%"}
+    assert adjusted_analysis.loc[
+        adjusted_analysis["Booster %"].eq("0%"),
+        "Adjusted BR-delta difference vs 0%",
+    ].eq(0).all()
+    assert adjusted_analysis.loc[
+        adjusted_analysis["Booster %"].eq("100%"),
+        "Adjusted BR-delta difference vs 0%",
+    ].notna().all()
 
 
 def test_match_history_expires_highlights_after_filtered_out_matches():

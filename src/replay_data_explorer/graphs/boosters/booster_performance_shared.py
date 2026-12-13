@@ -44,6 +44,12 @@ _METRICS = (
         "Win rate (%)",
         "Win Rate with Active Boosters",
     ),
+    (
+        "battle_rating_delta",
+        "BR Delta",
+        "Battle Rating Delta (Normalized)",
+        "Battle Rating Delta with Active Boosters",
+    ),
 )
 
 
@@ -304,9 +310,50 @@ def _prepare_booster_performance_data(
     return graph_df
 
 
+def _normalize_br_delta_rows(graph_df: pd.DataFrame) -> pd.DataFrame:
+    if "player.battle_rating_delta" not in graph_df.columns:
+        raise ValueError(
+            "Player performance data is missing required column: "
+            "player.battle_rating_delta"
+        )
+    normalized_df = graph_df.copy()
+    normalized_df["_raw_br_delta"] = pd.to_numeric(
+        normalized_df["player.battle_rating_delta"], errors="coerce"
+    )
+    normalized_df = normalized_df.loc[
+        normalized_df["_raw_br_delta"].notna()
+        & normalized_df["_raw_br_delta"].le(0)
+    ].copy()
+    normalized_df["battle_rating_delta"] = (
+        normalized_df["_raw_br_delta"] + 0.5
+    ).clip(-0.5, 0.5)
+    return normalized_df
+
+
+def _default_br_delta_player_name(graph_df: pd.DataFrame) -> str:
+    if config.player_name:
+        return config.player_name
+
+    if "player.username" in graph_df.columns:
+        player_names = (
+            graph_df["player.username"]
+            .dropna()
+            .astype(str)
+            .str.strip()
+            .loc[lambda values: values.ne("")]
+            .unique()
+        )
+        if len(player_names) == 1:
+            return player_names[0]
+
+    return "Replay Author"
+
+
 def _create_booster_performance_figure(
     player_performance_df: pd.DataFrame,
-    metric_key: Literal["score", "kd_ratio", "rolling_win_rate"],
+    metric_key: Literal[
+        "score", "kd_ratio", "rolling_win_rate", "battle_rating_delta"
+    ],
     player_name: Optional[str] = None,
     match_history_df: Optional[pd.DataFrame] = None,
     country_filters: Optional[list[Country]] = None,
@@ -325,6 +372,14 @@ def _create_booster_performance_figure(
     if metric_key not in {metric[0] for metric in _METRICS}:
         raise ValueError(f"Unsupported booster graph metric: {metric_key}")
 
+    if metric_key == "battle_rating_delta":
+        graph_df = _normalize_br_delta_rows(graph_df)
+        if graph_df.empty:
+            print("No valid battle-rating delta data available for plotting")
+            return None
+        if not player_name:
+            player_name = _default_br_delta_player_name(graph_df)
+
     boosted_battle_percentage = (
         sum(bool(active_boosters) for active_boosters in graph_df["_active_boosters"])
         / len(graph_df)
@@ -333,12 +388,23 @@ def _create_booster_performance_figure(
 
     regions = _get_booster_regions(graph_df)
     hover_customdata = [
-        [status, kills, deaths, _active_booster_tooltip(active)]
-        for status, kills, deaths, active in zip(
+        [
+            status,
+            kills,
+            deaths,
+            _active_booster_tooltip(active),
+            *(
+                [raw_delta]
+                if metric_key == "battle_rating_delta"
+                else []
+            ),
+        ]
+        for status, kills, deaths, active, raw_delta in zip(
             graph_df["status"],
             graph_df["_kills"],
             graph_df["_deaths"],
             graph_df["_active_boosters"],
+            graph_df.get("_raw_br_delta", pd.Series([None] * len(graph_df), index=graph_df.index)),
         )
     ]
     booster_note = (
@@ -358,11 +424,16 @@ def _create_booster_performance_figure(
             axis_range = [0, 100]
         elif column == "kd_ratio":
             axis_range = [0, _get_axis_range(graph_df[column])[1]]
+        elif column == "battle_rating_delta":
+            axis_range = [-0.55, 0.55]
         else:
             axis_range = _get_axis_range(graph_df[column])
-        axis_range[0] = -axis_range[1] * 0.05
+        if column != "battle_rating_delta":
+            axis_range[0] = -axis_range[1] * 0.05
 
         figure = go.Figure()
+        if column == "battle_rating_delta":
+            figure.add_hline(y=0, line_color="lightgray", line_width=1)
         for region in regions:
             low, high = axis_range
             x_values = [
@@ -420,8 +491,19 @@ def _create_booster_performance_figure(
                 )
             )
 
-        number_format = ".1f" if column == "rolling_win_rate" else ".2f"
+        number_format = (
+            ".1f"
+            if column == "rolling_win_rate"
+            else ".3f"
+            if column == "battle_rating_delta"
+            else ".2f"
+        )
         suffix = "%" if column == "rolling_win_rate" else ""
+        raw_delta_hover = (
+            "Raw BR delta: %{customdata[4]:.3f}<br>"
+            if column == "battle_rating_delta"
+            else ""
+        )
         figure.add_trace(
             go.Scatter(
                 x=graph_df["_start_time"],
@@ -433,6 +515,7 @@ def _create_booster_performance_figure(
                 hovertemplate=(
                     "%{x|%Y-%m-%d %H:%M}<br>"
                     + f"{name}: %{{y:{number_format}}}{suffix}<br>"
+                    + raw_delta_hover
                     + "Result: %{customdata[0]}<br>"
                     + "Kills / deaths: %{customdata[1]} / %{customdata[2]}<br>"
                     + "Active boosters: %{customdata[3]}<extra></extra>"
@@ -475,6 +558,12 @@ def _create_booster_performance_figure(
         elif column == "rolling_win_rate":
             metric_note = (
                 f"Win rate is the trailing {_ROLLING_WIN_WINDOW}-match percentage. "
+                + booster_note
+            )
+        elif column == "battle_rating_delta":
+            metric_note = (
+                "BR delta is shifted by 0.5: 0 is balanced, negative is an uptier, "
+                "and positive is a downtier. "
                 + booster_note
             )
 
@@ -535,7 +624,9 @@ def _booster_component_counts(
 
 def _prepare_booster_outcomes(
     player_performance_df: pd.DataFrame,
-    metric: Literal["score", "kd_ratio", "rolling_win_rate"],
+    metric: Literal[
+        "score", "kd_ratio", "rolling_win_rate", "battle_rating_delta"
+    ],
     match_history_df: Optional[pd.DataFrame] = None,
     *,
     booster_service: BoosterService,
@@ -548,6 +639,12 @@ def _prepare_booster_outcomes(
     if graph_df is None:
         return None
 
+    if metric == "battle_rating_delta":
+        graph_df = _normalize_br_delta_rows(graph_df)
+        if graph_df.empty:
+            print("No valid battle-rating delta data available for booster analysis")
+            return None
+
     graph_df = _add_booster_strength_columns(graph_df)
 
     if metric == "score":
@@ -556,6 +653,8 @@ def _prepare_booster_outcomes(
         graph_df["_outcome"] = graph_df["kd_ratio"]
     elif metric == "rolling_win_rate":
         graph_df["_outcome"] = graph_df["status"].eq("success").astype(float)
+    elif metric == "battle_rating_delta":
+        graph_df["_outcome"] = graph_df["battle_rating_delta"]
     else:
         raise ValueError(f"Unsupported booster analysis metric: {metric}")
 
@@ -564,7 +663,9 @@ def _prepare_booster_outcomes(
 
 def _summarize_outcome_group(
     outcomes: np.ndarray,
-    metric: Literal["score", "kd_ratio", "rolling_win_rate"],
+    metric: Literal[
+        "score", "kd_ratio", "rolling_win_rate", "battle_rating_delta"
+    ],
     rng: np.random.Generator,
 ) -> tuple[float, float, float]:
     if metric == "rolling_win_rate":
@@ -601,7 +702,9 @@ def _summarize_outcome_group(
 
 def _mean_in_display_units(
     outcomes: np.ndarray,
-    metric: Literal["score", "kd_ratio", "rolling_win_rate"],
+    metric: Literal[
+        "score", "kd_ratio", "rolling_win_rate", "battle_rating_delta"
+    ],
 ) -> float:
     scale = 100.0 if metric == "rolling_win_rate" else 1.0
     return float(np.mean(outcomes) * scale)
@@ -616,7 +719,9 @@ def _format_analysis_number(value: float) -> str:
 
 def _summarize_dose_response(
     graph_df: pd.DataFrame,
-    metric: Literal["score", "kd_ratio", "rolling_win_rate"],
+    metric: Literal[
+        "score", "kd_ratio", "rolling_win_rate", "battle_rating_delta"
+    ],
 ) -> dict[str, pd.DataFrame]:
     rng = np.random.default_rng(20261129)
     summaries = {}
@@ -650,7 +755,9 @@ def _summarize_dose_response(
 
 def _summarize_activation_cohorts(
     graph_df: pd.DataFrame,
-    metric: Literal["score", "kd_ratio", "rolling_win_rate"],
+    metric: Literal[
+        "score", "kd_ratio", "rolling_win_rate", "battle_rating_delta"
+    ],
 ) -> pd.DataFrame:
     research_active = graph_df["_research_effective_percent"].gt(0)
     silver_lions_active = graph_df["_silver_lions_effective_percent"].gt(0)
@@ -766,7 +873,9 @@ def _add_booster_figure_title(
 
 def _create_booster_dose_response_figure(
     player_performance_df: pd.DataFrame,
-    metric: Literal["score", "kd_ratio", "rolling_win_rate"],
+    metric: Literal[
+        "score", "kd_ratio", "rolling_win_rate", "battle_rating_delta"
+    ],
     player_name: Optional[str] = None,
     match_history_df: Optional[pd.DataFrame] = None,
     country_filters: Optional[list[Country]] = None,
@@ -787,6 +896,9 @@ def _create_booster_dose_response_figure(
     if graph_df.empty:
         print("No valid match outcomes available for booster dose-response plotting")
         return None
+
+    if metric == "battle_rating_delta" and not player_name:
+        player_name = _default_br_delta_player_name(graph_df)
 
     summaries = _summarize_dose_response(graph_df, metric)
     for booster_type, summary in summaries.items():
@@ -811,6 +923,7 @@ def _create_booster_dose_response_figure(
         "score": "Score",
         "kd_ratio": "K/D",
         "rolling_win_rate": "Win rate",
+        "battle_rating_delta": "BR delta (normalized)",
     }[metric]
     has_multiple_rows = len(available_booster_types) > 1
     has_rotated_labels = (
@@ -1036,7 +1149,9 @@ def _create_booster_dose_response_figure(
 
 def analyze_booster_activation_cohorts(
     player_performance_df: pd.DataFrame,
-    metric: Literal["score", "kd_ratio", "rolling_win_rate"],
+    metric: Literal[
+        "score", "kd_ratio", "rolling_win_rate", "battle_rating_delta"
+    ],
     match_history_df: Optional[pd.DataFrame] = None,
     *,
     booster_service: BoosterService,
@@ -1056,19 +1171,18 @@ def analyze_booster_activation_cohorts(
         return None
 
     summary = _summarize_activation_cohorts(graph_df, metric)
-    outcome_column = (
-        "Win rate (%)" if metric == "rolling_win_rate" else "Median outcome"
-    )
-    difference_column = (
-        "Win-rate difference vs no boosters (pp)"
-        if metric == "rolling_win_rate"
-        else "Median difference vs no boosters"
-    )
-    difference_ci_column = (
-        "95% CI for difference (pp)"
-        if metric == "rolling_win_rate"
-        else "95% CI for difference"
-    )
+    if metric == "rolling_win_rate":
+        outcome_column = "Win rate (%)"
+        difference_column = "Win-rate difference vs no boosters (pp)"
+        difference_ci_column = "95% CI for difference (pp)"
+    elif metric == "battle_rating_delta":
+        outcome_column = "Median BR delta (normalized)"
+        difference_column = "Median BR-delta difference vs no boosters"
+        difference_ci_column = "95% CI for BR-delta difference"
+    else:
+        outcome_column = "Median outcome"
+        difference_column = "Median difference vs no boosters"
+        difference_ci_column = "95% CI for difference"
     table = summary[
         [
             "Cohort",
@@ -1091,7 +1205,9 @@ def analyze_booster_activation_cohorts(
 
 def create_booster_activation_cohort_figure(
     player_performance_df: pd.DataFrame,
-    metric: Literal["score", "kd_ratio", "rolling_win_rate"],
+    metric: Literal[
+        "score", "kd_ratio", "rolling_win_rate", "battle_rating_delta"
+    ],
     player_name: Optional[str] = None,
     match_history_df: Optional[pd.DataFrame] = None,
     country_filters: Optional[list[Country]] = None,
@@ -1121,16 +1237,27 @@ def create_booster_activation_cohort_figure(
         return None
 
     is_win_rate = metric == "rolling_win_rate"
+    is_br_delta = metric == "battle_rating_delta"
     metric_name = {
         "score": "Score",
         "kd_ratio": "K/D",
         "rolling_win_rate": "Win rate",
+        "battle_rating_delta": "BR delta (normalized)",
     }[metric]
+    if is_br_delta and not player_name:
+        player_name = _default_br_delta_player_name(graph_df)
     labels = [
         f"{cohort} (n={matches})"
         for cohort, matches in zip(summary["Cohort"], summary["Matches"])
     ]
     figure = go.Figure()
+    if is_br_delta:
+        figure.add_hline(
+            y=0,
+            line_color="lightgray",
+            line_width=1,
+            layer="below",
+        )
     no_booster_summary = summary.loc[summary["Cohort"].eq("No boosters")]
     if not no_booster_summary.empty:
         figure.add_hline(
@@ -1262,8 +1389,14 @@ def create_booster_activation_cohort_figure(
         xref="paper",
         yref="paper",
         text=(
-            "Higher values are better; cohorts are mutually exclusive and unadjusted. "
-            "Dotted line shows the no-booster mean when n >= 5."
+            "BR delta is matchmaker position (more positive = more downtier); "
+            "cohorts are mutually exclusive and unadjusted. Dotted line shows "
+            "the no-booster mean when n >= 5."
+            if is_br_delta
+            else (
+                "Higher values are better; cohorts are mutually exclusive and "
+                "unadjusted. Dotted line shows the no-booster mean when n >= 5."
+            )
         ),
         showarrow=False,
         font=dict(size=10),
@@ -1287,6 +1420,11 @@ def _fit_adjusted_booster_model(
     model_df = graph_df.copy()
     numeric_controls = []
     for column in ("player.battle_rating", "player.battle_rating_delta"):
+        if (
+            column == "player.battle_rating_delta"
+            and graph_df.attrs.get("booster_metric") == "battle_rating_delta"
+        ):
+            continue
         if column in model_df.columns:
             model_df[column] = pd.to_numeric(model_df[column], errors="coerce")
             if model_df[column].nunique(dropna=True) > 1:
@@ -1432,7 +1570,9 @@ def _fit_adjusted_booster_model(
 
 def _analyze_booster_dose_response(
     player_performance_df: pd.DataFrame,
-    metric: Literal["score", "kd_ratio", "rolling_win_rate"],
+    metric: Literal[
+        "score", "kd_ratio", "rolling_win_rate", "battle_rating_delta"
+    ],
     match_history_df: Optional[pd.DataFrame] = None,
     *,
     booster_service: BoosterService,
@@ -1455,17 +1595,18 @@ def _analyze_booster_dose_response(
     estimates, model_counts, model_notes, unestimable_doses = (
         _fit_adjusted_booster_model(graph_df)
     )
-    effect_column = (
-        "Adjusted win-rate difference (pp)"
-        if metric == "rolling_win_rate"
-        else "Adjusted difference vs 0%"
-    )
-    effect_ci_column = (
-        "Adjusted 95% CI (pp)"
-        if metric == "rolling_win_rate"
-        else "Adjusted 95% CI"
-    )
-    outcome_column = "Win rate" if metric == "rolling_win_rate" else "Median outcome"
+    if metric == "rolling_win_rate":
+        effect_column = "Adjusted win-rate difference (pp)"
+        effect_ci_column = "Adjusted 95% CI (pp)"
+        outcome_column = "Win rate"
+    elif metric == "battle_rating_delta":
+        effect_column = "Adjusted BR-delta difference vs 0%"
+        effect_ci_column = "Adjusted 95% CI for BR-delta difference"
+        outcome_column = "Median BR delta (normalized)"
+    else:
+        effect_column = "Adjusted difference vs 0%"
+        effect_ci_column = "Adjusted 95% CI"
+        outcome_column = "Median outcome"
     table_columns = [
         "Booster",
         "Booster %",
