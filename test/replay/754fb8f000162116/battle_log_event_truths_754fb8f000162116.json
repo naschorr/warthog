@@ -1,0 +1,1503 @@
+{
+  "events": [
+    {
+      "source_line": "1:42 R1zzlyD1zzly (T-34-85) destroyed sisyphus2 (T-34-57)",
+      "killer_username": "R1zzlyD1zzly",
+      "victim_username": "sisyphus2",
+      "killer_vehicle": "cn_t_34_85_tpo_50",
+      "victim_vehicle": "ussr_t_34_1941_57",
+      "time_seconds": 102
+    },
+    {
+      "source_line": "1:45 ANODEPAVO6950 (Panther D) destroyed NoAir- A_#52 (PT-76B)",
+      "killer_username": "ANODEPAVO6950",
+      "victim_username": "A_#52",
+      "killer_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "victim_vehicle": "ussr_pt_76b",
+      "time_seconds": 105
+    },
+    {
+      "source_line": "1:47 mygo第一鼓手椎名立希 (M18) destroyed Crazyman7777 (OPT-76)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "Crazyman7777",
+      "killer_vehicle": "us_m18_hellcat",
+      "victim_vehicle": "sw_pt_76b",
+      "time_seconds": 107
+    },
+    {
+      "source_line": "1:47 albiekresna (Panther D) destroyed Re 木星延迟高 (T-34-85)",
+      "killer_username": "albiekresna",
+      "victim_username": "Re 木星延迟高",
+      "killer_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "victim_vehicle": "ussr_t_34_85_zis_53",
+      "time_seconds": 107
+    },
+    {
+      "source_line": "1:50 伊里奇永远年轻 (Tigris) destroyed андре2405 (T-34-85)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "андре2405",
+      "killer_vehicle": "it_pzkpfw_VI_ausf_e_tiger",
+      "victim_vehicle": "cn_t_34_85_tpo_50",
+      "time_seconds": 110
+    },
+    {
+      "source_line": "1:52 kaz535 (ISU-122) destroyed CarolRexman#1 (VK 3002 (M))",
+      "killer_username": "kaz535",
+      "victim_username": "CarolRexman#1",
+      "killer_vehicle": "ussr_isu_122",
+      "victim_vehicle": "germ_vk_3002m",
+      "time_seconds": 112
+    },
+    {
+      "source_line": "1:55 R1zzlyD1zzly (T-34-85) destroyed kaz535 (ISU-122)",
+      "killer_username": "R1zzlyD1zzly",
+      "victim_username": "kaz535",
+      "killer_vehicle": "cn_t_34_85_tpo_50",
+      "victim_vehicle": "ussr_isu_122",
+      "time_seconds": 115
+    },
+    {
+      "source_line": "2:05 R1zzlyD1zzly (T-34-85) destroyed TitanAT-AT (T-34-85 (STP))",
+      "killer_username": "R1zzlyD1zzly",
+      "victim_username": "TitanAT-AT",
+      "killer_vehicle": "cn_t_34_85_tpo_50",
+      "victim_vehicle": "ussr_t_34_85_stp_s53",
+      "time_seconds": 125
+    },
+    {
+      "source_line": "2:16 超级大电池 (M4A3E2) destroyed langit_mars27 (Object 211)",
+      "killer_username": "超级大电池",
+      "victim_username": "langit_mars27",
+      "killer_vehicle": "us_m4a3e2_sherman_jumbo",
+      "victim_vehicle": "cn_object_211",
+      "time_seconds": 136
+    },
+    {
+      "source_line": "2:22 starshot107 (TOG II) destroyed R1zzlyD1zzly (T-34-85)",
+      "killer_username": "starshot107",
+      "victim_username": "R1zzlyD1zzly",
+      "killer_vehicle": "uk_tog_2",
+      "victim_vehicle": "cn_t_34_85_tpo_50",
+      "time_seconds": 142
+    },
+    {
+      "source_line": "2:25 mygo第一鼓手椎名立希 (M18) destroyed CarolRexman#1 (Pz.IV H)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "CarolRexman#1",
+      "killer_vehicle": "us_m18_hellcat",
+      "victim_vehicle": "germ_pzkpfw_IV_ausf_H",
+      "time_seconds": 145
+    },
+    {
+      "source_line": "2:29 javieraranguren4 (Tiger H1) destroyed cj00907 (M6A1)",
+      "killer_username": "javieraranguren4",
+      "victim_username": "cj00907",
+      "killer_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "victim_vehicle": "us_m6a1",
+      "time_seconds": 149
+    },
+    {
+      "source_line": "2:35 rocketboy2014200 (T1E1 (90)) destroyed Shadow#1369 (T-34-85)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "Shadow#1369",
+      "killer_vehicle": "us_t1e1_90",
+      "victim_vehicle": "cn_t_34_85_tpo_50",
+      "time_seconds": 155
+    },
+    {
+      "source_line": "2:39 mygo第一鼓手椎名立希 (M18) destroyed langit_mars27 (M36)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "langit_mars27",
+      "killer_vehicle": "us_m18_hellcat",
+      "victim_vehicle": "cn_m36",
+      "time_seconds": 159
+    },
+    {
+      "source_line": "2:42 Darkyinyang42 (Jagdpanther G1) destroyed 超级大电池 (M4A3E2)",
+      "killer_username": "Darkyinyang42",
+      "victim_username": "超级大电池",
+      "killer_vehicle": "germ_panzerjager_panther",
+      "victim_vehicle": "us_m4a3e2_sherman_jumbo",
+      "time_seconds": 162
+    },
+    {
+      "source_line": "2:42 albiekresna (Panther D) destroyed Re 木星延迟高 (T-34-85)",
+      "killer_username": "albiekresna",
+      "victim_username": "Re 木星延迟高",
+      "killer_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "victim_vehicle": "ussr_t_34_85_zis_53",
+      "time_seconds": 162
+    },
+    {
+      "source_line": "2:43 Shlimmi (M4A2) destroyed Ranol (E.B.R. (1951))",
+      "killer_username": "Shlimmi",
+      "victim_username": "Ranol",
+      "killer_vehicle": "us_m4a2_76w_sherman",
+      "victim_vehicle": "fr_panhard_ebr_1951",
+      "time_seconds": 163
+    },
+    {
+      "source_line": "2:50 javieraranguren4 (Tiger H1) destroyed Arbiter15488 (M44)",
+      "killer_username": "javieraranguren4",
+      "victim_username": "Arbiter15488",
+      "killer_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "victim_vehicle": "us_m44",
+      "time_seconds": 170
+    },
+    {
+      "source_line": "2:56 mygo第一鼓手椎名立希 (M18) destroyed CarolRexman#1 (Ostwind)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "CarolRexman#1",
+      "killer_vehicle": "us_m18_hellcat",
+      "victim_vehicle": "germ_flakpanzer_IV_Ostwind",
+      "time_seconds": 176
+    },
+    {
+      "source_line": "3:02 starshot107 (TOG II) destroyed FabulousRalphy (OT-34-85)",
+      "killer_username": "starshot107",
+      "victim_username": "FabulousRalphy",
+      "killer_vehicle": "uk_tog_2",
+      "victim_vehicle": "sw_t_34_85_zis_53",
+      "time_seconds": 182
+    },
+    {
+      "source_line": "3:10 mygo第一鼓手椎名立希 (M18) destroyed langit_mars27 (Object 211)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "langit_mars27",
+      "killer_vehicle": "us_m18_hellcat",
+      "victim_vehicle": "cn_object_211",
+      "time_seconds": 190
+    },
+    {
+      "source_line": "3:32 NoAir- A_#52 (T-34-85 \"Partisan\") destroyed javieraranguren4 (Tiger H1)",
+      "killer_username": "A_#52",
+      "victim_username": "javieraranguren4",
+      "killer_vehicle": "ussr_t_34_85_zis_53_v80",
+      "victim_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "time_seconds": 212
+    },
+    {
+      "source_line": "3:35 伊里奇永远年轻 (Tigris) destroyed R1zzlyD1zzly (T-34-85)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "R1zzlyD1zzly",
+      "killer_vehicle": "it_pzkpfw_VI_ausf_e_tiger",
+      "victim_vehicle": "cn_t_34_85_tpo_50",
+      "time_seconds": 215
+    },
+    {
+      "source_line": "3:43 mygo第一鼓手椎名立希 (M18) destroyed Ranol (ARL-44)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "Ranol",
+      "killer_vehicle": "us_m18_hellcat",
+      "victim_vehicle": "fr_arl_44",
+      "time_seconds": 223
+    },
+    {
+      "source_line": "3:51 fjjrefk (Tiger H1) destroyed kaz535 (T-34-85)",
+      "killer_username": "fjjrefk",
+      "victim_username": "kaz535",
+      "killer_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "victim_vehicle": "ussr_t_34_85_d_5t",
+      "time_seconds": 231
+    },
+    {
+      "source_line": "3:53 golurkprime (T-34-85) destroyed sisyphus2 (ISU-122)",
+      "killer_username": "golurkprime",
+      "victim_username": "sisyphus2",
+      "killer_vehicle": "cn_t_34_85_tpo_50",
+      "victim_vehicle": "ussr_isu_122",
+      "time_seconds": 233
+    },
+    {
+      "source_line": "4:02 golurkprime (T-34-85) destroyed starshot107 (TOG II)",
+      "killer_username": "golurkprime",
+      "victim_username": "starshot107",
+      "killer_vehicle": "cn_t_34_85_tpo_50",
+      "victim_vehicle": "uk_tog_2",
+      "time_seconds": 242
+    },
+    {
+      "source_line": "4:04 NoAir- A_#52 (T-34-85 \"Partisan\") destroyed ANODEPAVO6950 (Panther D)",
+      "killer_username": "A_#52",
+      "victim_username": "ANODEPAVO6950",
+      "killer_vehicle": "ussr_t_34_85_zis_53_v80",
+      "victim_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "time_seconds": 244
+    },
+    {
+      "source_line": "4:06 伊里奇永远年轻 (Tigris) destroyed Darkyinyang42 (Jagdpanther G1)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "Darkyinyang42",
+      "killer_vehicle": "it_pzkpfw_VI_ausf_e_tiger",
+      "victim_vehicle": "germ_panzerjager_panther",
+      "time_seconds": 246
+    },
+    {
+      "source_line": "4:12 langit_mars27 (Phòng không T-34) destroyed mygo第一鼓手椎名立希 (M18)",
+      "killer_username": "langit_mars27",
+      "victim_username": "mygo第一鼓手椎名立希",
+      "killer_vehicle": "cn_type_65_aa",
+      "victim_vehicle": "us_m18_hellcat",
+      "time_seconds": 252
+    },
+    {
+      "source_line": "4:12 golurkprime (T-34-85) destroyed BritishSuffer (Churchill VII)",
+      "killer_username": "golurkprime",
+      "victim_username": "BritishSuffer",
+      "killer_vehicle": "cn_t_34_85_tpo_50",
+      "victim_vehicle": "uk_a_22f_mk_7_churchill_1944",
+      "time_seconds": 252
+    },
+    {
+      "source_line": "4:13 FabulousRalphy (A21A-3) destroyed TitanAT-AT (IS-2)",
+      "killer_username": "FabulousRalphy",
+      "victim_username": "TitanAT-AT",
+      "killer_vehicle": "saab_a21a_3",
+      "victim_vehicle": "ussr_is_2_1943",
+      "time_seconds": 253
+    },
+    {
+      "source_line": "4:22 NoAir- A_#52 (T-34-85 \"Partisan\") destroyed 张雪峰老帅 (Tiger West)",
+      "killer_username": "A_#52",
+      "victim_username": "张雪峰老帅",
+      "killer_vehicle": "ussr_t_34_85_zis_53_v80",
+      "victim_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger_west",
+      "time_seconds": 262
+    },
+    {
+      "source_line": "4:35 ladddbb (Tiger H1) destroyed Shlimmi (M4A2)",
+      "killer_username": "ladddbb",
+      "victim_username": "Shlimmi",
+      "killer_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "victim_vehicle": "us_m4a2_76w_sherman",
+      "time_seconds": 275
+    },
+    {
+      "source_line": "4:37 NoAir- A_#52 (T-34-85 \"Partisan\") destroyed albiekresna (Panther D)",
+      "killer_username": "A_#52",
+      "victim_username": "albiekresna",
+      "killer_vehicle": "ussr_t_34_85_zis_53_v80",
+      "victim_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "time_seconds": 277
+    },
+    {
+      "source_line": "4:48 NoAir- A_#52 (T-34-85 \"Partisan\") destroyed golurkprime (T-34-85)",
+      "killer_username": "A_#52",
+      "victim_username": "golurkprime",
+      "killer_vehicle": "ussr_t_34_85_zis_53_v80",
+      "victim_vehicle": "cn_t_34_85_tpo_50",
+      "time_seconds": 288
+    },
+    {
+      "source_line": "4:53 ladddbb (Tiger H1) destroyed 超级大电池 (T1E1 (90))",
+      "killer_username": "ladddbb",
+      "victim_username": "超级大电池",
+      "killer_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "victim_vehicle": "us_t1e1_90",
+      "time_seconds": 293
+    },
+    {
+      "source_line": "4:57 rocketboy2014200 (T1E1 (90)) destroyed fjjrefk (Tiger H1)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "fjjrefk",
+      "killer_vehicle": "us_t1e1_90",
+      "victim_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "time_seconds": 297
+    },
+    {
+      "source_line": "5:01 Shadow#1369 (T-34-85) destroyed NoAir- A_#52 (T-34-85 \"Partisan\")",
+      "killer_username": "Shadow#1369",
+      "victim_username": "A_#52",
+      "killer_vehicle": "cn_t_34_85_tpo_50",
+      "victim_vehicle": "ussr_t_34_85_zis_53_v80",
+      "time_seconds": 301
+    },
+    {
+      "source_line": "5:03 ladddbb (Tiger H1) destroyed sisyphus2 (ISU-122)",
+      "killer_username": "ladddbb",
+      "victim_username": "sisyphus2",
+      "killer_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "victim_vehicle": "ussr_isu_122",
+      "time_seconds": 303
+    },
+    {
+      "source_line": "5:06 kaz535 (KV-85) destroyed ladddbb (Tiger H1)",
+      "killer_username": "kaz535",
+      "victim_username": "ladddbb",
+      "killer_vehicle": "ussr_kv_85",
+      "victim_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "time_seconds": 306
+    },
+    {
+      "source_line": "5:27 javieraranguren4 (Tiger H1) destroyed Arbiter15488 (M4A3E2)",
+      "killer_username": "javieraranguren4",
+      "victim_username": "Arbiter15488",
+      "killer_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "victim_vehicle": "us_m4a3e2_sherman_jumbo",
+      "time_seconds": 327
+    },
+    {
+      "source_line": "5:42 starshot107 (Lancaster) destroyed fjjrefk (Tiger E)",
+      "killer_username": "starshot107",
+      "victim_username": "fjjrefk",
+      "killer_vehicle": "lancaster_mk3",
+      "victim_vehicle": "germ_pzkpfw_VI_ausf_e_tiger",
+      "time_seconds": 342
+    },
+    {
+      "source_line": "5:44 Shadow#1369 (T-34-85) destroyed 超级大电池 (ASU-57)",
+      "killer_username": "Shadow#1369",
+      "victim_username": "超级大电池",
+      "killer_vehicle": "cn_t_34_85_tpo_50",
+      "victim_vehicle": "ussr_asu_57",
+      "time_seconds": 344
+    },
+    {
+      "source_line": "5:52 伊里奇永远年轻 (M36) destroyed langit_mars27 (Phòng không T-34)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "langit_mars27",
+      "killer_vehicle": "jp_m36b2_jgsdf",
+      "victim_vehicle": "cn_type_65_aa",
+      "time_seconds": 352
+    },
+    {
+      "source_line": "5:53 rocketboy2014200 (T1E1 (90)) destroyed Shadow#1369 (T-34-85)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "Shadow#1369",
+      "killer_vehicle": "us_t1e1_90",
+      "victim_vehicle": "cn_t_34_85_tpo_50",
+      "time_seconds": 353
+    },
+    {
+      "source_line": "6:07 mygo第一鼓手椎名立希 (AM-1) destroyed albiekresna (VK 3002 (M))",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "albiekresna",
+      "killer_vehicle": "am_1_mauler",
+      "victim_vehicle": "germ_vk_3002m",
+      "time_seconds": 367
+    },
+    {
+      "source_line": "6:08 TitanAT-AT (M53/59) shot down FabulousRalphy (A21A-3)",
+      "killer_username": "TitanAT-AT",
+      "victim_username": "FabulousRalphy",
+      "killer_vehicle": "ussr_m53_59",
+      "victim_vehicle": "saab_a21a_3",
+      "time_seconds": 368
+    },
+    {
+      "source_line": "6:24 rocketboy2014200 (T1E1 (90)) destroyed golurkprime (T-34-85)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "golurkprime",
+      "killer_vehicle": "us_t1e1_90",
+      "victim_vehicle": "cn_t_34_85_tpo_50",
+      "time_seconds": 384
+    },
+    {
+      "source_line": "6:29 Ranol (TPK 6.41) shot down mygo第一鼓手椎名立希 (AM-1)",
+      "killer_username": "Ranol",
+      "victim_username": "mygo第一鼓手椎名立希",
+      "killer_vehicle": "fr_tpk_641_vpc",
+      "victim_vehicle": "am_1_mauler",
+      "time_seconds": 389
+    },
+    {
+      "source_line": "6:30 mygo第一鼓手椎名立希 (AM-1) destroyed CarolRexman#1 (Ostwind)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "CarolRexman#1",
+      "killer_vehicle": "am_1_mauler",
+      "victim_vehicle": "germ_flakpanzer_IV_Ostwind",
+      "time_seconds": 390
+    },
+    {
+      "source_line": "6:49 NoAir- A_#52 (Tu-2S) destroyed Ranol (TPK 6.41)",
+      "killer_username": "A_#52",
+      "victim_username": "Ranol",
+      "killer_vehicle": "tu-2_postwar",
+      "victim_vehicle": "fr_tpk_641_vpc",
+      "time_seconds": 409
+    },
+    {
+      "source_line": "6:54 伊里奇永远年轻 (Tigris) destroyed ladddbb (Tiger H1)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "ladddbb",
+      "killer_vehicle": "it_pzkpfw_VI_ausf_e_tiger",
+      "victim_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "time_seconds": 414
+    },
+    {
+      "source_line": "7:10 张雪峰老帅 (Panther D) destroyed cj00907 (M4A1)",
+      "killer_username": "张雪峰老帅",
+      "victim_username": "cj00907",
+      "killer_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "victim_vehicle": "us_m4a1_1942_sherman",
+      "time_seconds": 430
+    },
+    {
+      "source_line": "7:15 rocketboy2014200 (T1E1 (90)) destroyed ANODEPAVO6950 (Tiger E)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "ANODEPAVO6950",
+      "killer_vehicle": "us_t1e1_90",
+      "victim_vehicle": "germ_pzkpfw_VI_ausf_e_tiger",
+      "time_seconds": 435
+    },
+    {
+      "source_line": "7:16 伊里奇永远年轻 (Tigris) destroyed FabulousRalphy (Charioteer Mk VII)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "FabulousRalphy",
+      "killer_vehicle": "it_pzkpfw_VI_ausf_e_tiger",
+      "victim_vehicle": "sw_charioteer_mk_7",
+      "time_seconds": 436
+    },
+    {
+      "source_line": "7:17 Darkyinyang42 (Jagdpanther G1) destroyed kaz535 (KV-85)",
+      "killer_username": "Darkyinyang42",
+      "victim_username": "kaz535",
+      "killer_vehicle": "germ_panzerjager_panther",
+      "victim_vehicle": "ussr_kv_85",
+      "time_seconds": 437
+    },
+    {
+      "source_line": "7:20 Crazyman7777 (Strv m/42 DT) destroyed Shlimmi (M36B2)",
+      "killer_username": "Crazyman7777",
+      "victim_username": "Shlimmi",
+      "killer_vehicle": "sw_strv_m42_delat_torn",
+      "victim_vehicle": "us_m36b2",
+      "time_seconds": 440
+    },
+    {
+      "source_line": "7:25 javieraranguren4 (Tiger H1) destroyed BritishSuffer (Sherman VC)",
+      "killer_username": "javieraranguren4",
+      "victim_username": "BritishSuffer",
+      "killer_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "victim_vehicle": "it_sherman_vc_firefly",
+      "time_seconds": 445
+    },
+    {
+      "source_line": "7:40 mygo第一鼓手椎名立希 (Fw 190 A) shot down albiekresna (Fw 190 F)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "albiekresna",
+      "killer_vehicle": "fw-190a-8_usa",
+      "victim_vehicle": "fw-190f-8",
+      "time_seconds": 460
+    },
+    {
+      "source_line": "7:54 javieraranguren4 (Tiger H1) destroyed rocketboy2014200 (T1E1 (90))",
+      "killer_username": "javieraranguren4",
+      "victim_username": "rocketboy2014200",
+      "killer_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "victim_vehicle": "us_t1e1_90",
+      "time_seconds": 474
+    },
+    {
+      "source_line": "7:56 ladddbb (Pz.IV/70) destroyed 伊里奇永远年轻 (Tigris)",
+      "killer_username": "ladddbb",
+      "victim_username": "伊里奇永远年轻",
+      "killer_vehicle": "germ_pz_IV_L70",
+      "victim_vehicle": "it_pzkpfw_VI_ausf_e_tiger",
+      "time_seconds": 476
+    },
+    {
+      "source_line": "7:58 Ranol (AMX-13 DCA 40) shot down mygo第一鼓手椎名立希 (Fw 190 A)",
+      "killer_username": "Ranol",
+      "victim_username": "mygo第一鼓手椎名立希",
+      "killer_vehicle": "fr_amx_13_dca_40",
+      "victim_vehicle": "fw-190a-8_usa",
+      "time_seconds": 478
+    },
+    {
+      "source_line": "7:58 伊里奇永远年轻 (M36) destroyed golurkprime (SU-76M)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "golurkprime",
+      "killer_vehicle": "jp_m36b2_jgsdf",
+      "victim_vehicle": "cn_su_76m_1943",
+      "time_seconds": 478
+    },
+    {
+      "source_line": "8:09 langit_mars27 (P-47D) destroyed darkswat (T77E1)",
+      "killer_username": "langit_mars27",
+      "victim_username": "darkswat",
+      "killer_vehicle": "p-47d_23_ra_china_rocaf",
+      "victim_vehicle": "us_t77e1",
+      "time_seconds": 489
+    },
+    {
+      "source_line": "8:13 FabulousRalphy (OPT-76) destroyed 超级大电池 (M36)",
+      "killer_username": "FabulousRalphy",
+      "victim_username": "超级大电池",
+      "killer_vehicle": "sw_pt_76b",
+      "victim_vehicle": "us_m36",
+      "time_seconds": 493
+    },
+    {
+      "source_line": "8:16 TitanAT-AT (M53/59) destroyed FabulousRalphy (OPT-76)",
+      "killer_username": "TitanAT-AT",
+      "victim_username": "FabulousRalphy",
+      "killer_vehicle": "ussr_m53_59",
+      "victim_vehicle": "sw_pt_76b",
+      "time_seconds": 496
+    },
+    {
+      "source_line": "8:20 Ranol (AMX-13 DCA 40) destroyed TitanAT-AT (M53/59)",
+      "killer_username": "Ranol",
+      "victim_username": "TitanAT-AT",
+      "killer_vehicle": "fr_amx_13_dca_40",
+      "victim_vehicle": "ussr_m53_59",
+      "time_seconds": 500
+    },
+    {
+      "source_line": "8:28 BritishSuffer (Wyvern) destroyed Darkyinyang42 (Jagdpanther G1)",
+      "killer_username": "BritishSuffer",
+      "victim_username": "Darkyinyang42",
+      "killer_vehicle": "wyvern_s4",
+      "victim_vehicle": "germ_panzerjager_panther",
+      "time_seconds": 508
+    },
+    {
+      "source_line": "8:31 Ranol (AMX-13 DCA 40) shot down BritishSuffer (Wyvern)",
+      "killer_username": "Ranol",
+      "victim_username": "BritishSuffer",
+      "killer_vehicle": "fr_amx_13_dca_40",
+      "victim_vehicle": "wyvern_s4",
+      "time_seconds": 511
+    },
+    {
+      "source_line": "8:31 Crazyman7777 (Strv m/42 DT) destroyed 伊里奇永远年轻 (OM18)",
+      "killer_username": "Crazyman7777",
+      "victim_username": "伊里奇永远年轻",
+      "killer_vehicle": "sw_strv_m42_delat_torn",
+      "victim_vehicle": "it_m18_hellcat",
+      "time_seconds": 511
+    },
+    {
+      "source_line": "8:52 Ranol (AMX-13 DCA 40) shot down kaz535 (Yak-7)",
+      "killer_username": "Ranol",
+      "victim_username": "kaz535",
+      "killer_vehicle": "fr_amx_13_dca_40",
+      "victim_vehicle": "yak-7b",
+      "time_seconds": 532
+    },
+    {
+      "source_line": "8:53 mygo第一鼓手椎名立希 (M4A3) destroyed Crazyman7777 (Strv m/42 DT)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "Crazyman7777",
+      "killer_vehicle": "us_m4a3e8_76w_sherman",
+      "victim_vehicle": "sw_strv_m42_delat_torn",
+      "time_seconds": 533
+    },
+    {
+      "source_line": "9:04 fjjrefk (Tiger H1) destroyed Playerjp39n (T1E1 (90))",
+      "killer_username": "fjjrefk",
+      "victim_username": "Playerjp39n",
+      "killer_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "victim_vehicle": "us_t1e1_90",
+      "time_seconds": 544
+    },
+    {
+      "source_line": "9:18 张雪峰老帅 (Panther D) destroyed cj00907 (M24)",
+      "killer_username": "张雪峰老帅",
+      "victim_username": "cj00907",
+      "killer_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "victim_vehicle": "us_m24_chaffee",
+      "time_seconds": 558
+    },
+    {
+      "source_line": "9:34 伊里奇永远年轻 (Leopard 40/70) destroyed FabulousRalphy (U-SH 204 GK)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "FabulousRalphy",
+      "killer_vehicle": "it_leopard_bofors",
+      "victim_vehicle": "sw_landsverk_ush_204_gk",
+      "time_seconds": 574
+    },
+    {
+      "source_line": "9:38 ladddbb (Pz.IV/70) destroyed Shlimmi (M36)",
+      "killer_username": "ladddbb",
+      "victim_username": "Shlimmi",
+      "killer_vehicle": "germ_pz_IV_L70",
+      "victim_vehicle": "us_m36",
+      "time_seconds": 578
+    },
+    {
+      "source_line": "9:42 rocketboy2014200 (M4A3E2) destroyed javieraranguren4 (Tiger H1)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "javieraranguren4",
+      "killer_vehicle": "us_m4a3e2_sherman_jumbo",
+      "victim_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "time_seconds": 582
+    },
+    {
+      "source_line": "9:53 张雪峰老帅 (Panther D) destroyed Shlimmi (M42)",
+      "killer_username": "张雪峰老帅",
+      "victim_username": "Shlimmi",
+      "killer_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "victim_vehicle": "us_m42_duster",
+      "time_seconds": 593
+    },
+    {
+      "source_line": "10:28 TitanAT-AT (M53/59) destroyed Crazyman7777 (OPT-76)",
+      "killer_username": "TitanAT-AT",
+      "victim_username": "Crazyman7777",
+      "killer_vehicle": "ussr_m53_59",
+      "victim_vehicle": "sw_pt_76b",
+      "time_seconds": 628
+    },
+    {
+      "source_line": "10:30 mygo第一鼓手椎名立希 (M4A3) destroyed ANODEPAVO6950 (Panther D)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "ANODEPAVO6950",
+      "killer_vehicle": "us_m4a3e8_76w_sherman",
+      "victim_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "time_seconds": 630
+    },
+    {
+      "source_line": "10:31 伊里奇永远年轻 (Leopard 40/70) destroyed ladddbb (Pz.IV/70)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "ladddbb",
+      "killer_vehicle": "it_leopard_bofors",
+      "victim_vehicle": "germ_pz_IV_L70",
+      "time_seconds": 631
+    },
+    {
+      "source_line": "10:37 伊里奇永远年轻 (Leopard 40/70) destroyed Ranol (AMX-13 DCA 40)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "Ranol",
+      "killer_vehicle": "it_leopard_bofors",
+      "victim_vehicle": "fr_amx_13_dca_40",
+      "time_seconds": 637
+    },
+    {
+      "source_line": "10:48 伊里奇永远年轻 (Leopard 40/70) destroyed javieraranguren4 (Pz.IV H)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "javieraranguren4",
+      "killer_vehicle": "it_leopard_bofors",
+      "victim_vehicle": "germ_pzkpfw_IV_ausf_H",
+      "time_seconds": 648
+    },
+    {
+      "source_line": "10:59 rocketboy2014200 (M4A3E2) destroyed fjjrefk (Tiger H1)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "fjjrefk",
+      "killer_vehicle": "us_m4a3e2_sherman_jumbo",
+      "victim_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger",
+      "time_seconds": 659
+    },
+    {
+      "source_line": "11:17 mygo第一鼓手椎名立希 (M4A3) destroyed golurkprime (Chi-Ha)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "golurkprime",
+      "killer_vehicle": "us_m4a3e8_76w_sherman",
+      "victim_vehicle": "cn_type_97_chi_ha",
+      "time_seconds": 677
+    },
+    {
+      "source_line": "11:23 ANODEPAVO6950 (Ostwind) shot down NoAir- A_#52 (Tu-2S)",
+      "killer_username": "ANODEPAVO6950",
+      "victim_username": "A_#52",
+      "killer_vehicle": "germ_flakpanzer_IV_Ostwind",
+      "victim_vehicle": "tu-2_postwar",
+      "time_seconds": 683
+    },
+    {
+      "source_line": "11:34 javieraranguren4 (Pz.IV J) destroyed TitanAT-AT (M53/59)",
+      "killer_username": "javieraranguren4",
+      "victim_username": "TitanAT-AT",
+      "killer_vehicle": "germ_pzkpfw_IV_ausf_J",
+      "victim_vehicle": "ussr_m53_59",
+      "time_seconds": 694
+    },
+    {
+      "source_line": "11:41 mygo第一鼓手椎名立希 (M4A3) destroyed 张雪峰老帅 (Panther D)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "张雪峰老帅",
+      "killer_vehicle": "us_m4a3e8_76w_sherman",
+      "victim_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "time_seconds": 701
+    },
+    {
+      "source_line": "12:35 javieraranguren4 (Pz.IV J) destroyed mygo第一鼓手椎名立希 (M4A3)",
+      "killer_username": "javieraranguren4",
+      "victim_username": "mygo第一鼓手椎名立希",
+      "killer_vehicle": "germ_pzkpfw_IV_ausf_J",
+      "victim_vehicle": "us_m4a3e8_76w_sherman",
+      "time_seconds": 755
+    },
+    {
+      "source_line": "12:41 ladddbb (Panther D) destroyed rocketboy2014200 (M4A3E2)",
+      "killer_username": "ladddbb",
+      "victim_username": "rocketboy2014200",
+      "killer_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "victim_vehicle": "us_m4a3e2_sherman_jumbo",
+      "time_seconds": 761
+    },
+    {
+      "source_line": "12:42 伊里奇永远年轻 (Leopard 40/70) destroyed javieraranguren4 (Pz.IV J)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "javieraranguren4",
+      "killer_vehicle": "it_leopard_bofors",
+      "victim_vehicle": "germ_pzkpfw_IV_ausf_J",
+      "time_seconds": 762
+    },
+    {
+      "source_line": "13:26 ladddbb (Panther D) destroyed 伊里奇永远年轻 (Leopard 40/70)",
+      "killer_username": "ladddbb",
+      "victim_username": "伊里奇永远年轻",
+      "killer_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "victim_vehicle": "it_leopard_bofors",
+      "time_seconds": 806
+    },
+    {
+      "source_line": "13:40 ANODEPAVO6950 (Ostwind) shot down TitanAT-AT (IL-2)",
+      "killer_username": "ANODEPAVO6950",
+      "victim_username": "TitanAT-AT",
+      "killer_vehicle": "germ_flakpanzer_IV_Ostwind",
+      "victim_vehicle": "il_2_1941",
+      "time_seconds": 820
+    },
+    {
+      "source_line": "13:42 TitanAT-AT (IL-2) destroyed ANODEPAVO6950 (Ostwind)",
+      "killer_username": "TitanAT-AT",
+      "victim_username": "ANODEPAVO6950",
+      "killer_vehicle": "il_2_1941",
+      "victim_vehicle": "germ_flakpanzer_IV_Ostwind",
+      "time_seconds": 822
+    },
+    {
+      "source_line": "13:43 darkswat (T77E1) destroyed javieraranguren4 (Fw 190 D)",
+      "killer_username": "darkswat",
+      "victim_username": "javieraranguren4",
+      "killer_vehicle": "us_t77e1",
+      "victim_vehicle": "fw-190d-9",
+      "time_seconds": 823
+    },
+    {
+      "source_line": "14:01 mygo第一鼓手椎名立希 (F6F-5) destroyed albiekresna (Panther D)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "albiekresna",
+      "killer_vehicle": "f6f-5n",
+      "victim_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "time_seconds": 841
+    },
+    {
+      "source_line": "14:02 rocketboy2014200 (F4U-4) destroyed fjjrefk (Sd.Kfz.251/21)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "fjjrefk",
+      "killer_vehicle": "f4u-4",
+      "victim_vehicle": "germ_sdkfz_251_21",
+      "time_seconds": 842
+    },
+    {
+      "source_line": "14:21 mygo第一鼓手椎名立希 (F6F-5) destroyed Crazyman7777 (KV-1 (1942))",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "Crazyman7777",
+      "killer_vehicle": "f6f-5n",
+      "victim_vehicle": "sw_kv_1_1942_fin",
+      "time_seconds": 861
+    },
+    {
+      "source_line": "14:22 rocketboy2014200 (F4U-4) shot down javieraranguren4 (Fw 190 D)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "javieraranguren4",
+      "killer_vehicle": "f4u-4",
+      "victim_vehicle": "fw-190d-9",
+      "time_seconds": 862
+    },
+    {
+      "source_line": "14:40 rocketboy2014200 (F4U-4) shot down langit_mars27 (P-47D)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "langit_mars27",
+      "killer_vehicle": "f4u-4",
+      "victim_vehicle": "p-47d_23_ra_china_rocaf",
+      "time_seconds": 880
+    },
+    {
+      "source_line": "14:55 伊里奇永远年轻 (2S1) destroyed Ranol (OM36B2)",
+      "killer_username": "伊里奇永远年轻",
+      "victim_username": "Ranol",
+      "killer_vehicle": "it_2s1",
+      "victim_vehicle": "fr_m36b2_cefeo",
+      "time_seconds": 895
+    },
+    {
+      "source_line": "15:09 mygo第一鼓手椎名立希 (F6F-5) destroyed fjjrefk (Sd.Kfz.251/21)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "fjjrefk",
+      "killer_vehicle": "f6f-5n",
+      "victim_vehicle": "germ_sdkfz_251_21",
+      "time_seconds": 909
+    },
+    {
+      "source_line": "15:14 TitanAT-AT (PT-76B) destroyed ANODEPAVO6950 (8.8 cm FlaK 37 Sfl.)",
+      "killer_username": "TitanAT-AT",
+      "victim_username": "ANODEPAVO6950",
+      "killer_vehicle": "ussr_pt_76b",
+      "victim_vehicle": "germ_sdkfz_9_flak37",
+      "time_seconds": 914
+    },
+    {
+      "source_line": "15:16 starshot107 (Lancaster) destroyed 伊里奇永远年轻 (≤2S1)",
+      "killer_username": "starshot107",
+      "victim_username": "伊里奇永远年轻",
+      "killer_vehicle": "lancaster_mk3",
+      "victim_vehicle": "it_2s1",
+      "time_seconds": 916
+    },
+    {
+      "source_line": "15:37 mygo第一鼓手椎名立希 (F6F-5) destroyed Ranol (TPK 6.41)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "Ranol",
+      "killer_vehicle": "f6f-5n",
+      "victim_vehicle": "fr_tpk_641_vpc",
+      "time_seconds": 937
+    },
+    {
+      "source_line": "15:42 ANODEPAVO6950 (Ostwind) shot down mygo第一鼓手椎名立希 (F6F-5)",
+      "killer_username": "ANODEPAVO6950",
+      "victim_username": "mygo第一鼓手椎名立希",
+      "killer_vehicle": "germ_flakpanzer_IV_Ostwind",
+      "victim_vehicle": "f6f-5n",
+      "time_seconds": 942
+    },
+    {
+      "source_line": "16:01 javieraranguren4 (Pz.IV J) shot down rocketboy2014200 (F4U-4)",
+      "killer_username": "javieraranguren4",
+      "victim_username": "rocketboy2014200",
+      "killer_vehicle": "germ_pzkpfw_IV_ausf_J",
+      "victim_vehicle": "f4u-4",
+      "time_seconds": 961
+    },
+    {
+      "source_line": "16:01 rocketboy2014200 (F4U-4) destroyed 张雪峰老帅 (Tiger Ost)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "张雪峰老帅",
+      "killer_vehicle": "f4u-4",
+      "victim_vehicle": "germ_pzkpfw_VI_ausf_h1_tiger_east",
+      "time_seconds": 961
+    },
+    {
+      "source_line": "16:29 Ranol (M4A1 (FL10)) destroyed TitanAT-AT (PT-76B)",
+      "killer_username": "Ranol",
+      "victim_username": "TitanAT-AT",
+      "killer_vehicle": "fr_m4a1_sherman_fl_10",
+      "victim_vehicle": "ussr_pt_76b",
+      "time_seconds": 989
+    },
+    {
+      "source_line": "16:54 ladddbb (Panther D) destroyed 伊里奇永远年轻 (OM18)",
+      "killer_username": "ladddbb",
+      "victim_username": "伊里奇永远年轻",
+      "killer_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "victim_vehicle": "it_m18_hellcat",
+      "time_seconds": 1014
+    },
+    {
+      "source_line": "16:55 mygo第一鼓手椎名立希 (M4/T26) destroyed Crazyman7777 (Pvkv m/43 (1963))",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "Crazyman7777",
+      "killer_vehicle": "us_m4_t26",
+      "victim_vehicle": "sw_pvkv_m43_1963",
+      "time_seconds": 1015
+    },
+    {
+      "source_line": "17:08 ladddbb (Panther D) destroyed rocketboy2014200 (M4A1)",
+      "killer_username": "ladddbb",
+      "victim_username": "rocketboy2014200",
+      "killer_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "victim_vehicle": "us_m4a1_76w_sherman",
+      "time_seconds": 1028
+    },
+    {
+      "source_line": "17:31 Ranol (M4A1 (FL10)) destroyed mygo第一鼓手椎名立希 (M4/T26)",
+      "killer_username": "Ranol",
+      "victim_username": "mygo第一鼓手椎名立希",
+      "killer_vehicle": "fr_m4a1_sherman_fl_10",
+      "victim_vehicle": "us_m4_t26",
+      "time_seconds": 1051
+    },
+    {
+      "source_line": "17:40 langit_mars27 (T-34) destroyed 伊里奇永远年轻 (L3/33 CC)",
+      "killer_username": "langit_mars27",
+      "victim_username": "伊里奇永远年轻",
+      "killer_vehicle": "cn_t_34_1942",
+      "victim_vehicle": "it_l3_cc",
+      "time_seconds": 1060
+    },
+    {
+      "source_line": "17:56 rocketboy2014200 (T86) destroyed javieraranguren4 (Pz.IV J)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "javieraranguren4",
+      "killer_vehicle": "us_t86",
+      "victim_vehicle": "germ_pzkpfw_IV_ausf_J",
+      "time_seconds": 1076
+    },
+    {
+      "source_line": "18:15 mygo第一鼓手椎名立希 (M36B2) destroyed langit_mars27 (T-34)",
+      "killer_username": "mygo第一鼓手椎名立希",
+      "victim_username": "langit_mars27",
+      "killer_vehicle": "us_m36b2",
+      "victim_vehicle": "cn_t_34_1942",
+      "time_seconds": 1095
+    },
+    {
+      "source_line": "18:27 rocketboy2014200 (T86) destroyed ladddbb (Panther D)",
+      "killer_username": "rocketboy2014200",
+      "victim_username": "ladddbb",
+      "killer_vehicle": "us_t86",
+      "victim_vehicle": "germ_pzkpfw_V_ausf_d_panther",
+      "time_seconds": 1107
+    }
+  ],
+  "crashes": [
+    {
+      "source_line": "17:04 starshot107 (Lancaster) has crashed.",
+      "victim_username": "starshot107",
+      "victim_vehicle": "lancaster_mk3",
+      "time_seconds": 1024
+    }
+  ],
+  "awards": {
+    "sisyphus2": [
+      "fr_volunteer_cross_streak"
+    ],
+    "kaz535": [
+      "hidden_kill1_on_tank_destroyer",
+      "hidden_kill_streak",
+      "tank_help_with_repairing",
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_heavy_tank",
+      "hidden_base_capturer",
+      "fr_volunteer_cross_streak"
+    ],
+    "BritishSuffer": [
+      "fr_volunteer_cross_streak",
+      "fr_volunteer_cross_streak",
+      "hidden_assist_streak",
+      "tank_help_with_repairing",
+      "hidden_kill_streak",
+      "fr_volunteer_cross_streak"
+    ],
+    "R1zzlyD1zzly": [
+      "first_blood",
+      "global_base_defender",
+      "hidden_all_streak",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_allDef_streak_1_tank",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "global_shadow_assassin",
+      "hidden_kill3_on_tank",
+      "hidden_kill3_streak",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "hidden_win_streak"
+    ],
+    "golurkprime": [
+      "tank_die_hard",
+      "hidden_all_streak",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill3_on_tank",
+      "hidden_kill3_streak",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "hidden_win_streak"
+    ],
+    "андре2405": [
+      "hidden_win_streak"
+    ],
+    "FabulousRalphy": [
+      "fr_volunteer_cross_streak",
+      "squad_assist",
+      "squad_kill",
+      "hidden_squad_streaks_1_stage",
+      "hidden_squad_streaks_2_stage",
+      "hidden_allsquad_streak",
+      "hidden_base_capturer",
+      "hidden_kill1_on_fighter",
+      "hidden_kill_streak",
+      "fr_volunteer_cross_streak",
+      "fr_volunteer_cross_streak",
+      "hidden_assist_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_win_streak",
+      "squad_best"
+    ],
+    "mygo第一鼓手椎名立希": [
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill3_on_tank",
+      "hidden_kill3_streak",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "hidden_allMulty_streak",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "global_kills_without_death",
+      "marks_5_tanks",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "hidden_all_streak_tank",
+      "global_kills_without_death",
+      "global_shadow_assassin",
+      "tank_kill_without_fail",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "fr_volunteer_cross_streak",
+      "defender_ground",
+      "multi_kill_air",
+      "fr_volunteer_cross_streak",
+      "squad_kill",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak",
+      "hidden_kill1_on_fighter",
+      "hidden_marks_1_aircraft",
+      "defender_tank",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_allDef_streak_2_tank",
+      "squad_kill",
+      "hidden_squad_streaks_2_stage",
+      "marks_10_tanks",
+      "fr_volunteer_cross_streak",
+      "squad_assist",
+      "tank_kill_without_fail",
+      "defender_tank",
+      "global_shadow_assassin",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "defender_ground",
+      "hidden_kill3_on_fighter",
+      "multi_kill_air",
+      "squad_kill",
+      "hidden_squad_streaks_4_stage",
+      "global_shadow_assassin",
+      "global_shadow_assassin",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_kill1_on_tank_destroyer",
+      "fr_fighter_cross_streak",
+      "heroic_tankman",
+      "hidden_allHeroic_streak",
+      "hidden_allHeroic_streak_tank",
+      "hidden_allNearHeroic_streak",
+      "hidden_allNearHeroic_streak_tank",
+      "squad_best",
+      "trophy_near_punisher",
+      "hidden_allNearHeroic_streak_air"
+    ],
+    "ladddbb": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_heavy_tank",
+      "hidden_kill_streak",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "hidden_kill3_on_heavy_tank",
+      "hidden_kill3_streak",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "defender_tank",
+      "global_avenge_self",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_allDef_streak_2_tank",
+      "hidden_global_avenge_self_stage",
+      "hidden_kill1_on_tank_destroyer",
+      "tank_kill_without_fail",
+      "fr_volunteer_cross_streak",
+      "global_destroy_enemy_marked_by_ally",
+      "marks_5_tanks",
+      "hidden_all_streak_tank",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "hidden_kill1_on_tank",
+      "hidden_multitasker_tank_1_kill",
+      "defender_tank",
+      "global_avenge_friendly",
+      "global_avenge_self",
+      "defender_tank",
+      "hidden_kill3_on_tank",
+      "tank_kill_without_fail",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "hidden_win_streak"
+    ],
+    "Shlimmi": [
+      "tank_die_hard",
+      "hidden_all_streak",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "squad_kill",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak"
+    ],
+    "超级大电池": [
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_heavy_tank",
+      "hidden_kill_streak",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill1_on_tank_destroyer",
+      "tank_help_with_repairing",
+      "hidden_kill3_streak",
+      "squad_kill",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak",
+      "fr_volunteer_cross_streak",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "fr_volunteer_cross_streak",
+      "marks_landing_after_critical_hit",
+      "heroic_wingman",
+      "hidden_allHeroic_streak",
+      "hidden_allHeroic_streak_air",
+      "hidden_allHeroic_streak_tank",
+      "hidden_allNearHeroic_streak",
+      "hidden_allNearHeroic_streak_air",
+      "hidden_allNearHeroic_streak_tank"
+    ],
+    "伊里奇永远年轻": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_heavy_tank",
+      "hidden_kill_streak",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "defender_tank",
+      "hidden_kill3_on_heavy_tank",
+      "hidden_kill3_streak",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "squad_kill",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak",
+      "squad_kill",
+      "hidden_squad_streaks_2_stage",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "global_kills_without_death",
+      "marks_5_tanks",
+      "multi_kill_air",
+      "hidden_all_streak_tank",
+      "squad_kill",
+      "squad_kill",
+      "hidden_squad_streaks_4_stage",
+      "defender_tank",
+      "multi_kill_air",
+      "global_shadow_assassin",
+      "multi_kill_air",
+      "hidden_base_capturer",
+      "defender_tank",
+      "global_kills_without_death",
+      "global_shadow_assassin",
+      "marks_10_tanks",
+      "squad_kill",
+      "fr_volunteer_cross_streak",
+      "squad_assist",
+      "squad_kill",
+      "hidden_squad_streaks_6_stage",
+      "hidden_kill1_on_tank_destroyer",
+      "tank_kill_without_fail",
+      "squad_kill",
+      "squad_kill",
+      "squad_best"
+    ],
+    "langit_mars27": [
+      "defender_tank",
+      "global_avenge_self",
+      "hidden_allDef_streak_1_tank",
+      "hidden_global_avenge_self_stage",
+      "hidden_kill_streak",
+      "marks_killed_plane_10_ranks_higher",
+      "hidden_all_streak",
+      "fr_volunteer_cross_streak",
+      "hidden_kill1_on_fighter",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill3_streak",
+      "tank_die_hard",
+      "hidden_win_streak"
+    ],
+    "albiekresna": [
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "fr_volunteer_cross_streak",
+      "fr_volunteer_cross_streak",
+      "hidden_win_streak"
+    ],
+    "A_#52": [
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "defender_tank",
+      "global_avenge_self",
+      "hidden_allDef_streak_2_tank",
+      "hidden_global_avenge_self_stage",
+      "global_shadow_assassin",
+      "hidden_kill3_on_tank",
+      "hidden_kill3_streak",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "hidden_allMulty_streak",
+      "defender_tank",
+      "global_shadow_assassin",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "defender_tank",
+      "global_kills_without_death",
+      "global_shadow_assassin",
+      "marks_5_tanks",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "hidden_all_streak_tank",
+      "fr_volunteer_cross_streak",
+      "global_avenge_friendly"
+    ],
+    "ANODEPAVO6950": [
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "tank_help_with_repairing",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_marks_1_aircraft",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill3_streak",
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_win_streak",
+      "squad_best",
+      "hidden_allsquad_streak"
+    ],
+    "javieraranguren4": [
+      "hidden_kill1_on_heavy_tank",
+      "hidden_kill_streak",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill3_on_heavy_tank",
+      "hidden_kill3_streak",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "tank_help_with_repairing",
+      "defender_tank",
+      "marks_5_tanks",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "hidden_all_streak_tank",
+      "defender_tank",
+      "hidden_kill1_on_tank",
+      "marks_killed_plane_15_ranks_higher",
+      "defender_tank",
+      "global_avenge_friendly",
+      "marks_killed_plane_10_ranks_higher",
+      "hidden_kill3_on_tank",
+      "hidden_marks_1_aircraft",
+      "fr_volunteer_cross_streak",
+      "hidden_win_streak"
+    ],
+    "fjjrefk": [
+      "hidden_kill1_on_heavy_tank",
+      "hidden_kill_streak",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "hidden_win_streak"
+    ],
+    "CarolRexman#1": [
+      "hidden_win_streak"
+    ],
+    "cj00907": [
+      "fr_volunteer_cross_streak",
+      "squad_kill",
+      "hidden_squad_streaks_1_stage",
+      "hidden_allsquad_streak"
+    ],
+    "starshot107": [
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_heavy_tank",
+      "hidden_kill_streak",
+      "hidden_kill3_streak"
+    ],
+    "TitanAT-AT": [
+      "defender_tank",
+      "global_avenge_self",
+      "hidden_allDef_streak_1_tank",
+      "hidden_global_avenge_self_stage",
+      "hidden_kill_streak",
+      "hidden_marks_1_aircraft",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill3_streak",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "hidden_kill1_on_tank"
+    ],
+    "rocketboy2014200": [
+      "hidden_kill1_on_heavy_tank",
+      "hidden_kill_streak",
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill3_on_heavy_tank",
+      "hidden_kill3_streak",
+      "global_kills_without_death",
+      "marks_5_tanks",
+      "hidden_all_streak_tank",
+      "defender_tank",
+      "global_avenge_self",
+      "hidden_global_avenge_self_stage",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "fr_volunteer_cross_streak",
+      "hidden_kill1_on_fighter",
+      "hidden_marks_1_aircraft",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "defender_ground",
+      "global_shadow_assassin",
+      "hidden_kill3_on_fighter",
+      "multi_kill_air",
+      "hidden_kill1_on_tank",
+      "marks_10_tanks",
+      "defender_tank",
+      "global_avenge_self",
+      "multi_kill_air",
+      "tank_kill_without_fail",
+      "final_blow",
+      "hidden_all_streak_air"
+    ],
+    "Darkyinyang42": [
+      "defender_tank",
+      "global_destroy_enemy_marked_by_ally",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank_destroyer",
+      "hidden_kill_streak",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "hidden_base_capturer",
+      "hidden_win_streak"
+    ],
+    "Crazyman7777": [
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "marks_killed_plane_10_ranks_higher",
+      "hidden_all_streak",
+      "tank_marked_enemy_destroyed_by_ally",
+      "fr_volunteer_cross_streak",
+      "fr_volunteer_cross_streak",
+      "hidden_win_streak"
+    ],
+    "Arbiter15488": [
+      "tank_die_hard",
+      "hidden_all_streak"
+    ],
+    "Ranol": [
+      "fr_volunteer_cross_streak",
+      "defender_tank",
+      "global_avenge_self",
+      "hidden_allDef_streak_1_tank",
+      "hidden_global_avenge_self_stage",
+      "hidden_kill_streak",
+      "hidden_marks_1_aircraft",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "defender_tank",
+      "global_avenge_friendly",
+      "hidden_kill3_streak",
+      "marks_killed_plane_10_ranks_higher",
+      "multi_kill_air",
+      "hidden_allMulty_streak",
+      "defender_tank",
+      "global_avenge_friendly",
+      "global_shadow_assassin",
+      "multi_kill_air",
+      "defender_tank",
+      "multi_kill_air",
+      "not_on_my_watch",
+      "tank_help_with_repairing",
+      "hidden_base_capturer",
+      "defender_tank",
+      "hidden_kill1_on_tank",
+      "defender_tank",
+      "global_avenge_friendly",
+      "global_avenge_self",
+      "global_base_defender",
+      "hidden_david_2_kill",
+      "global_base_capturer",
+      "hidden_win_streak"
+    ],
+    "Re 木星延迟高": [
+      "fr_volunteer_cross_streak"
+    ],
+    "张雪峰老帅": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "tank_help_with_repairing",
+      "defender_tank",
+      "hidden_allDef_streak_2_tank",
+      "hidden_kill3_on_tank",
+      "hidden_kill3_streak",
+      "hidden_base_capturer",
+      "hidden_win_streak"
+    ],
+    "darkswat": [
+      "fr_volunteer_cross_streak",
+      "hidden_assist_streak"
+    ],
+    "Playerjp39n": [],
+    "Shadow#1369": [
+      "defender_tank",
+      "hidden_allDef_streak_1_tank",
+      "hidden_kill1_on_tank",
+      "hidden_kill_streak",
+      "tank_die_hard",
+      "hidden_all_streak",
+      "global_base_defender",
+      "hidden_win_streak"
+    ]
+  },
+  "exact_award_counts": []
+}
