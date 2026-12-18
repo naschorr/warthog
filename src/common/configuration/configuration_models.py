@@ -55,11 +55,46 @@ class VehicleServiceConfig(BaseModel):
         return v
 
 
+class MapServiceConfig(BaseModel):
+    """Configuration for loading versioned map metadata."""
+
+    model_config = ConfigDict(validate_default=True)
+
+    processed_map_data_directory_path: Path = Field(
+        default=get_root_directory() / "data" / "map_data" / "processed_map_data",
+        description="Path to processed versioned map metadata.",
+    )
+
+    @field_validator("processed_map_data_directory_path")
+    @classmethod
+    def ensure_processed_map_data_directory_exists(cls, value: Path) -> Path:
+        return Validators.create_directory_validator(value)
+
+    game_version_to_release_datetime_file_path: Path = Field(
+        default=get_root_directory()
+        / "data"
+        / "vehicle_data"
+        / "game_version_release_datetimes.json",
+        description="Path to the shared game-version release datetime map.",
+    )
+
+    @field_validator("game_version_to_release_datetime_file_path")
+    @classmethod
+    def ensure_release_datetime_file_exists(cls, value: Path) -> Path:
+        Validators.create_directory_validator(value.parent)
+        if not value.exists():
+            value.write_text("{}", encoding="utf-8")
+        return value
+
+
 class WarthogConfig(BaseModel):
     """Main configuration for Warthog."""
 
     logging_config: LoggingConfig = Field(default_factory=LoggingConfig)
     vehicle_service_config: VehicleServiceConfig = Field(default_factory=VehicleServiceConfig)
+    map_service_config: MapServiceConfig = Field(
+        default_factory=MapServiceConfig
+    )
     vehicle_data_grabber_config: WarthogVehicleDataGrabberConfig = Field(
         default_factory=WarthogVehicleDataGrabberConfig
     )
