@@ -11,6 +11,7 @@ from datetime import datetime
 from src.common.configuration import VehicleServiceConfig
 from src.common.enums import Country, VehicleType
 from src.common.models.vehicle_models import Vehicle
+from src.common.services.versioned_data_file_index import VersionedDataFileIndex
 
 
 class VehicleService:
@@ -29,10 +30,13 @@ class VehicleService:
 
         self._vehicle_data_directory_path = self._config.processed_vehicle_data_directory_path
         self._game_version_to_release_datetime_path = self._config.game_version_to_release_datetime_file_path
-
-        self._vehicle_data_paths = self._index_vehicle_data_files(
-            self._vehicle_data_directory_path, self._game_version_to_release_datetime_path
+        self._vehicle_data_index = VersionedDataFileIndex(
+            self._vehicle_data_directory_path,
+            self._game_version_to_release_datetime_path,
+            "processed_vehicle_data",
         )
+
+        self._vehicle_data_paths = self._vehicle_data_index.paths_by_datetime
         self._vehicle_data_datetimes = sorted(self._vehicle_data_paths, reverse=True)
         self._vehicle_data: dict[datetime, dict[str, Vehicle]] = {}
 
@@ -44,46 +48,11 @@ class VehicleService:
         """
         Index processed vehicle JSON files by their release datetime without loading their contents.
         """
-        # Validate paths
-        if not vehicle_data_directory_path.exists():
-            raise ValueError(f"Vehicle data directory not found at {vehicle_data_directory_path}")
-        if not game_version_to_release_datetime_path.exists():
-            raise ValueError(
-                f"Game version to release datetime file not found at {game_version_to_release_datetime_path}"
-            )
-
-        # Load game version to release datetime mapping
-        game_version_to_release_datetime: dict[str, datetime] = {}
-        with open(game_version_to_release_datetime_path, "r", encoding="utf-8") as file:
-            data = json.load(file)
-            for version, datetime_str in data.items():
-                try:
-                    game_version_to_release_datetime[version] = datetime.fromisoformat(datetime_str)
-                except ValueError as e:
-                    logger.error(
-                        f"Invalid datetime format for version {version} in {game_version_to_release_datetime_path}: {e}"
-                    )
-
-        # Build output map
-        datetime_to_vehicle_data_path: dict[datetime, Path] = {}
-
-        # Find all candidate processed vehicle data files
-        processed_vehicle_data_paths = list(vehicle_data_directory_path.glob("*.json"))
-        for vehicle_data_path in processed_vehicle_data_paths:
-            # Extract the game version from the file name
-            file_name = vehicle_data_path.stem
-            file_name_parts = file_name.split(".")
-            game_version = ".".join(file_name_parts[1:])
-
-            if game_version not in game_version_to_release_datetime:
-                logger.warning(
-                    f"Game version {game_version} from file {vehicle_data_path} not found in release datetime mapping; skipping"
-                )
-                continue
-
-            datetime_to_vehicle_data_path[game_version_to_release_datetime[game_version]] = vehicle_data_path
-
-        return datetime_to_vehicle_data_path
+        return VersionedDataFileIndex(
+            vehicle_data_directory_path,
+            game_version_to_release_datetime_path,
+            "processed_vehicle_data",
+        ).paths_by_datetime
 
     def _load_vehicle_data_bucket(self, vehicle_data_path: Path) -> dict[str, Vehicle]:
         with open(vehicle_data_path, "r", encoding="utf-8") as file:
@@ -112,8 +81,13 @@ class VehicleService:
             )
             return {}
 
+        selected_data_path = self._vehicle_data_index.get_file_path(search_datetime)
         best_datetime_bucket = next(
-            (bucket for bucket in self._vehicle_data_datetimes if search_datetime >= bucket),
+            (
+                bucket
+                for bucket, data_path in self._vehicle_data_paths.items()
+                if data_path == selected_data_path
+            ),
             self._vehicle_data_datetimes[0],
         )
         if best_datetime_bucket not in self._vehicle_data:
