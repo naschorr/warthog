@@ -3,6 +3,7 @@ from pydantic import Field, field_validator, field_serializer
 
 from .kills import Kills
 from .deaths import Deaths
+from .movement import PlayerMovement
 from src.common.enums import PlatformType, Country
 from src.common.models.serializable_model import SerializableModel
 
@@ -62,6 +63,7 @@ class Player(SerializableModel):
         default_factory=list,
         description="Award internal identifiers received by this player",
     )
+    movement: PlayerMovement = Field(default_factory=PlayerMovement)
 
     def model_post_init(self, __context) -> None:
         """Initialize lineup list if None."""

@@ -13,6 +13,9 @@ from src.replay_data_grabber.models import Replay, Player
 from src.replay_data_grabber.models.deaths import Deaths
 from src.replay_data_grabber.models.death_detail import DeathDetail
 from src.replay_data_grabber.models.kill_detail import KillDetail
+from src.replay_data_grabber.services.replay_movement_service import (
+    populate_player_movement,
+)
 from src.replay_data_grabber.services.replay_stream_decoder_service import (
     ReplayStreamDecoderService,
 )
@@ -334,6 +337,7 @@ class ReplayParserService:
             replay = self.parse_replay_data(data)
 
             replay.end_time = self._get_replay_end_time_from_filename(file_path)
+            populate_player_movement(file_path, replay)
             return replay
         except Exception as e:
             logger.error(f"Error parsing replay file {file_path}: {e}")
