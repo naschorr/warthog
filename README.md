@@ -49,7 +49,7 @@ Warthog has a few different options, and they can be easily run inside VSCode:
 - Pick the launch option that corresponds to what you'd like to do (more info below).
 - Click "Start Debugging" (F5)
 
-When running it for the first time, I'd recommend running the [`VehicleDataGrabber`](#vehicledatagrabber) launch option, then the [`ReplayDataGrabber - War Thunder`](#replaydatagrabber---war-thunder) launch option. This'll first populate the vehicle data prerequisites, then start converting your replay data into a more usable JSON replay.
+When running it for the first time, I'd recommend running the [`DataGrabber`](#datagrabber) launch option, then the [`ReplayDataGrabber - War Thunder`](#replaydatagrabber---war-thunder) launch option. This first populates the versioned vehicle and map metadata, then converts your replay data into a more usable JSON replay.
 
 ### Launch Options
 
@@ -59,8 +59,8 @@ Iterates over the War Thunder replay directory, translating them into JSON repla
 #### `ReplayDataGrabber - War Thunder - New Replays`
 Iterates over replays in the War Thunder replay directory that haven't already been processed, translating them into JSON replays for future usage. Make sure to set the War Thunder replay directory in the `src/config.json`!
 
-#### `VehicleDataGrabber`
-Retrieves datamined vehicle data (battle ratings, vehicle type, names, etc.) for all vehicles in War Thunder releases between now and your first JSON replay data. This vehicle data is then used to power the [analysis](https://github.com/naschorr/warthog/blob/main/src/replay_data_explorer/analysis.md).
+#### `DataGrabber`
+Retrieves versioned vehicle and map metadata from War Thunder Datamine for game releases represented by your replays. Complete cached Datamine inputs and tag-date indexes are reused; a sparse clone refreshes tag dates when needed or supplies missing/incomplete version inputs. Already-processed release versions are skipped. This data powers the [analysis](https://github.com/naschorr/warthog/blob/main/src/replay_data_explorer/analysis.md).
 
 ### Development Specific Launch Options
 

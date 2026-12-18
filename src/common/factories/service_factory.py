@@ -14,8 +14,9 @@ from src.common.utilities import get_root_directory
 
 if TYPE_CHECKING:
     from src.replay_data_grabber.configuration import WarthogReplayDataGrabberConfig
-    from src.vehicle_data_grabber.services.vehicle_data_orchestrator import VehicleDataOrchestrator
-    from src.vehicle_data_grabber.services.vehicle_data_processor import VehicleDataProcessor
+    from src.data_grabber.services.data_grabber_orchestrator import DataGrabberOrchestrator
+    from src.data_grabber.services.map_data_processor import MapDataProcessor
+    from src.data_grabber.services.vehicle_data_processor import VehicleDataProcessor
     from src.replay_data_grabber.services.replay_parser_service import ReplayParserService
     from src.replay_data_grabber.services.replay_manager_service import ReplayManagerService
     from src.replay_data_grabber.services.wt_ext_cli_client_service import WtExtCliClientService
@@ -47,9 +48,10 @@ class ServiceFactory:
         self._map_service: Optional[MapService] = None
         self._vehicle_service: Optional[VehicleService] = None
 
-        # Vehicle data grabber services
-        self._vehicle_data_orchestrator: Optional["VehicleDataOrchestrator"] = None
+        # Datamine data grabber services
+        self._data_grabber_orchestrator: Optional["DataGrabberOrchestrator"] = None
         self._vehicle_data_processor: Optional["VehicleDataProcessor"] = None
+        self._map_data_processor: Optional["MapDataProcessor"] = None
 
         # Replay data grabber services
         self._wt_ext_cli_service: Optional["WtExtCliClientService"] = None
@@ -83,22 +85,27 @@ class ServiceFactory:
             )
         return self._map_service
 
-    # Vehicle Data Grabber Services
+    # Datamine Data Grabber Services
 
-    def get_vehicle_data_orchestrator(self) -> "VehicleDataOrchestrator":
+    def get_data_grabber_orchestrator(self) -> "DataGrabberOrchestrator":
         """
-        Get or create a VehicleDataOrchestrator instance.
+        Get or create a DataGrabberOrchestrator instance.
         """
-        if self._vehicle_data_orchestrator is None:
+        if self._data_grabber_orchestrator is None:
             # Import here to avoid circular imports
-            from src.vehicle_data_grabber.services.vehicle_data_orchestrator import VehicleDataOrchestrator
+            from src.data_grabber.services.data_grabber_orchestrator import (
+                DataGrabberOrchestrator,
+            )
 
-            self._vehicle_data_orchestrator = VehicleDataOrchestrator(
-                self._config.vehicle_data_grabber_config.vehicle_data_orchestrator_config,
-                vehicle_data_processor=self.get_vehicle_data_processor(),
+            self._data_grabber_orchestrator = DataGrabberOrchestrator(
+                self._config.data_grabber_config.data_grabber_orchestrator_config,
+                data_processors=[
+                    self.get_vehicle_data_processor(),
+                    self.get_map_data_processor(),
+                ],
                 replay_manager_service=self.get_replay_manager_service(),
             )
-        return self._vehicle_data_orchestrator
+        return self._data_grabber_orchestrator
 
     def get_vehicle_data_processor(self) -> "VehicleDataProcessor":
         """
@@ -106,12 +113,24 @@ class ServiceFactory:
         """
         if self._vehicle_data_processor is None:
             # Import here to avoid circular imports
-            from src.vehicle_data_grabber.services.vehicle_data_processor import VehicleDataProcessor
+            from src.data_grabber.services.vehicle_data_processor import (
+                VehicleDataProcessor,
+            )
 
             self._vehicle_data_processor = VehicleDataProcessor(
-                self._config.vehicle_data_grabber_config.vehicle_data_processor_config
+                self._config.data_grabber_config.vehicle_data_processor_config
             )
         return self._vehicle_data_processor
+
+    def get_map_data_processor(self) -> "MapDataProcessor":
+        """Get or create a MapDataProcessor instance."""
+        if self._map_data_processor is None:
+            from src.data_grabber.services.map_data_processor import MapDataProcessor
+
+            self._map_data_processor = MapDataProcessor(
+                self._config.data_grabber_config.map_data_processor_config
+            )
+        return self._map_data_processor
 
     # Replay Data Grabber Services
 

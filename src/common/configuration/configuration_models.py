@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from src.common.utilities import get_root_directory
 from src.common.configuration.validators import Validators
 from src.replay_data_grabber.configuration import WarthogReplayDataGrabberConfig
-from src.vehicle_data_grabber.configuration import WarthogVehicleDataGrabberConfig
+from src.data_grabber.configuration import WarthogDataGrabberConfig
 from src.replay_data_explorer.configuration import WarthogReplayDataExplorerConfig
 
 
@@ -95,8 +95,8 @@ class WarthogConfig(BaseModel):
     map_service_config: MapServiceConfig = Field(
         default_factory=MapServiceConfig
     )
-    vehicle_data_grabber_config: WarthogVehicleDataGrabberConfig = Field(
-        default_factory=WarthogVehicleDataGrabberConfig
+    data_grabber_config: WarthogDataGrabberConfig = Field(
+        default_factory=WarthogDataGrabberConfig
     )
     replay_data_grabber_config: WarthogReplayDataGrabberConfig
     replay_data_explorer_config: WarthogReplayDataExplorerConfig = Field(

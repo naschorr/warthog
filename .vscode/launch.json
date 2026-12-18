@@ -37,10 +37,10 @@
             ]
         },
         {
-            "name": "VehicleDataGrabber",
+            "name": "DataGrabber",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/src/vehicle_data_grabber/warthog_vehicle_data_grabber.py",
+            "program": "${workspaceFolder}/src/data_grabber/warthog_data_grabber.py",
             "console": "integratedTerminal",
             "justMyCode": false,
             "python": "${workspaceFolder}/venv/Scripts/python.exe",
