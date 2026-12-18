@@ -54,13 +54,15 @@ Parses the compressed binary rec_data stream embedded in .wrpl files to extract:
   new vehicle life.  Used by Method 6b to derive the local player's
   respawn EIDs.
 
-### Physics event  (marker: 02 58 73 f0)
-  Per-entity physics state broadcast.  **Important**: the u16 at offset+4
-  is a sub-type header (commonly 5251), NOT an entity ID in the kill-event
-  sense.  Matches between this field and kill-event victim EIDs are purely
-  coincidental.  Real physics-tracked entities produce 100+ events per life;
-  false positives typically yield < 10.  A minimum threshold
-  (_MIN_PHYSICS_EVENTS = 15) filters noise in Methods 5 and 7.
+### Legacy physics event  (marker: 02 58 73 f0)
+  Per-entity physics state broadcast in the legacy event layout.  **Important**:
+  the u16 at offset+4 is a sub-type header (commonly 5251), NOT an entity ID
+  in the kill-event sense.  In the zstandard/extended-kill-header layout, the
+  same signature starts a ptype=4 F073 ground-sync batch and must not be read
+  as this legacy event.  The physics index excludes framed F073/F074 batches.
+  Real legacy physics-tracked entities produce 100+ events per life; false
+  positives typically yield < 10.  A minimum threshold (_MIN_PHYSICS_EVENTS=15)
+  filters noise in Methods 5 and 7.
 
 ## Death attribution strategy
 
@@ -153,7 +155,11 @@ from typing import TYPE_CHECKING, Callable, Optional
 
 import zstandard
 
-from .entity_ownership_decoder import EntityOwnership, decode_entity_ownership
+from .entity_ownership_decoder import (
+    EntityOwnership,
+    _read_packet_size,
+    decode_entity_ownership,
+)
 
 if TYPE_CHECKING:
     from src.common.services.vehicle_service import VehicleService
@@ -297,6 +303,11 @@ class StreamDecodeResult:
     # Per-tick game time in milliseconds from embedded stream timestamps.
     # Index matches tick_idx values in kill_details.  Empty when unavailable.
     tick_game_times: list[int] = field(default_factory=list)
+    # EID -> ordered (stream offset, player slot, vehicle) attribution history.
+    # Used by movement extraction to resolve every observed vehicle life.
+    eid_attribution_history: dict[int, list[tuple[int, int, str]]] = field(
+        default_factory=dict
+    )
 
 
 @dataclass
@@ -323,8 +334,7 @@ class _StreamParseState:
     # strategy scan kept separate; not emitted by the tick iterator)
     vehicle_activation_events: list[_TankModelsEvent] = field(default_factory=list)
 
-    # Physics update index: EID -> sorted list of stream offsets for all
-    # 025873f0 events.  Built incrementally by the physics handler.
+    # Legacy physics-marker candidate identifier -> stream offsets.
     physics_eid_offsets: dict[int, list[int]] = field(default_factory=dict)
 
     # Interaction (UNKNOWN_37) index: EID -> sorted list of stream offsets
@@ -626,7 +636,9 @@ class ReplayStreamDecoderService:
         )
         self._iterate_stream(stream_data, state)
         # Use full-stream physics scan (covers events before the first tick marker)
-        state.physics_eid_offsets = self._index_physics_eid_offsets(stream_data)
+        state.physics_eid_offsets = self._index_physics_eid_offsets(
+            stream_data, schema_strategy
+        )
         state.ecs_uid_history = decode_entity_ownership(stream_data)
 
         logger.debug(
@@ -833,7 +845,7 @@ class ReplayStreamDecoderService:
     def _handle_physics73_event(
         self, stream_data: bytes, offset: int, tick_idx: int, state: _StreamParseState
     ) -> None:
-        """Index a physics73 event (02 58 73 f0) by EID for spawn inference."""
+        """Index the legacy 025873f0 marker's candidate identifier."""
         if offset + 6 <= len(stream_data):
             eid = struct.unpack_from("<H", stream_data, offset + 4)[0]
             state.physics_eid_offsets.setdefault(eid, []).append(offset)
@@ -1450,6 +1462,10 @@ class ReplayStreamDecoderService:
                         slot_dict.get(final_vehicle, 0) + remaining_deaths
                     )
 
+        result.eid_attribution_history = {
+            eid: sorted(entries, key=lambda entry: entry[0])
+            for eid, entries in eid_history.items()
+        }
         return result
 
     # ------------------------------------------------------------------
@@ -1563,26 +1579,80 @@ class ReplayStreamDecoderService:
             offsets.append(idx)
         return offsets
 
-    def _index_physics_eid_offsets(self, stream_data: bytes) -> dict[int, list[int]]:
-        """
-        Index all 025873f0 physics-update events by entity ID.
+    @staticmethod
+    def _ground_sync_packet_ranges(stream_data: bytes) -> list[tuple[int, int]]:
+        ranges = []
+        position = 0
+        while position < len(stream_data):
+            packet_size, body_start = _read_packet_size(stream_data, position)
+            packet_end = body_start + packet_size
+            if packet_size <= 0 or packet_end > len(stream_data):
+                raise ValueError(
+                    f"Invalid replay packet size at stream offset {position}"
+                )
+            header = stream_data[body_start]
+            packet_type = header ^ 0x10 if header & 0x10 else header
+            header_size = 2 if header & 0x10 else 6
+            payload_start = body_start + header_size
+            if payload_start > packet_end:
+                raise ValueError(
+                    f"Truncated replay packet header at stream offset {position}"
+                )
+            if (
+                packet_type == 4
+                and payload_start + 4 <= packet_end
+                and stream_data[payload_start : payload_start + 2] == b"\x02\x58"
+                and int.from_bytes(
+                    stream_data[payload_start + 2 : payload_start + 4], "little"
+                )
+                in (0xF073, 0xF074)
+            ):
+                ranges.append((payload_start, packet_end))
+            position = packet_end
+        return ranges
 
-        Physics event structure (confirmed empirically):
+    def _index_physics_eid_offsets(
+        self,
+        stream_data: bytes,
+        schema_strategy: _ReplaySchemaStrategy | None = None,
+    ) -> dict[int, list[int]]:
+        """
+        Index legacy 025873f0 physics updates by their u16 field at offset+4.
+
+        Legacy physics marker fields (best-effort legacy interpretation):
           [00..03]  marker    02 58 73 f0
-          [04..05]  EID       (u16 LE)  — entity ID of the vehicle
-          [06..07]  phystype  (u16 LE)  — vehicle physics class; NOT player slot
+          [04..05]  candidate identifier (u16 LE; semantics can vary)
+          [06..07]  following legacy field
           [08+]     other fields
 
         Returns:
-            EID -> sorted list of stream offsets for every physics event with that EID.
+            Candidate identifier -> sorted stream offsets for legacy markers.
         """
+        ground_sync_ranges = []
+        if (
+            schema_strategy is not None
+            and schema_strategy.name == _ZSTANDARD_REPLAY_SCHEMA.name
+        ):
+            # The batch F073/F074 payloads reuse the legacy marker bytes.
+            ground_sync_ranges = self._ground_sync_packet_ranges(stream_data)
         result: dict[int, list[int]] = {}
         pos = 0
+        range_index = 0
         while True:
             idx = stream_data.find(_PHYSICS_73_MARKER, pos)
             if idx == -1:
                 break
             pos = idx + 1
+            while (
+                range_index < len(ground_sync_ranges)
+                and idx >= ground_sync_ranges[range_index][1]
+            ):
+                range_index += 1
+            if (
+                range_index < len(ground_sync_ranges)
+                and ground_sync_ranges[range_index][0] <= idx
+            ):
+                continue
             if idx + 6 <= len(stream_data):
                 eid = struct.unpack_from("<H", stream_data, idx + 4)[0]
                 result.setdefault(eid, []).append(idx)
@@ -2850,12 +2920,13 @@ class ReplayStreamDecoderService:
         This method:
           1. Detects ``base_eid`` from the most common ``eid - slot`` value among
              existing *eid_history* entries (requires at least 3 confirmations).
-          2. For every slot with a ``tankModels`` activation event whose predicted
-             EID (``base_eid + slot``) is absent from *eid_history*, inserts a
-             synthetic entry anchored at the first tankModels activation offset,
-             **provided** the predicted EID has no physics73 events that predate
-             that first TM activation (which would indicate the EID was already
-             in use by a different entity before this slot spawned).
+          2. For every slot with a ``tankModels`` activation event, uses the
+             predicted EID (``base_eid + slot``) to infer its initial vehicle.
+             If the EID already has a later mapping for the same slot, prepend
+             the lineup's initial vehicle at ``first_tick_offset`` without
+             replacing the later history. Otherwise, add the first activation
+             mapping only when no earlier physics73 event shows the EID was
+             already in use by a different entity.
 
         Returns the number of new EID attributions added.
         """
@@ -2885,8 +2956,8 @@ class ReplayStreamDecoderService:
         if valid_bases[base_eid] < 3:  # Require at least 3 confirmations
             return 0
 
-        # Step 2: for each slot with a tankModels first-activation, register the
-        # predicted initial EID if it is not already in eid_history.
+        # Step 2: for each slot with a tankModels first-activation, register or
+        # anchor the predicted initial EID.
         slot_first_tm: dict[int, _TankModelsEvent] = {}
         for tm in sorted(vehicle_activation_events, key=lambda e: e.offset):
             if tm.slot not in slot_first_tm:
@@ -2895,10 +2966,33 @@ class ReplayStreamDecoderService:
         added = 0
         for slot in range(_MAX_SLOT + 1):
             predicted_eid = base_eid + slot
-            if predicted_eid in eid_history:
-                continue
             tm = slot_first_tm.get(slot)
             if tm is None:
+                continue
+            existing_entries = eid_history.get(predicted_eid)
+            if existing_entries:
+                initial_vehicle = (
+                    slot_initial_vehicles.get(slot)
+                    if slot_initial_vehicles is not None
+                    else None
+                )
+                first_offset, first_slot, _ = existing_entries[0]
+                if (
+                    initial_vehicle
+                    and first_slot == slot
+                    and first_offset > first_tick_offset
+                ):
+                    existing_entries.insert(
+                        0, (first_tick_offset, slot, initial_vehicle)
+                    )
+                    added += 1
+                    logger.debug(
+                        "Initial-spawn EID anchored before later mapping: "
+                        "EID %d → slot %d %r",
+                        predicted_eid,
+                        slot,
+                        initial_vehicle,
+                    )
                 continue
             # Guard: if this EID already has physics73 events before the first
             # TM activation it was already occupied by a different entity —

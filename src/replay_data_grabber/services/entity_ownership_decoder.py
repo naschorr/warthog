@@ -426,7 +426,8 @@ def _parse_entity_block(
             player_id_value = _read_component_value(reader, type_hash, data_hash)
             player_id = player_id_value if isinstance(player_id_value, int) else None
         elif data_hash == _CLASS_NAME_HASH:
-            vehicle_name = _read_component_value(reader, type_hash, data_hash)
+            class_name = _read_component_value(reader, type_hash, data_hash)
+            vehicle_name = class_name if isinstance(class_name, str) else None
             if vehicle_name and vehicle_name.startswith("tankModels/"):
                 vehicle_name = vehicle_name.removeprefix("tankModels/")
         else:
