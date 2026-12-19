@@ -104,7 +104,7 @@ def _interpolate_position_at_time(player: Player, vehicle_name: str, time_ms: in
 
 @_add_data_accuracy_note
 @ensure_visible_plot_title
-def create_player_vehicle_movement_figure(replay: Replay) -> go.Figure:
+def create_graph_player_vehicle_movement(replay: Replay) -> go.Figure:
     """Plot each player's map-space movement tracks and sparse heading markers."""
     tracks_by_player = [
         (player, track) for player in replay.players for track in player.movement.tracks if track.samples.t_ms

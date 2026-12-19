@@ -73,7 +73,7 @@ def test_player_vehicle_movement_figure_shows_tracks_and_sparse_heading(
 ):
     _mock_vehicle_service(monkeypatch)
 
-    figure = movement_graph.create_player_vehicle_movement_figure(_make_replay(90.0))
+    figure = movement_graph.create_graph_player_vehicle_movement(_make_replay(90.0))
 
     movement_trace, heading_trace = figure.data
     assert movement_trace.name == "Test Tank"
@@ -118,7 +118,7 @@ def test_heading_markers_require_more_than_one_degree_from_travel(
 ):
     _mock_vehicle_service(monkeypatch)
 
-    figure = movement_graph.create_player_vehicle_movement_figure(
+    figure = movement_graph.create_graph_player_vehicle_movement(
         _make_replay(yaw_degrees)
     )
 
@@ -143,7 +143,7 @@ def test_author_team_button_filters_players_but_keeps_map_layers(monkeypatch):
         )
     )
 
-    figure = movement_graph.create_player_vehicle_movement_figure(replay)
+    figure = movement_graph.create_graph_player_vehicle_movement(replay)
 
     menu = figure.layout.updatemenus[0]
     assert [button.label for button in menu.buttons] == [
@@ -191,7 +191,7 @@ def test_graph_includes_team_colored_kills_and_map_spawn_zones(monkeypatch):
         )
     )
 
-    figure = movement_graph.create_player_vehicle_movement_figure(replay)
+    figure = movement_graph.create_graph_player_vehicle_movement(replay)
 
     kill_trace = next(trace for trace in figure.data if trace.name == "Kills")
     assert list(kill_trace.x) == [0.0]
@@ -259,7 +259,7 @@ def test_spawn_zone_legend_hides_markers_and_all_zone_shapes(monkeypatch):
         )
     )
 
-    figure = movement_graph.create_player_vehicle_movement_figure(replay)
+    figure = movement_graph.create_graph_player_vehicle_movement(replay)
     spawn_trace = next(
         trace for trace in figure.data if "spawn" in trace.name.casefold()
     )
