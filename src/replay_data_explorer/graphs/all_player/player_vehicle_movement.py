@@ -126,7 +126,6 @@ def create_player_vehicle_movement_figure(replay: Replay) -> go.Figure:
         if map_key
         else None
     )
-    map_bounds = map_metadata.map_bounds if map_metadata is not None else None
     mission_battle_areas = (
         map_metadata.mission_battle_areas if map_metadata is not None else ()
     )
@@ -404,47 +403,40 @@ def create_player_vehicle_movement_figure(replay: Replay) -> go.Figure:
         scaleanchor="x",
         scaleratio=1,
     )
-    if map_bounds is not None:
-        map_x_min, map_x_max, map_z_min, map_z_max = map_bounds
-        figure.add_shape(
-            type="rect",
-            x0=map_x_min,
-            x1=map_x_max,
-            y0=map_z_min,
-            y1=map_z_max,
-            line={"color": "#64748b", "width": 2},
-            fillcolor="rgba(0,0,0,0)",
-            layer="below",
-        )
-        add_trace(
-            go.Scatter(
-                x=[None],
-                y=[None],
-                mode="lines",
-                name="Datamined terrain bounds",
-                line={"color": "#64748b", "width": 2},
-                hoverinfo="skip",
-            )
-        )
     if mission_battle_areas:
-        for area_x_min, area_x_max, area_z_min, area_z_max in mission_battle_areas:
+        mission_legend_name = "Mission boundary"
+        mission_legend_group = "mission-boundary"
+        mission_boundary_color = BATTLE_RATING_TIER_COLORS[
+            BattleRatingTier.PARTIAL_UPTIER
+        ]["hex"]
+        for area_index, (
+            area_x_min,
+            area_x_max,
+            area_z_min,
+            area_z_max,
+        ) in enumerate(mission_battle_areas):
             figure.add_shape(
                 type="rect",
                 x0=area_x_min,
                 x1=area_x_max,
                 y0=area_z_min,
                 y1=area_z_max,
-                line={"color": "#f59e0b", "width": 2, "dash": "dash"},
+                line={"color": mission_boundary_color, "width": 2, "dash": "dash"},
                 fillcolor="rgba(0,0,0,0)",
                 layer="below",
+                name=mission_legend_name,
+                legendgroup=mission_legend_group,
+                showlegend=area_index == 0,
             )
         add_trace(
             go.Scatter(
                 x=[None],
                 y=[None],
                 mode="lines",
-                name="Mission battle area",
-                line={"color": "#f59e0b", "width": 2, "dash": "dash"},
+                name=mission_legend_name,
+                legendgroup=mission_legend_group,
+                showlegend=False,
+                line={"color": mission_boundary_color, "width": 2, "dash": "dash"},
                 hoverinfo="skip",
             )
         )
@@ -454,7 +446,9 @@ def create_player_vehicle_movement_figure(replay: Replay) -> go.Figure:
         if style is None:
             continue
         for spawn_index, zones in team_zone_groups.items():
-            for zone_x, zone_z, radius in zones:
+            spawn_legend_group = f"spawn-team-{team}-group-{spawn_index}"
+            spawn_legend_name = f"Team {team} spawn {spawn_index:02d} zones"
+            for zone_index, (zone_x, zone_z, radius) in enumerate(zones):
                 figure.add_shape(
                     type="circle",
                     x0=zone_x - radius,
@@ -464,13 +458,18 @@ def create_player_vehicle_movement_figure(replay: Replay) -> go.Figure:
                     line={"color": style["line"], "width": 1.5},
                     fillcolor=style["fill"],
                     layer="below",
+                    name=spawn_legend_name,
+                    legendgroup=spawn_legend_group,
+                    showlegend=zone_index == 0,
                 )
             add_trace(
                 go.Scatter(
                     x=[zone[0] for zone in zones],
                     y=[zone[1] for zone in zones],
                     mode="markers",
-                    name=f"Team {team} spawn {spawn_index:02d} zones",
+                    name=spawn_legend_name,
+                    legendgroup=spawn_legend_group,
+                    showlegend=False,
                     marker={
                         "symbol": "circle-open",
                         "size": 8,

@@ -201,6 +201,13 @@ def test_graph_includes_team_colored_kills_and_map_spawn_zones(monkeypatch):
     assert tuple(kill_trace.customdata[0][2:4]) == ("Enemy", "enemy_tank")
     assert "Victim Country" in kill_trace.hovertemplate
 
+    mission_trace = next(
+        trace for trace in figure.data if trace.name == "Mission boundary"
+    )
+    assert mission_trace.showlegend is False
+    assert mission_trace.line.color == movement_graph.BATTLE_RATING_TIER_COLORS[
+        movement_graph.BattleRatingTier.PARTIAL_UPTIER
+    ]["hex"]
     spawn_trace = next(
         trace for trace in figure.data if "spawn" in trace.name.casefold()
     )
@@ -209,17 +216,61 @@ def test_graph_includes_team_colored_kills_and_map_spawn_zones(monkeypatch):
     assert "Zone:" in spawn_trace.hovertemplate
     assert any(shape.type == "circle" for shape in figure.layout.shapes)
     assert any(shape.type == "rect" for shape in figure.layout.shapes)
-    assert "Datamined terrain bounds" in [trace.name for trace in figure.data]
-    assert "Mission battle area" in [trace.name for trace in figure.data]
+    assert "Datamined terrain bounds" not in [trace.name for trace in figure.data]
+    assert "Mission battle area" not in [trace.name for trace in figure.data]
     mission_bounds = next(
         shape
         for shape in figure.layout.shapes
         if shape.type == "rect" and shape.x0 == 885.0
     )
+    assert mission_bounds.name == "Mission boundary"
+    assert mission_bounds.showlegend is True
+    assert mission_bounds.legendgroup == "mission-boundary"
+    assert mission_bounds.line.color == movement_graph.BATTLE_RATING_TIER_COLORS[
+        movement_graph.BattleRatingTier.PARTIAL_UPTIER
+    ]["hex"]
     assert (mission_bounds.x0, mission_bounds.x1) == (885.0, 3685.0)
     assert (mission_bounds.y0, mission_bounds.y1) == (1980.0, 4780.0)
+    assert not any(
+        shape.type == "rect" and shape.x0 == 0.0
+        for shape in figure.layout.shapes
+    )
     assert figure.layout.xaxis.range == pytest.approx((-66.8, 176.8))
     assert figure.layout.yaxis.range == pytest.approx((-16.8, 226.8))
     assert "Map: avg_normandy" in figure.layout.annotations[0].text
     assert "Replay: test-replay" in figure.layout.annotations[0].text
     assert "Hull angle" not in figure.layout.annotations[0].text
+
+
+def test_spawn_zone_legend_hides_markers_and_all_zone_shapes(monkeypatch):
+    _mock_vehicle_service(monkeypatch)
+    replay = _make_replay(90.0)
+    replay.level = "avg_normandy"
+    movement_graph.ServiceFactory.return_value.get_map_service.return_value.get_map_metadata.return_value = (
+        MapMetadata(
+            spawn_zones={
+                1: {
+                    1: (
+                        (100.0, 200.0, 10.0),
+                        (150.0, 250.0, 10.0),
+                    )
+                }
+            }
+        )
+    )
+
+    figure = movement_graph.create_player_vehicle_movement_figure(replay)
+    spawn_trace = next(
+        trace for trace in figure.data if "spawn" in trace.name.casefold()
+    )
+    spawn_shapes = [
+        shape for shape in figure.layout.shapes if shape.type == "circle"
+    ]
+
+    assert spawn_trace.showlegend is False
+    assert len(spawn_shapes) == 2
+    assert [shape.showlegend for shape in spawn_shapes] == [True, False]
+    assert all(
+        shape.legendgroup == spawn_trace.legendgroup for shape in spawn_shapes
+    )
+    assert figure.layout.legend.groupclick == "togglegroup"
