@@ -94,6 +94,49 @@ def test_physics_spawn_attribution_without_vehicle_activations_returns_zero() ->
     assert decoder._infer_physics_spawn_attributions([], {}, [], {}, []) == 0
 
 
+def test_initial_spawn_inference_anchors_a_later_mapping_for_the_initial_eid() -> None:
+    decoder = ReplayStreamDecoderService()
+    eid_history = {
+        2105: [(100, 1, "other_tank")],
+        2106: [(110, 2, "other_tank")],
+        2107: [(120, 3, "other_tank")],
+        2114: [(500, 10, "sw_m24_chaffee_dk")],
+    }
+
+    added = decoder._infer_initial_spawn_eids(
+        eid_history,
+        [_TankModelsEvent(600, 10, "sw_t_34_1941")],
+        slot_initial_vehicles={10: "sw_pvkv_m43_1946"},
+        first_tick_offset=50,
+    )
+
+    assert added == 1
+    assert eid_history[2114] == [
+        (50, 10, "sw_pvkv_m43_1946"),
+        (500, 10, "sw_m24_chaffee_dk"),
+    ]
+
+
+def test_initial_spawn_inference_does_not_replace_another_eids_owner() -> None:
+    decoder = ReplayStreamDecoderService()
+    eid_history = {
+        2105: [(100, 1, "other_tank")],
+        2106: [(110, 2, "other_tank")],
+        2107: [(120, 3, "other_tank")],
+        2114: [(500, 5, "enemy_tank")],
+    }
+
+    added = decoder._infer_initial_spawn_eids(
+        eid_history,
+        [_TankModelsEvent(600, 10, "sw_t_34_1941")],
+        slot_initial_vehicles={10: "sw_pvkv_m43_1946"},
+        first_tick_offset=50,
+    )
+
+    assert added == 0
+    assert eid_history[2114] == [(500, 5, "enemy_tank")]
+
+
 @pytest.mark.parametrize(
     ("schema", "expected_prefix"),
     [

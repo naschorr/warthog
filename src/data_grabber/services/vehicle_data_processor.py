@@ -9,7 +9,7 @@ from typing import Optional
 from src.common.utilities import JsonTools
 from src.common.enums import Country, VehicleType, BattleVehicleClassType
 from src.common.models.vehicle_models import Vehicle
-from src.vehicle_data_grabber.configuration import VehicleDataProcessorConfig
+from src.data_grabber.configuration import VehicleDataProcessorConfig
 
 
 class VehicleDataProcessor:
@@ -59,6 +59,19 @@ class VehicleDataProcessor:
         self._store_vehicle_map_json(internal_name_to_vehicle_map, output_path)
 
         return internal_name_to_vehicle_map
+
+    def process_data(self, *, repository_version: str, repository_path: Path) -> None:
+        self.process_vehicle_data(
+            repository_version=repository_version,
+            repository_path=repository_path,
+        )
+
+    def is_version_processed(self, repository_version: str) -> bool:
+        output_path = (
+            self._config.processed_data_directory_path
+            / f"processed_vehicle_data.{repository_version}.json"
+        )
+        return output_path.is_file()
 
     def get_datamined_file_paths(self) -> list[Path]:
         """Returns the paths of the datamined files used by the processor, relative to the repository root."""

@@ -6,8 +6,8 @@ from types import SimpleNamespace
 import pytest
 
 import src.common
-from src.vehicle_data_grabber.configuration.configuration_models import VehicleDataOrchestratorConfig
-from src.vehicle_data_grabber.services.vehicle_data_orchestrator import VehicleDataOrchestrator
+from src.data_grabber.configuration import DataGrabberOrchestratorConfig
+from src.data_grabber.services.data_grabber_orchestrator import DataGrabberOrchestrator
 
 
 class FakeVehicleDataProcessor:
@@ -15,16 +15,21 @@ class FakeVehicleDataProcessor:
         self._release_datetimes_path = release_datetimes_path
         self._fail_version = fail_version
         self.processed_versions: list[str] = []
+        self.processed_repository_paths: list[Path] = []
+        self.completed_versions: set[str] = set()
 
     def get_datamined_file_paths(self) -> list[Path]:
         return []
 
-    def process_vehicle_data(self, *, repository_version: str, repository_path: Path):
-        release_datetimes = json.loads(self._release_datetimes_path.read_text(encoding="utf-8"))
-        assert repository_version not in release_datetimes
+    def is_version_processed(self, repository_version: str) -> bool:
+        return repository_version in self.completed_versions
+
+    def process_data(self, *, repository_version: str, repository_path: Path):
         self.processed_versions.append(repository_version)
+        self.processed_repository_paths.append(repository_path)
         if repository_version == self._fail_version:
             raise RuntimeError(f"Failed to process {repository_version}")
+        self.completed_versions.add(repository_version)
 
 
 class FakeGitRepositoryClient:
@@ -32,10 +37,12 @@ class FakeGitRepositoryClient:
         self.repository = SimpleNamespace(working_dir=repository_path)
         self.is_cloned = False
         self.checked_out_versions: list[str] = []
+        self.cloned_sparse_paths: list[Path] = []
         self._tags = tags
 
     def clone_partial(self, *, sparse_paths: list[Path]) -> None:
         self.is_cloned = True
+        self.cloned_sparse_paths = sparse_paths
 
     def get_tags(self):
         return self._tags
@@ -55,17 +62,17 @@ def create_orchestrator(
     release_datetimes_path: Path,
     replay_manager_service=None,
     tags=(),
-) -> VehicleDataOrchestrator:
-    config = VehicleDataOrchestratorConfig(
+) -> DataGrabberOrchestrator:
+    config = DataGrabberOrchestratorConfig(
         working_directory_path=tmp_path / "working",
         game_versions=versions or [],
         datamine_data_directory_path=tmp_path / "datamine",
         store_datamine_data=False,
         game_version_release_datetimes_file_path=release_datetimes_path,
     )
-    orchestrator = VehicleDataOrchestrator(
+    orchestrator = DataGrabberOrchestrator(
         config,
-        vehicle_data_processor=processor,
+        data_processors=[processor],
         replay_manager_service=replay_manager_service,
     )
     orchestrator._git_repository_client = FakeGitRepositoryClient(tmp_path / "repository", tags)
@@ -130,6 +137,30 @@ def test_selects_tags_covering_processed_and_raw_replay_dates(tmp_path: Path):
 
     assert orchestrator.get_game_versions() == ["winter-version", "spring-version"]
     assert parsed_raw_replays == [tmp_path / "raw-one.wrpl", tmp_path / "raw-two.wrpl"]
+    tag_index_path = (
+        tmp_path
+        / "datamine"
+        / DataGrabberOrchestrator._TAG_RELEASE_DATETIMES_NAME
+    )
+    assert json.loads(tag_index_path.read_text(encoding="utf-8"))["tags"] == {
+        "future-version": "2025-05-01T00:00:00",
+        "spring-version": "2025-03-01T00:00:00",
+        "winter-version": "2025-01-01T00:00:00",
+    }
+
+    cached_orchestrator = create_orchestrator(
+        tmp_path,
+        versions=None,
+        processor=FakeVehicleDataProcessor(release_datetimes_path),
+        release_datetimes_path=release_datetimes_path,
+        replay_manager_service=replay_manager_service,
+        tags=(),
+    )
+    assert cached_orchestrator.get_game_versions() == [
+        "winter-version",
+        "spring-version",
+    ]
+    assert cached_orchestrator._git_repository_client.cloned_sparse_paths == []
 
 
 def test_skips_versions_in_release_datetime_map_and_preserves_existing_entries(tmp_path: Path):
@@ -140,6 +171,7 @@ def test_skips_versions_in_release_datetime_map_and_preserves_existing_entries(t
         encoding="utf-8",
     )
     processor = FakeVehicleDataProcessor(release_datetimes_path)
+    processor.completed_versions.add("already-processed")
     orchestrator = create_orchestrator(
         tmp_path,
         versions=["already-processed", "new-version"],
@@ -174,4 +206,110 @@ def test_failed_version_is_not_written_but_successful_versions_are_preserved(tmp
     assert processor.processed_versions == ["successful-version", "failed-version"]
     assert json.loads(release_datetimes_path.read_text(encoding="utf-8")) == {
         "successful-version": "2025-02-03 04:05:06"
+    }
+
+
+def test_processes_missing_flavor_even_when_release_datetime_is_known(tmp_path: Path):
+    release_datetimes_path = tmp_path / "release_datetimes.json"
+    release_datetimes_path.write_text(
+        json.dumps({"known-version": "2025-01-01 00:00:00"}),
+        encoding="utf-8",
+    )
+    vehicle_processor = FakeVehicleDataProcessor(release_datetimes_path)
+    vehicle_processor.completed_versions.add("known-version")
+    vehicle_processor.get_datamined_file_paths = lambda: [
+        Path("char.vromfs.bin_u") / "config" / "wpcost.blkx"
+    ]
+    map_processor = FakeVehicleDataProcessor(release_datetimes_path)
+    map_processor.get_datamined_file_paths = lambda: [
+        Path("aces.vromfs.bin_u") / "levels"
+    ]
+    config = DataGrabberOrchestratorConfig(
+        working_directory_path=tmp_path / "working",
+        game_versions=["known-version"],
+        datamine_data_directory_path=tmp_path / "datamine",
+        store_datamine_data=False,
+        game_version_release_datetimes_file_path=release_datetimes_path,
+    )
+    orchestrator = DataGrabberOrchestrator(
+        config,
+        data_processors=[vehicle_processor, map_processor],
+        replay_manager_service=None,
+    )
+    fake_git_client = FakeGitRepositoryClient(tmp_path / "repository")
+    orchestrator._git_repository_client = fake_git_client
+    orchestrator._clean_working_directory = lambda: None
+
+    orchestrator.run_orchestrator()
+
+    assert vehicle_processor.processed_versions == []
+    assert map_processor.processed_versions == ["known-version"]
+    assert fake_git_client.cloned_sparse_paths == [
+        Path("aces.vromfs.bin_u") / "levels",
+        Path("char.vromfs.bin_u") / "config" / "wpcost.blkx",
+    ]
+
+
+def test_processes_from_complete_cache_without_checkout_and_skips_existing_data(
+    tmp_path: Path,
+):
+    version = "known-version"
+    release_datetimes_path = tmp_path / "release_datetimes.json"
+    release_datetimes_path.write_text("{}", encoding="utf-8")
+    existing_processor = FakeVehicleDataProcessor(release_datetimes_path)
+    existing_processor.completed_versions.add(version)
+    cached_processor = FakeVehicleDataProcessor(release_datetimes_path)
+    cached_path = Path("aces.vromfs.bin_u") / "levels"
+    cached_processor.get_datamined_file_paths = lambda: [cached_path]
+
+    cache_version_path = tmp_path / "datamine" / version
+    cached_file = cached_path / "map.blkx"
+    (cache_version_path / cached_path).mkdir(parents=True)
+    (cache_version_path / cached_file).write_text("{}", encoding="utf-8")
+    (cache_version_path / ".warthog_datamine_manifest.json").write_text(
+        json.dumps(
+            {
+                "paths": [cached_path.as_posix()],
+                "files": [cached_file.as_posix()],
+            }
+        ),
+        encoding="utf-8",
+    )
+    replay_manager_service = SimpleNamespace(
+        loaded_replays={"replay": SimpleNamespace(start_time=datetime(2025, 1, 15))},
+        _raw_replay_dir_path=tmp_path,
+        discover_raw_replay_files=lambda _: {},
+    )
+
+    orchestrator = create_orchestrator(
+        tmp_path,
+        versions=None,
+        processor=existing_processor,
+        release_datetimes_path=release_datetimes_path,
+        replay_manager_service=replay_manager_service,
+    )
+    orchestrator._data_processors.append(cached_processor)
+    fake_git = orchestrator._git_repository_client
+    (tmp_path / "datamine" / DataGrabberOrchestrator._TAG_RELEASE_DATETIMES_NAME).write_text(
+        json.dumps(
+            {
+                "repository_url": orchestrator._repository_url,
+                "tags": {
+                    version: "2025-01-01T00:00:00",
+                    "future-version": "2025-02-01T00:00:00",
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    orchestrator.run_orchestrator()
+
+    assert existing_processor.processed_versions == []
+    assert cached_processor.processed_versions == [version]
+    assert cached_processor.processed_repository_paths == [cache_version_path]
+    assert fake_git.cloned_sparse_paths == []
+    assert fake_git.checked_out_versions == []
+    assert json.loads(release_datetimes_path.read_text(encoding="utf-8")) == {
+        version: "2025-01-01 00:00:00"
     }

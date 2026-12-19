@@ -46,6 +46,9 @@ from .all_player.bar_score_distribution import (
 from .all_player.heatmap_score_by_country_and_br import (
     create_heatmap_score_by_country_and_br as create_all_player_heatmap_score_by_country_and_br,
 )
+from .all_player.player_vehicle_movement import (
+    create_graph_player_vehicle_movement,
+)
 from .all_player.heatmap_winrate_by_country_and_br import (
     create_heatmap_winrate_by_country_and_br as create_all_player_heatmap_winrate_by_country_and_br,
 )
@@ -114,6 +117,7 @@ __all__ = [
     "create_bar_score_vs_common_squadmates",
     # All Players
     "create_all_player_bar_score_distribution",
+    "create_graph_player_vehicle_movement",
     "create_all_player_heatmap_score_by_country_and_br",
     "create_all_player_heatmap_winrate_by_country_and_br",
     "create_all_player_heatmap_winrate_by_country_and_player_br",
